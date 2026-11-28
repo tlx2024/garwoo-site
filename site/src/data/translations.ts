@@ -1,5 +1,16 @@
 // Generated from the rendered site. Chinese remains the source locale.
 export const translations: Record<string, string> = {
+  "官方微信公众号": "Official WeChat Account",
+  "关注“格物 Garwoo”公众号": "Follow the Garwoo WeChat Account",
+  "第一时间获取版本发布、前期内测动态、领域知识库本体包与前沿实践。": "Get the latest releases, beta updates, domain ontology packs, and best practices.",
+  "微信扫一扫二维码，关注我的公众号": "Scan the QR code in WeChat to follow our official account",
+  "微信扫一扫二维码，关注公众号": "Scan the QR code in WeChat to follow our official account",
+  "格物 Garwoo 微信公众号二维码": "Garwoo WeChat Official Account QR Code",
+  "微信公众号二维码": "WeChat Official Account QR Code",
+  "微信公众号": "WeChat Official Account",
+  "关注微信公众号": "WeChat Official Account",
+  "关注格物 Garwoo": "Follow Garwoo",
+  "格物 Garwoo": "Garwoo",
   "，并在登录页主动勾选同意。不同意时，请不要登录或使用需要账号的功能。": ", then confirm your agreement using the checkbox on the sign-in page. If you do not agree, please do not sign in or use features that require an account.",
   "，高于规范 4.2 条的 80 ℃": ", higher than the 80 ℃ specified in Article 4.2 of the specification",
   "，核对版本和权限再安装。也可让 AI 起草本体，逐条采纳。在支持内置示例的版本里，可从新建项目入口选择示例导入。": ", check the version and permissions before installing. You can also let AI draft the ontology and adopt it item by item. In versions that support built-in examples, you can select examples to import from the new project entry.",

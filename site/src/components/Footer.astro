@@ -25,6 +25,13 @@ const groups = [
           <img class="for-dark" src={href('/brand/logo-dark.webp')} alt="格物 Garwoo" />
         </a>
         <p class="slogan">{copy.slogan}</p>
+        <div class="footer-wechat">
+          <img src={href('/brand/wechat-qrcode.jpg')} alt="微信公众号二维码" width="56" height="56" loading="lazy" />
+          <div class="footer-wechat-text">
+            <strong>微信公众号</strong>
+            <span>格物 Garwoo</span>
+          </div>
+        </div>
       </div>
       {groups.map((g) => (
         <div>
