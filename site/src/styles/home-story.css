@@ -148,7 +148,7 @@ body[data-page="home"] .site-footer {
   .handoff { margin-top:13px; color:var(--ink); }
   .handoff strong { font-size:.89rem; color:var(--primary-strong); }
   .handoff span { display:block; margin-top:6px; color:var(--muted); font-size:.78rem; }
-  .finish { background:linear-gradient(180deg,var(--bg),var(--story-end) clamp(100px,16vw,180px)); }
+  .finish { background:linear-gradient(180deg,var(--bg),var(--story-end) clamp(100px,16vw,180px)); padding-bottom:20px; }
   .finish .chapter-variant { grid-template-columns:1fr; gap:21px; }
   .return-flow { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 32px; margin:0; padding:0; }
   .return-flow > li { position:relative; border-top:1px solid var(--line-strong); padding:14px 3px 0 0; }
@@ -160,40 +160,9 @@ body[data-page="home"] .site-footer {
   .next-round strong { color:var(--ink-soft); font-size:1.03rem; }
   .next-round p { max-width:42em; color:var(--muted); font-size:.93rem; }
   .site-tail { background:var(--story-end); }
-  .start { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,.72fr); align-items:center; gap:20px var(--chapter-gap); padding-block:var(--section-space) 16px; }
+  .start { display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,.72fr); align-items:center; gap:20px var(--chapter-gap); padding-block:24px 16px; }
   .start-links { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:20px; color:var(--muted); font-size:.88rem; }
   .start-links a:hover { color:var(--primary-strong); }
-  .wechat-section { padding-block: 10px 36px; }
-  .wechat-banner {
-    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(200px, 0.6fr);
-    align-items: center; gap: 32px; padding: 32px 36px;
-    background: var(--panel); border: 1px solid var(--line-strong); border-radius: 18px;
-    box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--primary) 20%, transparent);
-  }
-  .wechat-kicker {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-    background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--primary-strong);
-    border-radius: 999px; font-size: 0.8rem; font-weight: 650; margin-bottom: 12px;
-  }
-  .wechat-body h2 {
-    font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 700;
-    letter-spacing: -0.02em; color: var(--ink); margin: 0 0 10px;
-  }
-  .wechat-lead {
-    color: var(--muted); font-size: 0.95rem; line-height: 1.6;
-    margin: 0 0 16px; max-width: 480px;
-  }
-  .wechat-tip {
-    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
-    background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px;
-    font-size: 0.85rem; color: var(--ink-soft);
-  }
-  .wechat-qrcode-container { display: flex; justify-content: center; }
-  .wechat-card-frame {
-    background: #fff; padding: 8px; border-radius: 14px; border: 1px solid var(--line);
-    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.12); display: inline-block;
-  }
-  .wechat-card-img { display: block; border-radius: 8px; width: 200px; height: auto; }
   .story-return .replay { padding:8px 16px; border:1px solid var(--line-strong); border-radius:999px; background:var(--panel); }
   .story-return { display:flex; justify-content:flex-end; padding-block-end:24px; }
   .footer-dock::before { content:""; position:absolute; inset:24% 7% 0; z-index:-1; background:radial-gradient(ellipse,var(--art-wash),transparent 68%); }
@@ -231,10 +200,6 @@ body[data-page="home"] .site-footer {
     .return-flow > li::before { display:none; }
     .return-flow > li::after { content:""; position:absolute; left:-4px; top:7px; width:7px; height:7px; border-radius:50%; background:var(--primary-strong); }
     .start { grid-template-columns:1fr; gap:0; padding-bottom:18px; }
-    .wechat-banner { grid-template-columns: 1fr; padding: 22px; text-align: center; gap: 20px; }
-    .wechat-lead { margin-inline: auto; }
-    .wechat-tip { justify-content: center; }
-    .wechat-card-img { width: 170px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
