@@ -1416,7 +1416,7 @@ export const translations: Record<string, string> = {
   "逐条清单": "Data flows by feature",
   "主要": "main",
   "注册、登录与设备授权": "Registration, login and device authorization",
-  "注销完成后，安全审计记录再保存 190 日，积分、订单等账务记录保存 1096 日。依法需要保留更久的，按法律要求执行。": "After account deletion is complete, we retain security audit records for 190 days and billing records, including credits and orders, for 1096 days. We retain records for longer where required by law.",
+  "注销完成后，安全审计记录再保存 190 日，积分、订单等账务记录至少保存 1096 日，期满后由人工复核并归档，不会自动删除。依法需要保留更久的，按法律要求执行。": "After account deletion is complete, we retain security audit records for 190 days and billing records, including credits and orders, for at least 1096 days. After that, billing records are reviewed and archived manually, not deleted automatically. We retain records for longer where required by law.",
   "专利 · 权利要求 1–5": "Patents · Claims 1–5",
   "专利 / 冷却液流量自适应控制装置.md": "Patent / coolant flow adaptive control device.md",
   "专利审查": "Patent review",

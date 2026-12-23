@@ -1,7 +1,7 @@
 // 法律文本的待定项只在这里填。全部填完并经运营主体或法务审定后，把 draft 改为 false 再发布。
 export const LEGAL = {
   draft: true,
-  version: '2026.12.23-draft.4',
+  version: '2026.12.23-draft.5',
   updated: '2026-12-23',
   /** 生效日期，YYYY-MM-DD */
   effective: '',
@@ -15,7 +15,7 @@ export const LEGAL = {
   logDays: '190',
   /** 注销完成后安全审计记录的保存天数；须与云端 IAI_CLOUD_PRIVACY_AUDIT_RETENTION_DAYS 一致 */
   auditDays: '190',
-  /** 注销完成后积分、订单等账务记录的保存天数；须与 IAI_CLOUD_PRIVACY_FACTS_RETENTION_DAYS 一致 */
+  /** 注销完成后积分、订单等账务记录的最短保存天数，期满转人工归档；须与 IAI_CLOUD_PRIVACY_FACTS_RETENTION_DAYS 一致 */
   factsDays: '1096',
   /** 责任限制、适用法律与争议解决，每项一段。2026-12-23 起草，生效前须经法务审定 */
   disputes: [
