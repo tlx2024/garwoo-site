@@ -4,7 +4,7 @@ import { href } from '../../lib/url';
 import { LEGAL } from '../../data/legal.mjs';
 ---
 <LegalDocument title="法律与隐私" description="查看格物的隐私政策、用户协议和逐项出网清单。">
-  {LEGAL.draft && <div class="legal-notice"><p>当前展示的是待定稿文本。正式生效前须补全保存期限与争议解决条款，并发布正式版本。</p></div>}
+  {LEGAL.draft && <div class="legal-notice"><p>当前展示的是待定稿文本。正式生效前须经审定、确定生效日期，并发布正式版本。</p></div>}
   <h2>三份文本，各管一件事</h2>
   <div class="legal-cards">
     <div><h3><a href={href('/legal/privacy/')}>隐私政策</a></h3><p>处理哪些个人信息，为什么处理，保存在哪里，如何删除。</p></div>

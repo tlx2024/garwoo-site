@@ -1,7 +1,7 @@
 // 法律文本的待定项只在这里填。全部填完并经运营主体或法务审定后，把 draft 改为 false 再发布。
 export const LEGAL = {
   draft: true,
-  version: '2026.12.23-draft.3',
+  version: '2026.12.23-draft.4',
   updated: '2026-12-23',
   /** 生效日期，YYYY-MM-DD */
   effective: '',
@@ -11,14 +11,20 @@ export const LEGAL = {
   email: 'tianlixun@gmail.com',
   /** 查阅、复制、更正与注销请求的受理渠道 */
   requestChannel: 'tianlixun@gmail.com',
-  /** 运维日志保存天数 */
-  logDays: '',
+  /** 运维日志保存天数；须与服务器日志轮转设置一致 */
+  logDays: '190',
   /** 注销完成后安全审计记录的保存天数；须与云端 IAI_CLOUD_PRIVACY_AUDIT_RETENTION_DAYS 一致 */
-  auditDays: '',
+  auditDays: '190',
   /** 注销完成后积分、订单等账务记录的保存天数；须与 IAI_CLOUD_PRIVACY_FACTS_RETENTION_DAYS 一致 */
-  factsDays: '',
-  /** 责任限制、适用法律与争议解决，由运营主体或法务提供 */
-  disputes: '',
+  factsDays: '1096',
+  /** 责任限制、适用法律与争议解决，每项一段。2026-12-23 起草，生效前须经法务审定 */
+  disputes: [
+    '测试期间，格物按当时的状态免费提供。我们会尽合理努力修复问题，但不保证服务不中断、没有错误，也不保证适合某个特定用途。',
+    '在法律允许的范围内，我们不对以下原因造成的损失承担责任：你自行删除、覆盖或没有备份本地资料；未经复核就采用 AI 输出；你自行配置的第三方模型或服务；不可抗力，以及不能归责于我们的网络或设备故障。',
+    '需要由我们赔偿时，以你受到的直接损失为限，总额不超过损失发生前 12 个月内你向我们实际支付的费用；没有付费的，不超过人民币 100 元。',
+    '以上限制不适用于：造成人身损害，因故意或重大过失造成财产损失，违法处理个人信息造成损害，以及法律规定不得免除或限制的其他责任。',
+    '本协议适用中华人民共和国法律。发生争议时，请先通过上面的邮箱联系我们协商；协商不成的，任何一方可以向有管辖权的人民法院起诉。',
+  ],
 };
 
 const REQUIRED = ['effective', 'operator', 'address', 'email', 'requestChannel', 'logDays', 'auditDays', 'factsDays', 'disputes'];

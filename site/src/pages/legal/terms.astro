@@ -68,6 +68,6 @@ import { LEGAL, fill } from '../../data/legal.mjs';
 
   <h2>运营者、责任与争议解决</h2>
   <p>运营者：{fill(LEGAL.operator, '运营者姓名')}；地址：{fill(LEGAL.address, '联系地址')}；联系邮箱：{fill(LEGAL.email, '邮箱')}。</p>
-  <p>{fill(LEGAL.disputes, '责任限制、适用法律与争议解决，待运营主体或法务审定')}</p>
+  {LEGAL.disputes.map((paragraph) => <p>{paragraph}</p>)}
   <p>本协议不要求你放弃法定权利。</p>
 </LegalDocument>
