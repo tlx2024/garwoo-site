@@ -121,8 +121,9 @@ if (manifests.windows) {
   problems.push('download: the invitation fallback must link to the trial instructions');
 }
 if (manifests.macos) {
-  for (const { sha256, urls } of [manifests.macos, ...(manifests.macos.alternates ?? [])]) {
+  for (const { sha256, urls, min_os } of [manifests.macos, ...(manifests.macos.alternates ?? [])]) {
     if (!downloadPage.includes(sha256)) problems.push(`download: macOS SHA-256 ${sha256.slice(0, 12)} is not shown`);
+    if (!downloadPage.includes(min_os)) problems.push(`download: system requirement ${min_os} is not shown`);
     if (!downloadPage.includes(`href="${urls[0]}"`)) problems.push(`download: ${urls[0]} is not linked`);
   }
   if (manifests.macos.signature.status === 'NotSigned' && !visibleText(downloadPage).includes('没有经过 Apple 公证')) problems.push('download: an unsigned macOS build must say it is not signed or notarized');

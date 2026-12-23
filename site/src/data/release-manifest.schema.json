@@ -29,7 +29,8 @@
           "size": { "type": "integer", "minimum": 1 },
           "sha256": { "$ref": "#/$defs/sha256" },
           "urls": { "$ref": "#/$defs/urls" },
-          "arch": { "enum": ["x64", "arm64"], "description": "Required on macOS, where each architecture has its own file." }
+          "arch": { "enum": ["x64", "arm64"], "description": "Required on macOS, where each architecture has its own file." },
+          "min_os": { "type": "string", "minLength": 1, "description": "Required on macOS, where the architectures need different versions." }
         }
       }
     },
@@ -75,7 +76,7 @@
       "then": {
         "required": ["arch", "min_os", "signature"],
         "not": { "anyOf": [{ "required": ["app_id"] }, { "required": ["version_code"] }, { "required": ["min_supported_version_code"] }, { "required": ["min_os_sdk"] }, { "required": ["cert_sha256"] }, { "required": ["link_proto"] }, { "required": ["relay_proto"] }] },
-        "properties": { "alternates": { "items": { "required": ["arch"] } } },
+        "properties": { "alternates": { "items": { "required": ["arch", "min_os"] } } },
         "allOf": [{
           "if": { "properties": { "channel": { "const": "stable" } } },
           "then": { "properties": { "signature": { "properties": { "status": { "const": "Valid" } } } } }

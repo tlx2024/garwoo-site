@@ -18,7 +18,7 @@ export type Arch = 'x64' | 'arm64';
 export type Manifest = {
   schema: 1; platform: Platform; channel: 'beta' | 'stable'; public: boolean; version: string; published_at: string;
   file: string; size: number; sha256: string; urls: string[]; notes: string[];
-  alternates?: { file: string; size: number; sha256: string; urls: string[]; arch?: Arch }[];
+  alternates?: { file: string; size: number; sha256: string; urls: string[]; arch?: Arch; min_os?: string }[];
   arch?: Arch; min_os?: string; signature?: { status: 'Valid' | 'NotSigned'; signer_subject?: string; signer_thumbprint?: string };
   app_id?: string; version_code?: number; min_supported_version_code?: number; min_os_sdk?: number; cert_sha256?: string;
   link_proto?: { min: number; max: number }; relay_proto?: { min: number; max: number };

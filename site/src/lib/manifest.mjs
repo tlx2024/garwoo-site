@@ -51,8 +51,9 @@ export function manifestProblems(m) {
     if (!Array.isArray(m.alternates)) problems.push('alternates: array');
     else m.alternates.forEach((a, i) => {
       checkFile(a, `alternates[${i}]`, problems);
-      for (const key of Object.keys(a)) if (!['file', 'size', 'sha256', 'urls', 'arch'].includes(key)) problems.push(`alternates[${i}].${key}: not allowed`);
+      for (const key of Object.keys(a)) if (!['file', 'size', 'sha256', 'urls', 'arch', 'min_os'].includes(key)) problems.push(`alternates[${i}].${key}: not allowed`);
       if ('arch' in a ? !ARCHES.includes(a.arch) : m.platform === 'macos') problems.push(`alternates[${i}].arch: x64 or arm64`);
+      if ('min_os' in a ? typeof a.min_os !== 'string' || !a.min_os : m.platform === 'macos') problems.push(`alternates[${i}].min_os: non-empty string`);
     });
   }
   if (desktop) {

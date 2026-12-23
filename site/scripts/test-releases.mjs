@@ -12,8 +12,8 @@ const windows = () => ({
 const macos = () => ({
   schema: 1, platform: 'macos', channel: 'beta', public: true, version: '0.2.3', published_at: '2026-12-23T08:00:00Z',
   file: 'Garwoo_0.2.3_aarch64.dmg', size: 140000000, sha256: 'e'.repeat(64), urls: [`${REPO}macos-v0.2.3/Garwoo_0.2.3_aarch64.dmg`],
-  alternates: [{ file: 'Garwoo_0.2.3_x64.dmg', size: 145000000, sha256: 'f'.repeat(64), urls: [`${REPO}macos-v0.2.3/Garwoo_0.2.3_x64.dmg`], arch: 'x64' }],
-  arch: 'arm64', min_os: 'macOS 12.0', signature: { status: 'NotSigned' }, notes: ['A change.'],
+  alternates: [{ file: 'Garwoo_0.2.3_x64.dmg', size: 145000000, sha256: 'f'.repeat(64), urls: [`${REPO}macos-v0.2.3/Garwoo_0.2.3_x64.dmg`], arch: 'x64', min_os: 'macOS 12.0' }],
+  arch: 'arm64', min_os: 'macOS 14.0', signature: { status: 'NotSigned' }, notes: ['A change.'],
 });
 const android = () => ({
   schema: 1, platform: 'android', channel: 'beta', public: true, version: '1.0.0', published_at: '2026-11-20T08:00:00Z',
@@ -48,10 +48,15 @@ test('a stable Windows release must be validly signed; a beta may be unsigned', 
   assert.ok(mentions({ ...windows(), signature: { status: 'NotSigned', signer_subject: 'CN=Example' } }, 'unsigned'));
 });
 
-test('macOS names the architecture of every file and must be signed to be stable', () => {
+test('macOS names the architecture and system requirement of every file and must be signed to be stable', () => {
   const unnamed = macos();
   delete unnamed.alternates[0].arch;
   assert.ok(mentions(unnamed, 'alternates[0].arch'));
+  for (const value of [undefined, '']) {
+    const unstated = macos();
+    if (value === undefined) delete unstated.alternates[0].min_os; else unstated.alternates[0].min_os = value;
+    assert.ok(mentions(unstated, 'alternates[0].min_os'));
+  }
   assert.ok(mentions({ ...macos(), arch: 'universal' }, 'arch'));
   assert.ok(mentions({ ...windows(), arch: 'arm64' }, 'arch'));
   assert.ok(mentions({ ...macos(), channel: 'stable' }, 'stable'));

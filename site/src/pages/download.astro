@@ -11,7 +11,7 @@ const wm = win.manifest;
 const mm = mac.manifest;
 const am = and.manifest;
 // 一份 macOS 清单覆盖两种架构：清单本身是一种，其余在 alternates 里。
-const macFiles = mm ? [{ file: mm.file, size: mm.size, sha256: mm.sha256, urls: mm.urls, arch: mm.arch }, ...(mm.alternates ?? [])] : [];
+const macFiles = mm ? [{ file: mm.file, size: mm.size, sha256: mm.sha256, urls: mm.urls, arch: mm.arch, min_os: mm.min_os }, ...(mm.alternates ?? [])] : [];
 const macName = (arch?: string) => (arch === 'arm64' ? 'Apple 芯片版' : 'Intel 芯片版');
 const macUnsigned = mm?.signature?.status === 'NotSigned';
 const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;
@@ -83,7 +83,8 @@ const releases = await releaseNotes();
           <h2>macOS</h2>
           <div class="facts">
             <p class="muted">{mm.version} · <span>{mac.label}</span> · {day(mm.published_at)}</p>
-            <p class="faint" style="font-size:14px"><span>{mm.min_os}</span> <span>及以上。芯片类型见“苹果菜单 → 关于本机”。</span></p>
+            {macFiles.map((f) => <p class="faint" style="font-size:14px"><span>{macName(f.arch)}</span> · <span>{f.min_os}</span> <span>及以上</span></p>)}
+            <p class="faint" style="font-size:14px">芯片类型见“苹果菜单 → 关于本机”。</p>
           </div>
           {macUnsigned ? <p class="notice">这个安装包没有代码签名，也没有经过 Apple 公证，首次打开会被 macOS 拦下。请先在下方核对 SHA-256，再按“首次打开”的步骤操作。</p> : null}
           <div class="cta">
@@ -138,7 +139,7 @@ const releases = await releaseNotes();
         <h2 style="font-size:clamp(26px,3.2vw,36px)">系统要求</h2>
         <table class="req">
           <tr><td>系统</td><td>Windows 10 / 11，64 位</td></tr>
-          {mm ? <tr><td>Mac</td><td><span>{mm.min_os}</span> <span>及以上，Apple 芯片或 Intel 芯片</span></td></tr> : null}
+          {mm ? <tr><td>Mac</td><td>{macFiles.map((f) => <div><span>{macName(f.arch)}</span> · <span>{f.min_os}</span> <span>及以上</span></div>)}</td></tr> : null}
           <tr><td>网络</td><td>官方 AI 与登录需联网，其余可离线</td></tr>
           <tr><td>模型</td><td>官方 AI，或 OpenAI 兼容接口、本机 Ollama</td></tr>
         </table>
