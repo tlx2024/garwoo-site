@@ -8,8 +8,8 @@
   "required": ["schema", "platform", "channel", "public", "version", "published_at", "file", "size", "sha256", "urls", "notes"],
   "properties": {
     "schema": { "const": 1 },
-    "platform": { "enum": ["windows", "android"], "description": "macos is reserved." },
-    "channel": { "enum": ["beta", "stable"], "description": "stable requires a valid signature on Windows." },
+    "platform": { "enum": ["windows", "macos", "android"] },
+    "channel": { "enum": ["beta", "stable"], "description": "stable requires a valid signature on Windows and macOS." },
     "public": { "type": "boolean", "description": "Only true lets the site show download addresses. Set by the publish step, never by a build." },
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "published_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
@@ -19,7 +19,7 @@
     "urls": { "$ref": "#/$defs/urls", "description": "Ordered; the client uses the first address whose host it trusts." },
     "alternates": {
       "type": "array",
-      "description": "Other installers of the same version, for example the MSI next to the setup program.",
+      "description": "Other installers of the same version, for example the MSI next to the setup program, or the Intel DMG next to the Apple silicon one.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -28,19 +28,20 @@
           "file": { "$ref": "#/$defs/fileName" },
           "size": { "type": "integer", "minimum": 1 },
           "sha256": { "$ref": "#/$defs/sha256" },
-          "urls": { "$ref": "#/$defs/urls" }
+          "urls": { "$ref": "#/$defs/urls" },
+          "arch": { "enum": ["x64", "arm64"], "description": "Required on macOS, where each architecture has its own file." }
         }
       }
     },
     "notes": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 300 }, "maxItems": 30 },
-    "arch": { "enum": ["x64"] },
+    "arch": { "enum": ["x64", "arm64"], "description": "Windows is x64 only." },
     "min_os": { "type": "string", "minLength": 1 },
     "signature": {
       "type": "object",
       "additionalProperties": false,
       "required": ["status"],
       "properties": {
-        "status": { "enum": ["Valid", "NotSigned"] },
+        "status": { "enum": ["Valid", "NotSigned"], "description": "On macOS, Valid means signed with a Developer ID and notarized; an ad-hoc signature is NotSigned." },
         "signer_subject": { "type": "string", "minLength": 1 },
         "signer_thumbprint": { "type": "string", "pattern": "^[0-9A-Fa-f]{40}$" }
       },
@@ -61,7 +62,20 @@
       "if": { "properties": { "platform": { "const": "windows" } } },
       "then": {
         "required": ["arch", "min_os", "signature"],
+        "properties": { "arch": { "const": "x64" } },
         "not": { "anyOf": [{ "required": ["app_id"] }, { "required": ["version_code"] }, { "required": ["min_supported_version_code"] }, { "required": ["min_os_sdk"] }, { "required": ["cert_sha256"] }, { "required": ["link_proto"] }, { "required": ["relay_proto"] }] },
+        "allOf": [{
+          "if": { "properties": { "channel": { "const": "stable" } } },
+          "then": { "properties": { "signature": { "properties": { "status": { "const": "Valid" } } } } }
+        }]
+      }
+    },
+    {
+      "if": { "properties": { "platform": { "const": "macos" } } },
+      "then": {
+        "required": ["arch", "min_os", "signature"],
+        "not": { "anyOf": [{ "required": ["app_id"] }, { "required": ["version_code"] }, { "required": ["min_supported_version_code"] }, { "required": ["min_os_sdk"] }, { "required": ["cert_sha256"] }, { "required": ["link_proto"] }, { "required": ["relay_proto"] }] },
+        "properties": { "alternates": { "items": { "required": ["arch"] } } },
         "allOf": [{
           "if": { "properties": { "channel": { "const": "stable" } } },
           "then": { "properties": { "signature": { "properties": { "status": { "const": "Valid" } } } } }

@@ -5,14 +5,20 @@ import { releaseAnchor, releaseNotes } from '../data/changelog';
 import { platformStatus } from '../data/status';
 import Icon from '../components/Icon.astro';
 const win = await platformStatus('windows');
+const mac = await platformStatus('macos');
 const and = await platformStatus('android');
 const wm = win.manifest;
+const mm = mac.manifest;
 const am = and.manifest;
+// 一份 macOS 清单覆盖两种架构：清单本身是一种，其余在 alternates 里。
+const macFiles = mm ? [{ file: mm.file, size: mm.size, sha256: mm.sha256, urls: mm.urls, arch: mm.arch }, ...(mm.alternates ?? [])] : [];
+const macName = (arch?: string) => (arch === 'arm64' ? 'Apple 芯片版' : 'Intel 芯片版');
+const macUnsigned = mm?.signature?.status === 'NotSigned';
 const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;
 const day = (iso: string) => iso.slice(0, 10);
 const unsigned = wm?.signature?.status === 'NotSigned';
-const desc = wm
-  ? `下载格物：Windows ${wm.version} ${win.label}${unsigned ? '，安装包未签名' : ''}。`
+const desc = wm || mm
+  ? '下载格物桌面端，查看各平台的版本、系统要求、签名状态与 SHA-256。'
   : '查看格物桌面端和手机伴侣的获取方式、系统要求、签名与校验信息。';
 const inviteVersion = '0.2.1';
 const releases = await releaseNotes();
@@ -25,11 +31,13 @@ const releases = await releaseNotes();
 .dl .main .cta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
 .dl .main .big{position:absolute;right:32px;bottom:28px;width:150px;height:150px}
 .dl .side-col{display:grid;gap:16px}
+.dl.both{grid-template-columns:1fr 1fr}.dl.both .side-col{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
+.dl.both .main .big{display:none}.dl.both .main .facts,.dl.both .main .notice{max-width:100%}
 .plat{display:flex;align-items:center;gap:14px;padding:22px}
 .plat .ic{margin:0}
 .plat b{font-size:16px;display:block;line-height:1.3}
 .plat .r{margin-left:auto}
-@media (max-width:900px){.dl{grid-template-columns:1fr}.dl .main{padding:24px;min-height:320px}.dl .main .big{width:90px;height:90px;right:20px;bottom:auto;top:20px}}
+@media (max-width:900px){.dl,.dl.both,.dl.both .side-col{grid-template-columns:1fr}.dl .main{padding:24px;min-height:320px}.dl .main .big{width:90px;height:90px;right:20px;bottom:auto;top:20px}}
 .after-install{list-style:none;margin:0;padding:0}.after-install .n{color:var(--primary);font-size:13px;font-weight:600}.after-install h3{margin-top:12px}.after-install .link{margin-top:12px}@media(max-width:760px){.after-install{grid-template-columns:1fr}}
 .req{width:100%;border-collapse:collapse;font-size:15px}
 .req td{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -43,7 +51,7 @@ const releases = await releaseNotes();
   <div class="wrap hero center" style="padding-bottom:48px"><h1>下载格物</h1></div>
   <div class="wrap">
 
-    <div class="dl">
+    <div class:list={['dl', { both: mm }]}>
       <div class="card main">
         <div class="ic blue" style="width:48px;height:48px;margin:0"><Icon name="win" size={22} /></div>
         <h2>Windows</h2>
@@ -69,8 +77,22 @@ const releases = await releaseNotes();
         )}
         <img class="big mascot" src={href('/brand/mascot.webp')} alt="" width="512" height="512" />
       </div>
+      {mm ? (
+        <div class="card main" id="macos">
+          <div class="ic blue" style="width:48px;height:48px;margin:0"><Icon name="apple" size={22} /></div>
+          <h2>macOS</h2>
+          <div class="facts">
+            <p class="muted">{mm.version} · <span>{mac.label}</span> · {day(mm.published_at)}</p>
+            <p class="faint" style="font-size:14px"><span>{mm.min_os}</span> <span>及以上。芯片类型见“苹果菜单 → 关于本机”。</span></p>
+          </div>
+          {macUnsigned ? <p class="notice">这个安装包没有代码签名，也没有经过 Apple 公证，首次打开会被 macOS 拦下。请先在下方核对 SHA-256，再按“首次打开”的步骤操作。</p> : null}
+          <div class="cta">
+            {macFiles.map((f, i) => <a class:list={['btn', 'btn-lg', { 'btn-primary': i === 0 }]} href={f.urls[0]}><span><Icon name="download" size={17} /></span><span>{macName(f.arch)}</span><span>{mb(f.size)}</span></a>)}
+          </div>
+        </div>
+      ) : null}
       <div class="side-col">
-        <div class="card plat"><div class="ic"><Icon name="apple" size={18} /></div><div><b>macOS</b><span class="faint">规划中</span></div></div>
+        {mm ? null : <div class="card plat"><div class="ic"><Icon name="apple" size={18} /></div><div><b>macOS</b><span class="faint">{mac.label}</span></div></div>}
         <div class="card plat"><div class="ic"><Icon name="android" size={18} /></div><div><b>Android</b><span class="faint">{am && `${am.version} · `}<span>{and.label}</span></span></div>
           {am ? <a class="btn btn-sm r" href={am.urls[0]}>下载</a> : <a class="btn btn-sm r" href={href('/mobile/')}>了解</a>}</div>
         <div class="card plat"><div class="ic"><Icon name="phone" size={18} /></div><div><b>手机浏览器</b><span class="faint">获准账号可试用</span></div><a class="btn btn-sm r" href={href('/mobile/#platforms')}>了解</a></div>
@@ -78,7 +100,7 @@ const releases = await releaseNotes();
       </div>
     </div>
 
-    {(wm || am) ? (
+    {(wm || mm || am) ? (
       <section class="sec" id="verify">
         <div class="grid duo even" style="align-items:start">
           <h2 style="font-size:clamp(26px,3.2vw,36px)">安装与核对</h2>
@@ -88,7 +110,15 @@ const releases = await releaseNotes();
                 <tr><td>Windows SHA-256</td><td><code>{wm.sha256}</code></td></tr>
                 {wm.alternates?.map((a) => <tr><td>{a.file.endsWith('.msi') ? 'MSI SHA-256' : `${a.file} SHA-256`}</td><td><code>{a.sha256}</code></td></tr>)}
                 <tr><td>签名</td><td>{wm.signature?.status === 'Valid' ? `已签名：${wm.signature.signer_subject}（指纹 ${wm.signature.signer_thumbprint}）` : '未签名。核对上面的 SHA-256 后再安装。'}</td></tr>
-                <tr><td>核对方法</td><td>在 PowerShell 里执行 <code>Get-FileHash 安装包路径</code>，结果应与上面一致。</td></tr>
+                <tr><td>核对方法</td><td>在 PowerShell 里执行 <code>Get-FileHash {wm.file}</code>，结果应与上面一致。</td></tr>
+              </>
+            ) : null}
+            {mm ? (
+              <>
+                {macFiles.map((f) => <tr><td><span>macOS</span> <span>{macName(f.arch)}</span> <span>SHA-256</span></td><td><code>{f.sha256}</code></td></tr>)}
+                <tr><td>macOS 签名</td><td>{macUnsigned ? '未签名、未公证。核对上面的 SHA-256 后再安装。' : `已签名并公证：${mm.signature?.signer_subject}`}</td></tr>
+                <tr><td>macOS 核对方法</td><td>在“终端”里执行 <code>shasum -a 256 {mm.file}</code>，结果应与上面一致。</td></tr>
+                {macUnsigned ? <tr><td>首次打开</td><td>把格物拖进“应用程序”，打开一次。被拦下后，到“系统设置 → 隐私与安全性”，点“仍要打开”。</td></tr> : null}
               </>
             ) : null}
             {am ? (
@@ -108,6 +138,7 @@ const releases = await releaseNotes();
         <h2 style="font-size:clamp(26px,3.2vw,36px)">系统要求</h2>
         <table class="req">
           <tr><td>系统</td><td>Windows 10 / 11，64 位</td></tr>
+          {mm ? <tr><td>Mac</td><td><span>{mm.min_os}</span> <span>及以上，Apple 芯片或 Intel 芯片</span></td></tr> : null}
           <tr><td>网络</td><td>官方 AI 与登录需联网，其余可离线</td></tr>
           <tr><td>模型</td><td>官方 AI，或 OpenAI 兼容接口、本机 Ollama</td></tr>
         </table>

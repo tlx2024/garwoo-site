@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { href } from '../lib/url';
 import Icon from '../components/Icon.astro';
-import { windowsCta } from '../data/status';
-const cta = await windowsCta();
+import { desktopCta } from '../data/status';
+const cta = await desktopCta();
 ---
 <Base title="价格" description="格物价格：客户端免费，官方 AI 按积分；接自己的模型不扣积分。页面金额为示例。" page="pricing">
 <style is:global>

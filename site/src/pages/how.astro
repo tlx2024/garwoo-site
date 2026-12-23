@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import { href } from '../lib/url';
 import DecisionStory from '../components/DecisionStory.astro';
 import ProjectExplorer from '../components/ProjectExplorer.astro';
-import { windowsCta } from '../data/status';
-const cta = await windowsCta();
+import { desktopCta } from '../data/status';
+const cta = await desktopCta();
 ---
 <Base title="工作方式" description="从目标与专业包开始，组织知识、配置智能体，把决策交给具体任务，再将结果带回项目。" page="how">
 <main>

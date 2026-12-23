@@ -10,7 +10,7 @@ description: Release status, local data, accounts, credits, and network access d
 | Windows desktop | See [downloads](/download/) for the current version, access instructions, and signing status |
 | Mobile web | Available to approved accounts. Install the desktop app first. See the [mobile companion](/mobile/#platforms). |
 | Android, WeChat mini program, and iOS | See platform availability on the [mobile companion page](/mobile/#platforms) |
-| macOS | Planned |
+| macOS desktop | See [downloads](/download/) for availability and signing status |
 | Purchases | Website prices are examples. See [pricing](/pricing/). |
 
 Check [downloads](/download/) for access instructions and the [changelog](/changelog/) for release history.

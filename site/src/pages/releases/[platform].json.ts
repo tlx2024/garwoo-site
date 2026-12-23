@@ -1,4 +1,4 @@
-// /releases/windows.json、/releases/android.json：公开清单的静态副本，手机端的更新检查读它。
+// /releases/windows.json、macos.json、android.json：公开清单的静态副本，手机端的更新检查读它。
 // 只发布 public:true 的清单；没有公开清单的平台不生成文件。
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { PLATFORMS, loadManifest } from '../../lib/releases';

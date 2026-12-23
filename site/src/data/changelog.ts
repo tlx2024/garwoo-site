@@ -3,13 +3,13 @@ import { platformStatus } from './status';
 import { PLATFORMS } from '../lib/releases';
 
 export const releaseAnchor = (release: ReleaseNote) =>
-  (release.platform === 'Android' ? 'android-v' : 'v') + release.version;
+  ({ Android: 'android-v', macOS: 'macos-v' }[release.platform] ?? 'v') + release.version;
 
 export async function releaseNotes(): Promise<ReleaseNote[]> {
   const active = await Promise.all(PLATFORMS.map(async platform => {
     const { manifest, label } = await platformStatus(platform);
     if (!manifest) return null;
-    const name = platform === 'windows' ? 'Windows' : 'Android';
+    const name = { windows: 'Windows', macos: 'macOS', android: 'Android' }[platform];
     const recorded = RELEASES.find(r => r.version === manifest.version && r.platform === name);
     return {
       version: manifest.version, platform: name, date: manifest.published_at.slice(0, 10), label,

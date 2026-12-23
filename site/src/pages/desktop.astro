@@ -4,8 +4,8 @@ import { href } from '../lib/url';
 import Icon from '../components/Icon.astro';
 import AppTop from '../components/AppTop.astro';
 import AppSide from '../components/AppSide.astro';
-import { windowsCta } from '../data/status';
-const cta = await windowsCta();
+import { desktopCta } from '../data/status';
+const cta = await desktopCta();
 ---
 <Base title="桌面端" description="在格物桌面端关联本机资料，核对项目出处、委派智能体并查看结果。" page="desktop">
 <main>
@@ -13,7 +13,7 @@ const cta = await windowsCta();
     <h1>桌面端</h1>
     <p class="lede">把专业包、项目资料和智能体放在一起。<br>从一个文件夹开始，开展你的专业工作。</p>
     <div class="cta">
-      <a class="btn btn-primary btn-lg" href={href('/download/')}><span><Icon name="win" size={16} /></span>{cta.label}</a>
+      <a class="btn btn-primary btn-lg" href={href('/download/')}><span><Icon name="download" size={16} /></span>{cta.label}</a>
       <a class="btn btn-lg" href={href('/docs/first-project/')}>看第一个项目</a>
     </div>
   </div>
@@ -192,7 +192,7 @@ const cta = await windowsCta();
       <div class="card"><div class="ic"><Icon name="win" size={16} /></div><h3>Windows 10 / 11</h3></div>
       <div class="card"><div class="ic"><Icon name="desktop" size={18} /></div><h3>本机运行</h3></div>
       <div class="card"><div class="ic"><Icon name="lock" size={18} /></div><h3>离线可用</h3></div>
-      <div class="card"><div class="ic"><Icon name="apple" size={16} /></div><h3>Mac 规划中</h3></div>
+      <div class="card"><div class="ic"><Icon name="apple" size={16} /></div><h3>{cta.macos.manifest ? `${cta.macos.manifest.min_os} +` : 'Mac 规划中'}</h3></div>
     </div>
   </section>
 

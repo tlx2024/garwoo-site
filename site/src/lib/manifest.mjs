@@ -6,7 +6,8 @@ const SHA256 = /^[0-9a-f]{64}$/;
 const FILE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const URL_PATTERN = /^https:\/\/[^\s/]+\.[^\s/]+\/\S*$/;
 const COMMON = ['schema', 'platform', 'channel', 'public', 'version', 'published_at', 'file', 'size', 'sha256', 'urls', 'notes', 'alternates'];
-const WINDOWS = ['arch', 'min_os', 'signature'];
+const DESKTOP = ['arch', 'min_os', 'signature'];
+const ARCHES = ['x64', 'arm64'];
 const ANDROID = ['app_id', 'version_code', 'min_supported_version_code', 'min_os_sdk', 'cert_sha256', 'link_proto', 'relay_proto'];
 
 const isInt = (v, min = 1) => Number.isInteger(v) && v >= min;
@@ -33,12 +34,13 @@ export function manifestProblems(m) {
   const problems = [];
   if (!m || typeof m !== 'object' || Array.isArray(m)) return ['manifest: object expected'];
   if (m.schema !== 1) problems.push('schema: must be 1');
-  if (!['windows', 'android'].includes(m.platform)) problems.push('platform: windows or android');
-  const platformFields = m.platform === 'windows' ? WINDOWS : m.platform === 'android' ? ANDROID : [];
+  const desktop = m.platform === 'windows' || m.platform === 'macos';
+  if (!desktop && m.platform !== 'android') problems.push('platform: windows, macos or android');
+  const platformFields = desktop ? DESKTOP : m.platform === 'android' ? ANDROID : [];
   const required = ['schema', 'platform', 'channel', 'public', 'version', 'published_at', 'file', 'size', 'sha256', 'urls', 'notes', ...platformFields];
   for (const key of required) if (!(key in m)) problems.push(`${key}: required`);
   const allowed = new Set([...COMMON, ...platformFields]);
-  for (const key of Object.keys(m)) if (!allowed.has(key)) problems.push(`${key}: not allowed${[...WINDOWS, ...ANDROID].includes(key) ? ' for this platform' : ''}`);
+  for (const key of Object.keys(m)) if (!allowed.has(key)) problems.push(`${key}: not allowed${[...DESKTOP, ...ANDROID].includes(key) ? ' for this platform' : ''}`);
   if (!['beta', 'stable'].includes(m.channel)) problems.push('channel: beta or stable');
   if (typeof m.public !== 'boolean') problems.push('public: boolean');
   if (typeof m.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(m.version)) problems.push('version: x.y.z');
@@ -49,11 +51,12 @@ export function manifestProblems(m) {
     if (!Array.isArray(m.alternates)) problems.push('alternates: array');
     else m.alternates.forEach((a, i) => {
       checkFile(a, `alternates[${i}]`, problems);
-      for (const key of Object.keys(a)) if (!['file', 'size', 'sha256', 'urls'].includes(key)) problems.push(`alternates[${i}].${key}: not allowed`);
+      for (const key of Object.keys(a)) if (!['file', 'size', 'sha256', 'urls', 'arch'].includes(key)) problems.push(`alternates[${i}].${key}: not allowed`);
+      if ('arch' in a ? !ARCHES.includes(a.arch) : m.platform === 'macos') problems.push(`alternates[${i}].arch: x64 or arm64`);
     });
   }
-  if (m.platform === 'windows') {
-    if ('arch' in m && m.arch !== 'x64') problems.push('arch: x64');
+  if (desktop) {
+    if ('arch' in m && !(m.platform === 'windows' ? ['x64'] : ARCHES).includes(m.arch)) problems.push(m.platform === 'windows' ? 'arch: x64' : 'arch: x64 or arm64');
     if ('min_os' in m && (typeof m.min_os !== 'string' || !m.min_os)) problems.push('min_os: non-empty string');
     const sig = m.signature;
     if (sig !== undefined) {

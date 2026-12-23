@@ -3,7 +3,7 @@ title: Quickstart
 description: Create a project, organize your files, ask a question, and review the result.
 ---
 
-Garwoo Personal is a Windows desktop application. Check the [download page](/download/) for the current version and how to get it.
+Garwoo Personal is a desktop application. Check the [download page](/download/) for supported systems, the current version and how to get it.
 
 1. **Create a project.** Connect a local folder that contains your materials. Open Files to see the originals. Newer desktop builds let you add selected files to the library and manage their saved versions in folders.
 2. **Choose a model.** Use Garwoo’s official AI service, connect an OpenAI-compatible endpoint, or run Ollama locally. See [model configuration](/docs/models/).

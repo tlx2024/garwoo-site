@@ -5,7 +5,7 @@ import { loadManifest, type Manifest, type Platform } from '../lib/releases';
 export type PlatformState = 'released' | 'invite' | 'planned';
 
 /** 没有公开清单时的状态。依据是产品仓的主张—证据台账；改动要先改台账。 */
-const DECLARED: Record<Platform, PlatformState> = { windows: 'invite', android: 'planned' };
+const DECLARED: Record<Platform, PlatformState> = { windows: 'invite', macos: 'planned', android: 'planned' };
 
 export type PlatformStatus = {
   state: PlatformState;
@@ -22,8 +22,9 @@ export async function platformStatus(platform: Platform): Promise<PlatformStatus
   return { state, label: state === 'invite' ? '邀请内测' : '规划中', manifest: null };
 }
 
-/** Windows 下载页的入口按钮。 */
-export async function windowsCta(): Promise<{ label: string; released: boolean; status: string }> {
-  const status = await platformStatus('windows');
-  return { label: status.state === 'released' ? '下载' : '了解内测', released: status.state === 'released', status: status.label };
+/** 桌面端下载入口：Windows 或 macOS 任一有公开清单，按钮就是“下载”。 */
+export async function desktopCta(): Promise<{ label: string; released: boolean; windows: PlatformStatus; macos: PlatformStatus }> {
+  const [windows, macos] = await Promise.all([platformStatus('windows'), platformStatus('macos')]);
+  const released = windows.state === 'released' || macos.state === 'released';
+  return { label: released ? '下载' : '了解内测', released, windows, macos };
 }

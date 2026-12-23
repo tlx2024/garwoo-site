@@ -37,8 +37,8 @@ const DOMAIN_STYLE: Record<string, { bg: string; color: string; border: string; 
   }
 };
 const ds = DOMAIN_STYLE[p.domain] || DOMAIN_STYLE['组织经营'];
-import { windowsCta } from '../../data/status';
-const cta = await windowsCta();
+import { desktopCta } from '../../data/status';
+const cta = await desktopCta();
 ---
 <Base og="og-packs" title={p.title} description={`${p.title}：${p.sub}。版本、许可、包内容计数、安装时授予的权限和更新说明。`} page="packs">
 <style is:global>

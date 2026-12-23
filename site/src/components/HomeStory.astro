@@ -1,10 +1,10 @@
 ---
 import '../styles/home-story.css';
 import { homeCases } from '../data/home-cases';
-import { windowsCta } from '../data/status';
+import { desktopCta } from '../data/status';
 import { href } from '../lib/url';
 
-const { label: downloadLabel } = await windowsCta();
+const { label: downloadLabel } = await desktopCta();
 const art = (file: string) => href(`/home/${file}`);
 const stages = [
   ['domains', '选择领域'],

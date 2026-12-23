@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { href } from '../lib/url';
 import Icon from '../components/Icon.astro';
-import { platformStatus, windowsCta } from '../data/status';
+import { platformStatus, desktopCta } from '../data/status';
 import { ENDPOINTS } from '../lib/target';
-const cta = await windowsCta();
+const cta = await desktopCta();
 const android = await platformStatus('android');
 ---
 <Base title="手机伴侣" description="用手机连接格物桌面端，查看项目、发送资料。了解浏览器、Android、微信小程序和 iOS 的开放状态。" page="mobile">

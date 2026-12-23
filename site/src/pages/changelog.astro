@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { href } from '../lib/url';
 import { releaseAnchor, releaseNotes } from '../data/changelog';
-import { windowsCta } from '../data/status';
-const cta = await windowsCta();
+import { desktopCta } from '../data/status';
+const cta = await desktopCta();
 const releases = await releaseNotes();
 ---
 <Base title="更新日志" description="格物已记录的版本变更、当前公开发行与升级注意事项。" page="changelog">

@@ -10,7 +10,7 @@ description: 本机资料、账号与积分、出网同意，以及当前的发�
 | Windows 桌面端 | 当前版本、获取方式与签名状态见[下载页](/download/) |
 | 手机浏览器 | 获准账号可试用。先确认桌面已安装，见[手机伴侣](/mobile/#platforms) |
 | Android、微信小程序、iOS | 见[手机伴侣](/mobile/#platforms)的分端状态 |
-| macOS | 规划中 |
+| macOS 桌面端 | 开放状态与签名状态见[下载页](/download/) |
 | 购买 | 官网价格为示例，见[价格页](/pricing/) |
 
 获取方式以[下载页](/download/)为准。版本变化见[更新日志](/changelog/)。

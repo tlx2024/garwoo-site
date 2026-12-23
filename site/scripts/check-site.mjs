@@ -106,7 +106,7 @@ for (const file of published) {
   if (manifest.public !== true) problems.push(`releases/${file}: only public manifests are published`);
   if (file !== `${manifest.platform}.json`) problems.push(`releases/${file}: name does not match platform ${manifest.platform}`);
   manifests[manifest.platform] = manifest;
-  const anchor = manifest.platform === 'android' ? 'android-v' : 'v';
+  const anchor = { android: 'android-v', macos: 'macos-v' }[manifest.platform] ?? 'v';
   if (!changelogPage.includes(`id="${anchor}${manifest.version}"`))
     problems.push(`releases/${file}: published version is missing from the changelog`);
 }
@@ -119,6 +119,15 @@ if (manifests.windows) {
   if (manifests.windows.signature.status === 'NotSigned' && !visibleText(downloadPage).includes('没有代码签名')) problems.push('download: an unsigned build must say it has no code signature');
 } else if (!downloadPage.includes(`href="${target.base}/zh/docs/trial/"`)) {
   problems.push('download: the invitation fallback must link to the trial instructions');
+}
+if (manifests.macos) {
+  for (const { sha256, urls } of [manifests.macos, ...(manifests.macos.alternates ?? [])]) {
+    if (!downloadPage.includes(sha256)) problems.push(`download: macOS SHA-256 ${sha256.slice(0, 12)} is not shown`);
+    if (!downloadPage.includes(`href="${urls[0]}"`)) problems.push(`download: ${urls[0]} is not linked`);
+  }
+  if (manifests.macos.signature.status === 'NotSigned' && !visibleText(downloadPage).includes('没有经过 Apple 公证')) problems.push('download: an unsigned macOS build must say it is not signed or notarized');
+  for (const page of ['about', 'desktop', 'download'])
+    if (/(?:Mac|macOS)(?: 桌面端)?[\s：]*规划中/.test(visibleText(fs.readFileSync(path.join(dist, 'zh', page, 'index.html'), 'utf8')))) problems.push(`zh/${page}: still says macOS is planned although a public release is published`);
 }
 if (manifests.android && !downloadPage.includes(manifests.android.cert_sha256))
   problems.push('download: the Android signing certificate fingerprint is not shown');

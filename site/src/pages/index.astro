@@ -3,13 +3,16 @@ import Base from '../layouts/Base.astro';
 import HomeStory from '../components/HomeStory.astro';
 import { ENDPOINTS } from '../lib/target';
 import { href } from '../lib/url';
+import { platformStatus } from '../data/status';
+
+const mac = (await platformStatus('macos')).manifest;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: '格物 Garwoo',
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Windows 10, Windows 11',
+  operatingSystem: `Windows 10, Windows 11${mac ? `, ${mac.min_os}` : ''}`,
   description: '以本体组织领域知识、智能体和工作流程，让目标落实到行动。',
   url: ENDPOINTS.site + '/',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY', description: '客户端免费，官方 AI 按积分计费' },
