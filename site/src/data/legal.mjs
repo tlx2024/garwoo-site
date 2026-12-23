@@ -1,15 +1,16 @@
 // 法律文本的待定项只在这里填。全部填完并经运营主体或法务审定后，把 draft 改为 false 再发布。
 export const LEGAL = {
   draft: true,
-  version: '2026.11.25-draft.2',
-  updated: '2026-11-25',
+  version: '2026.12.23-draft.3',
+  updated: '2026-12-23',
   /** 生效日期，YYYY-MM-DD */
   effective: '',
-  operator: '',
-  address: '',
-  email: '',
+  operator: '田立勋（tlx，独立开发者）',
+  /** 个人运营者填可公开的联系地址，不必是住址 */
+  address: '北京市石景山区',
+  email: 'tianlixun@gmail.com',
   /** 查阅、复制、更正与注销请求的受理渠道 */
-  requestChannel: '',
+  requestChannel: 'tianlixun@gmail.com',
   /** 运维日志保存天数 */
   logDays: '',
   /** 注销完成后安全审计记录的保存天数；须与云端 IAI_CLOUD_PRIVACY_AUDIT_RETENTION_DAYS 一致 */

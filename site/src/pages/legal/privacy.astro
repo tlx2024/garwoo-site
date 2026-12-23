@@ -9,7 +9,7 @@ import { LEGAL, fill } from '../../data/legal.mjs';
   version={LEGAL.version}
   updated={LEGAL.updated}
 >
-  <div class="legal-notice"><p>{LEGAL.draft && '这是待定稿文本。'}生效日期：{fill(LEGAL.effective, '日期')}；运营者：{fill(LEGAL.operator, '公司全称')}（以下称“我们”）。{LEGAL.draft && '【】表示尚待填写，不能作为已确定的服务承诺，公开服务前需补全并审定。'}</p></div>
+  <div class="legal-notice"><p>{LEGAL.draft && '这是待定稿文本。'}生效日期：{fill(LEGAL.effective, '日期')}；运营者：{fill(LEGAL.operator, '运营者姓名')}（以下称“我们”）。{LEGAL.draft && '【】表示尚待填写，不能作为已确定的服务承诺，公开服务前需补全并审定。'}</p></div>
 
   <h2>先说明三件事</h2>
   <div class="legal-cards">
@@ -99,8 +99,8 @@ import { LEGAL, fill } from '../../data/legal.mjs';
   <h2>文本更新与联系</h2>
   <p>文本更新时会提高版本号。涉及处理目的、方式、信息种类的重要变更，需要重新阅读并同意。目前在登录时核对你同意的版本，版本不一致须重新阅读并同意；已登录的设备在下次登录时核对。</p>
   <ul>
-    <li>运营者：{fill(LEGAL.operator, '公司全称')}</li>
-    <li>地址：{fill(LEGAL.address, '注册地址')}</li>
+    <li>运营者：{fill(LEGAL.operator, '运营者姓名')}</li>
+    <li>地址：{fill(LEGAL.address, '联系地址')}</li>
     <li>个人信息保护联系人邮箱：{fill(LEGAL.email, '邮箱')}</li>
     <li>账号注销与个人信息请求：{fill(LEGAL.requestChannel, '入口或邮箱')}</li>
   </ul>
