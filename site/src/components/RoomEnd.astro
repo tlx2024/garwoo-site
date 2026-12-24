@@ -1,0 +1,16 @@
+---
+// 页面结尾：窗口收走，只剩光和嘎呜。按钮放在插槽里。
+import '../styles/room.css';
+import { href } from '../lib/url';
+interface Props { title: string; id?: string; as?: 'h1' | 'h2' }
+const { title, id, as: Title = 'h2' } = Astro.props;
+---
+<section class="gd gd-end" id={id}>
+  <div class="gd-sky" aria-hidden="true"></div>
+  <img class="gd-guide mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" loading="lazy" />
+  <div class="wrap">
+    <Title>{title}</Title>
+    <slot name="note" />
+    <div class="gd-cta"><slot /></div>
+  </div>
+</section>

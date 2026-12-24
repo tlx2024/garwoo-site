@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import RoomTop from '../components/RoomTop.astro';
+import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
 import egress from '../data/personal-egress.json';
 
@@ -10,7 +12,7 @@ const status = (value: string) => (value === 'available' ? { cls: 'st ok', label
 const columns = [['发送什么', 'what'], ['发到哪', 'where'], ['云端保留', 'retention'], ['费用', 'cost'], ['离线时', 'offline']] as const;
 import Icon from '../components/Icon.astro';
 ---
-<Base title="出网清单" description="格物个人版逐条列出什么会发出去：发送什么、发到哪、云端保留多久、费用和离线时的行为。" page="egress">
+<Base title="出网清单" description="格物个人版逐条列出什么会发出去：发送什么、发到哪、云端保留多久、费用和离线时的行为。" page="egress" room="theme">
 <style is:global>
 .pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .pr li{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px}
@@ -47,11 +49,11 @@ ul.plain{margin:14px 0 0;padding-left:18px;line-height:2;color:var(--ink-soft)}
 </style>
 <main>
   
-  <div class="wrap hero center" style="padding-bottom:40px">
+  <RoomTop>
     <h1>出网清单</h1>
     <p class="lede">什么会发出去，发到哪，云端留不留。逐条列出，没有例外。</p>
     <div class="meta"><span>契约版本 <b>{egress.version}</b></span><span>更新于 <b>{egress.updatedAt}</b></span><span>共 <b>{items.length}</b> 条出网</span></div>
-  </div>
+  </RoomTop>
 
   <div class="wrap">
     <section>
@@ -102,10 +104,8 @@ ul.plain{margin:14px 0 0;padding-left:18px;line-height:2;color:var(--ink-soft)}
     </section>
   </div>
 
-  <div class="final">
-    <img class="mascot" src={href('/brand/mascot.webp')} alt="" width="512" height="512" />
-    <h2>自己的模型直接接收你发送的请求。</h2>
-    <div class="cta"><a class="btn btn-primary btn-lg" href={href('/desktop/')}>看桌面端</a><a class="btn btn-lg" href={href('/pricing/')}>查看价格</a></div>
-  </div>
+  <RoomEnd title="自己的模型直接接收你发送的请求。">
+    <a class="btn btn-primary btn-lg" href={href('/desktop/')}>看桌面端</a><a class="btn btn-lg" href={href('/pricing/')}>查看价格</a>
+  </RoomEnd>
 </main>
 </Base>

@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/room.css';
+import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
 import Icon from '../components/Icon.astro';
 import { platformStatus, desktopCta } from '../data/status';
@@ -7,32 +9,25 @@ import { ENDPOINTS } from '../lib/target';
 const cta = await desktopCta();
 const android = await platformStatus('android');
 ---
-<Base title="手机伴侣" description="用手机连接格物桌面端，查看项目、发送资料。了解浏览器、Android、微信小程序和 iOS 的开放状态。" page="mobile">
-<style is:global>
-.phones{display:flex;justify-content:center;align-items:flex-end;gap:36px}
-.phones .phone{border-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;height:380px}
-.phones .phone.mid{height:440px}
-@media (max-width:760px){.phones .phone:not(.mid){display:none}}
-.relay{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:12px;text-align:center}
-.relay .card{padding:28px 16px}
-.relay .card .ic{margin:0 auto 12px}
-.relay .wire{width:80px;height:1px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 6px,transparent 6px 11px);position:relative}
-@media (max-width:760px){.relay{grid-template-columns:1fr}.relay .wire{width:1px;height:32px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--line-strong) 0 6px,transparent 6px 11px)}.relay .wire::after{display:none}}
-</style>
+<Base title="手机伴侣" description="用手机连接格物桌面端，查看项目、发送资料。了解浏览器、Android、微信小程序和 iOS 的开放状态。" page="mobile" room="theme">
 <style>
+  .relay { display: flex; align-items: center; gap: 20px; margin: clamp(36px,4vw,56px) 0 0; padding: 0; list-style: none; font-size: clamp(18px,2vw,24px); font-weight: 600; }
+  .relay li { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+  .relay li:not(:first-child) { flex: 1; }
+  .relay li:not(:first-child)::before { content: ''; flex: 1; min-width: 24px; border-top: 2px dashed var(--line-strong); }
+  @media (max-width: 760px) { .relay, .relay li { flex-direction: column; } .relay li:not(:first-child)::before { flex: none; min-width: 0; height: 32px; border-top: 0; border-left: 2px dashed var(--line-strong); } }
   .decision .act { margin-top: 4px; }
   .preview-picker { display: none; }
   .upload-demo button { width: 100%; min-height: 44px; font: inherit; border: 0; background: var(--primary); color: white; border-radius: 6px; cursor: pointer; }
   .progress-demo summary { cursor: pointer; }
   .progress-demo details p { color: var(--muted); margin-top: 6px; }
-  .phones .phone.progress-demo { height: auto; min-height: 380px; }
-  @media (max-width: 760px) {
+@media (max-width: 760px) {
     .preview-picker:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; }
     .preview-picker select { border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; height: 44px; color: var(--ink); background: var(--panel); font: inherit; }
-    .phones[data-view] > .phone { display: none; }
-    .phones[data-view="progress"] .progress-demo, .phones[data-view="decision"] .decision, .phones[data-view="upload"] .upload-demo { display: flex; }
+    .phone-row > .phone:not(.mid) { display: none; }
+    .phone-row[data-view] > .phone { display: none; }
+    .phone-row[data-view="progress"] .progress-demo, .phone-row[data-view="decision"] .decision, .phone-row[data-view="upload"] .upload-demo { display: flex; }
   }
-  .phones .phone.decision { height: auto; min-height: 440px; }
   .decision img { display: block; width: 92px; height: 92px; object-fit: contain; align-self: center; margin: 4px 0; }
   .decision .act[hidden] { display: none; }
   .decision .act button { min-height: 44px; border-radius: 6px; background: var(--panel); color: var(--ink); border: 1px solid var(--line-strong); font: inherit; cursor: pointer; }
@@ -49,27 +44,28 @@ const android = await platformStatus('android');
     @keyframes decide { from { transform: translateY(3px); } to { transform: none; } }
   }
 </style>
-<main>
-  <div class="wrap hero center">
-    <h1>手机伴侣</h1>
-    <p class="lede">电脑在办事，你在路上也能确认。</p>
-    <div class="cta">
-      <a class="btn btn-primary btn-lg" href={href('/download/')}><span><Icon name="desktop" size={17} /></span>先装桌面端</a>
-      <a class="btn btn-lg" href="#platforms">看各平台状态</a>
+<main class="gd">
+  <section class="gd-hero phones" aria-labelledby="headline">
+    <div class="gd-room" aria-hidden="true"><i class="a"></i></div>
+    <div class="wrap gd-head">
+      <h1 id="headline"><span>电脑在办事，</span><span>你在路上也能确认</span></h1>
+      <p>手机伴侣连着你自己的那台电脑。看进展、确认写入、把照片发到项目里。</p>
+      <div class="gd-cta">
+        <a class="btn btn-primary btn-lg" href={href('/download/')}>先装桌面端</a>
+        <a class="btn btn-lg" href="#platforms">看各平台状态</a>
+      </div>
     </div>
-  </div>
-
-  
-  <div class="stage" style="padding-top:64px">
+    <div class="gd-desk">
+      <img class="gd-guide mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
     <label class="preview-picker" hidden>体验场景
       <select aria-controls="phone-previews"><option value="progress">看进展</option><option value="decision" selected>确认写入</option><option value="upload">发到项目</option></select>
     </label>
-    <div class="phones" id="phone-previews">
+    <div class="phone-row" id="phone-previews">
       <div class="phone progress-demo">
         <div class="top">进展</div>
-        <details class="tile"><summary>配方实验记录员</summary><p>正在整理 F-02 和 F-03 的实验记录。</p><span class="st run">进行中</span></details>
-        <details class="tile"><summary>数据校验员</summary><p>按日核对检测表里的待测项。</p><span class="st">每天 08:00</span></details>
-        <details class="tile"><summary>周报助手</summary><p>汇总本周的实验进展，保留出处。</p><span class="st">周五 17:00</span></details>
+        <details class="tile" open><summary>配方实验记录员</summary><p>正在整理 F-02 和 F-03 的实验记录。</p><span class="st run">进行中</span></details>
+        <details class="tile" open><summary>数据校验员</summary><p>按日核对检测表里的待测项。</p><span class="st">每天 08:00</span></details>
+        <details class="tile" open><summary>周报助手</summary><p>汇总本周的实验进展，保留出处。</p><span class="st">周五 17:00</span></details>
       </div>
       <div class="phone mid decision" id="decision-demo">
         <div class="top">写入确认 <span class="tag">交互示例</span></div>
@@ -87,82 +83,43 @@ const android = await platformStatus('android');
       </div>
     </div>
   </div>
+    <p class="gd-made">界面示意，按钮可以点，不会写入任何项目。</p>
+  </section>
 
-  <div class="wrap">
-    <section class="sec" id="platforms">
-      <div class="sec-head"><h2>用哪一端配对</h2><p>先安装个人版桌面端，用获准账号登录手机，再在电脑上确认配对。</p></div>
-      <div class="grid g2">
-        <div class="card" style="padding:20px"><h3>手机浏览器</h3><p>获准账号可试用。账号暂未开放时，联系邀请方确认资格。</p>{ENDPOINTS.account && <a class="link" href={`${ENDPOINTS.account}/m/`}>打开手机伴侣</a>}</div>
-        <div class="card" style="padding:20px"><h3>Android</h3><p>{android.label}</p><a class="link" href={href('/download/')}>查看获取方式</a></div>
-        <div class="card" style="padding:20px"><h3>微信小程序</h3><p>规划中。</p><a class="link" href="#weapp">查看当前能力</a></div>
-        <div class="card" style="padding:20px"><h3>iOS</h3><p>原生版本规划中。获准账号可以先试用手机浏览器入口。</p></div>
-      </div>
-      <p class="muted" style="margin-top:18px">未完成配对时，回桌面检查设备授权。换手机或不再使用时，在桌面的手机设置里吊销旧设备。</p>
-    </section>
-    <section class="sec" id="discover">
-      <div class="sec-head"><h2>打开手机，接着看项目</h2><p>以下为新版发现页演示，实际可见功能取决于桌面版本、项目权限与手机端开放档。</p></div>
-      <div class="grid g2">
-        <div class="card" style="padding:20px"><h3>问答</h3><p>对项目提问。可以从设备、测点或 Wiki 带入引用，再自行确认发送。</p></div>
-        <div class="card" style="padding:20px"><h3>发现</h3><p>查看项目的越限读数和待确认资料。在 Wiki 里打开它引用的文档版本。新版浏览器与 Android 候选版支持三维预览，无法渲染时显示平面。</p></div>
-        <div class="card" style="padding:20px"><h3>收件箱</h3><p>查收项目事项与电脑回执。可确认的操作由账号开放档决定。</p></div>
-        <div class="card" style="padding:20px"><h3>我的</h3><p>查看配对状态，管理本机缓存和离线待发内容。</p></div>
-      </div>
-    </section>
-    <section class="sec">
-      <div class="grid g3">
-        <div class="card media reveal"><div class="cover"><div class="panel" style="max-width:240px">
-          <div class="row"><span>配方实验记录员</span><span class="st run">进行中</span></div>
-          <div class="row"><span>数据校验员</span><span class="st">08:00</span></div>
-          <div class="row"><span>周报助手</span><span class="st">周五</span></div></div></div><div class="body"><h3>看进展</h3></div></div>
-        <div class="card media reveal"><div class="cover"><div class="panel" style="max-width:240px">
-          <div class="hd">写入项目文件<span class="st warn">待确认</span></div>
-          <div class="acts"><span class="mbtn">稍后</span><span class="mbtn p">确认</span></div></div></div><div class="body"><h3>确认写操作</h3></div></div>
-        <div class="card media reveal"><div class="cover"><div class="panel" style="max-width:240px;display:flex;gap:10px;align-items:center">
-          <span class="ic" style="margin:0"><Icon name="file" size={18} /></span>
-          <div><b>B-1024 耐擦洗记录.jpg</b><div class="faint" style="font-size:12px">→ 水性涂料配方研发</div></div></div></div><div class="body"><h3>拍照发到项目</h3></div></div>
-      </div>
-    </section>
+  <section class="wrap gd-part" id="platforms" aria-labelledby="platforms-heading">
+    <h2 id="platforms-heading">用哪一端配对</h2>
+    <p class="sub">先安装个人版桌面端，用获准账号登录手机，再在电脑上确认配对。</p>
+    <dl class="gd-list">
+      <div><dt>手机浏览器</dt><dd>获准账号可试用。账号暂未开放时，联系邀请方确认资格。{ENDPOINTS.account && <a class="link" href={`${ENDPOINTS.account}/m/`}>打开手机伴侣</a>}</dd></div>
+      <div><dt>Android</dt><dd><span>{android.label}</span><a class="link" href={href('/download/')}>查看获取方式</a></dd></div>
+      <div id="weapp"><dt>微信小程序</dt><dd>规划中。正式开放时间以发布公告为准。</dd></div>
+      <div><dt>iOS</dt><dd>原生版本规划中。获准账号可以先试用手机浏览器入口。</dd></div>
+    </dl>
+    <p class="gd-note">未完成配对时，回桌面检查设备授权。换手机或不再使用时，在桌面的手机设置里吊销旧设备。</p>
+  </section>
 
-    
-    <section class="sec">
-      <div class="sec-head center"><h2>手机与电脑之间加密传输</h2></div>
-      <div class="relay">
-        <div class="card"><div class="ic"><Icon name="phone" size={18} /></div><b>手机</b></div>
-        <span class="wire"></span>
-        <div class="card"><div class="ic blue"><Icon name="lock" size={18} /></div><b>端到端加密中继</b></div>
-        <span class="wire"></span>
-        <div class="card"><div class="ic"><Icon name="desktop" size={18} /></div><b>你的电脑</b></div>
-      </div>
-      <p class="muted" style="text-align:center;margin-top:20px">中继处理连接时刻、设备路由和密文长度。电脑离线时，文字和链接可加密暂存最多七天，附件留在手机待发。发起问答时需配对电脑在线。</p>
-      <p style="text-align:center;margin-top:12px"><a class="link" href={href('/egress/#mobile_relay')}>查看配对与中继的数据去向</a></p>
-    </section>
+  <section class="wrap gd-part" id="discover" aria-labelledby="discover-heading">
+    <h2 id="discover-heading">打开手机，接着看项目</h2>
+    <p class="sub">实际可见功能取决于桌面版本、项目权限与手机端开放档。</p>
+    <dl class="gd-list">
+      <div><dt>问答</dt><dd>对项目提问。可以从设备、测点或 Wiki 带入引用，再自行确认发送。</dd></div>
+      <div><dt>发现</dt><dd>查看项目的越限读数和待确认资料。在 Wiki 里打开它引用的文档版本。新版浏览器与 Android 候选版支持三维预览，无法渲染时显示平面。</dd></div>
+      <div><dt>收件箱</dt><dd>查收项目事项与电脑回执。可确认的操作由账号开放档决定。</dd></div>
+      <div><dt>我的</dt><dd>查看配对状态，管理本机缓存和离线待发内容。</dd></div>
+    </dl>
+  </section>
 
-    <section class="sec" id="weapp">
-      <div class="grid duo even">
-        <div>
-          <h2 style="font-size:clamp(28px,3.6vw,40px)">微信小程序</h2>
-          <p class="muted" style="font-size:16px;margin-top:12px">小程序工程预览使用平面孪生。正式开放时间以发布公告为准。</p>
-          <span class="tag" style="margin-top:20px">规划中</span>
-        </div>
-        <div class="fv" style="padding:40px">
-          <div class="phone wx">
-            <span class="capsule"></span>
-            <div class="top">格物</div>
-            <div class="tile"><b>我的电脑</b>在线</div>
-            <div class="tile"><b>周报草稿</b>每条注明出处</div>
-            <div class="tile"><b>待你确认</b>1 项</div>
-            <div class="act"><span>稍后</span><span class="p">查看</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+  <section class="gd-part gd-band" aria-labelledby="relay-heading"><div class="wrap">
+    <h2 id="relay-heading">手机与电脑之间加密传输</h2>
+    <ol class="relay"><li>手机</li><li>端到端加密中继</li><li>你的电脑</li></ol>
+    <div class="gd-cols">
+      <div><h3>中继看得到</h3><ul><li>连接时刻</li><li>设备路由</li><li>密文长度</li></ul></div>
+      <div><h3>电脑离线时</h3><ul><li>文字和链接可加密暂存最多七天</li><li>附件留在手机待发</li><li>发起问答时需配对电脑在线</li></ul></div>
+    </div>
+    <a class="link" href={href('/egress/#mobile_relay')}>查看配对与中继的数据去向</a>
+  </div></section>
 
-  <div class="final">
-    <img class="mascot" src={href('/brand/mascot.webp')} alt="" width="512" height="512" />
-    <h2>先装桌面端，再配手机。</h2>
-    <div class="cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a></div>
-  </div>
+  <RoomEnd title="先装桌面端，再配手机。"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a></RoomEnd>
 </main>
 <script>
   const english = document.documentElement.lang === 'en';

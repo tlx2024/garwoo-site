@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import RoomTop from '../components/RoomTop.astro';
+import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
 import Icon from '../components/Icon.astro';
 import { desktopCta } from '../data/status';
 const cta = await desktopCta();
 ---
-<Base title="价格" description="格物价格：客户端免费，官方 AI 按积分；接自己的模型不扣积分。页面金额为示例。" page="pricing">
+<Base title="价格" description="格物价格：客户端免费，官方 AI 按积分；接自己的模型不扣积分。页面金额为示例。" page="pricing" room="theme">
 <style is:global>
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .plan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column}
@@ -26,7 +28,7 @@ const cta = await desktopCta();
 .cost .num small{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
 </style>
 <main>
-  <div class="wrap hero center" style="padding-bottom:40px">
+  <RoomTop>
     <h1>价格</h1>
     <p class="lede">记录、曲线、提醒和小结在本机完成，不花模型费用。</p>
     <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap">
@@ -36,7 +38,7 @@ const cta = await desktopCta();
       </div>
       <span class="tag">示例价格 · 购买未开放</span>
     </div>
-  </div>
+  </RoomTop>
 
   
   <div class="wrap" id="tab-personal">
@@ -107,10 +109,10 @@ const cta = await desktopCta();
           </tbody>
         </table>
       </div>
-      <div class="grid g2" style="margin-top:24px">
-        <div class="card"><div class="ic"><Icon name="clock" size={18} /></div><h3>先确认额度</h3><p class="muted" style="margin-top:8px">第一次用官方 AI 时确认一次额度，默认 30 积分；期间问答与起草共用，按实际扣减。空闲 15 分钟或手动结束后，退回没用完的部分。</p></div>
-        <div class="card"><div class="ic"><Icon name="cpu" size={18} /></div><h3>自带模型</h3><p class="muted" style="margin-top:8px">接 OpenAI 兼容地址或本机 Ollama 后，请求直接发到你配置的地址，不经格物网关，不扣积分。</p></div>
-      </div>
+      <dl class="gd-list">
+        <div><dt>先确认额度</dt><dd>第一次用官方 AI 时确认一次额度，默认 30 积分；期间问答与起草共用，按实际扣减。空闲 15 分钟或手动结束后，退回没用完的部分。</dd></div>
+        <div><dt>自带模型</dt><dd>接 OpenAI 兼容地址或本机 Ollama 后，请求直接发到你配置的地址，不经格物网关，不扣积分。</dd></div>
+      </dl>
     </section>
 
     <section class="sec">
@@ -157,7 +159,7 @@ const cta = await desktopCta();
     </div>
   </div>
 
-  <section class="sec" style="padding-bottom:64px">
+  <section class="sec">
     <div class="wrap faq">
       <h2>常见问题</h2>
       <div>
@@ -169,6 +171,7 @@ const cta = await desktopCta();
       </div>
     </div>
   </section>
+  <RoomEnd title="先免费用起来。"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a><a class="btn btn-lg" href={href('/egress/')}>完整出网清单</a></RoomEnd>
 </main>
 <script is:inline>
 (function () {

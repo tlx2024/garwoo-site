@@ -15,8 +15,8 @@ if (!work) throw new Error('用法：node scripts/room/render.mjs <工作目录>
 const dir = path.resolve(work, draft ? 'draft' : 'final');
 fs.mkdirSync(dir, { recursive: true });
 
-// 图层名：构图 h 首屏、s 滚动场景、e 结尾；数字是光源，0 环境、1 和 2 晨光、3 夕照、4 台灯
-const SCENE = { h: [0, 1920], s: [1, 1920], e: [2, 1600] };
+// 图层名：构图 h 首屏、s 滚动场景、e 结尾、p 三台手机、n 夜班；数字是光源，0 环境、1 和 2 晨光、3 夕照、4 台灯
+const SCENE = { h: [0, 1920], s: [1, 1920], e: [2, 1600], p: [3, 1920], n: [4, 1920] };
 const samples = (name) => ({ h2: 30, h4: 36, e0: 24, e1: 24, e4: 28 })[name] ?? 40;
 const look = JSON.parse(fs.readFileSync(path.join(here, 'look.json'), 'utf8'));
 const images = picked.length ? picked : Object.keys(look);

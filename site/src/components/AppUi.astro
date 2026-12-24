@@ -6,6 +6,8 @@ interface Props { name: string; now?: 'before' | 'after'; live?: boolean; class?
 const { name, now, live = false, class: extra } = Astro.props;
 const all = import.meta.glob<string>('../data/app-ui/*.html', { query: '?raw', import: 'default', eager: true });
 const html = all[`../data/app-ui/${name}.html`].replaceAll('src="/brand/', `src="${href('/brand/')}`);
-const root = `<template shadowrootmode="open"><link rel="stylesheet" href="${href('/ui/app-ui.css')}">${html}</template>`;
+const sheet = name.startsWith('desk-') ? 'desk-ui' : 'app-ui';
+const logos = sheet === 'desk-ui' ? `--logo-light:url(${href('/brand/wordmark-light.webp')});--logo-dark:url(${href('/brand/wordmark-dark.webp')})` : undefined;
+const root = `<template shadowrootmode="open"><link rel="stylesheet" href="${href(`/ui/${sheet}.css`)}">${html}</template>`;
 ---
-<div class:list={['ui', extra]} data-ui={name} data-now={now} lang="zh-CN" aria-hidden={live ? undefined : 'true'} inert={live ? undefined : true}><Fragment set:html={root} /></div>
+<div class:list={['ui', extra]} data-ui={name} data-now={now} style={logos} lang="zh-CN" aria-hidden={live ? undefined : 'true'} inert={live ? undefined : true}><Fragment set:html={root} /></div>

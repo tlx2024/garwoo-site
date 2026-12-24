@@ -1,0 +1,199 @@
+/* 房间：首页和几个产品页共用的光影、窗口和结尾。--u 是屋子里的一个单位，窗口、嘎呜和光影都按它摆，缩放时一起走。
+   光影图宽 25.6u、高 15.8u，桌面与窗口的接触线在图底往上 2.3u。 */
+.gd{--wall:#d2d2dc;--dusk:#b9b3c3;--on-wall:#161b26;--on-wall-2:#3f485a}
+.gd h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.03em;line-height:1.15}
+.gd .ui{--ui-logo:var(--logo-light);height:100%}
+.gd-cta{display:flex;gap:12px;flex-wrap:wrap}
+.gd .btn-lg{height:48px;padding:0 24px;border-radius:10px;font-size:16px}
+body[data-room]{overflow-x:clip}
+/* 滚进这一天以后，页头跟着屋里的光走 */
+.site-header.in-day{background:transparent;backdrop-filter:blur(14px);border-color:transparent}
+.site-header.in-day.night:not(.menu-open){--ink:#f3efe9;--ink-soft:#dcd6cf;--muted:#c9c2ba;--panel:rgba(255,255,255,.08);--panel-2:rgba(255,255,255,.12);--line-strong:rgba(255,255,255,.2)}
+.site-header.night:not(.menu-open) .logo .for-light{display:none}.site-header.night:not(.menu-open) .logo .for-dark{display:inline-block}
+body[data-room] .site-header:not(.scrolled,.menu-open){background:transparent;backdrop-filter:none}
+
+.gd-win{position:relative;border-radius:calc(var(--u)*.1);overflow:hidden;background:var(--panel);
+  box-shadow:0 0 0 1px rgba(16,24,40,.1),0 calc(var(--u)*.02) calc(var(--u)*.06) rgba(16,24,40,.12),0 calc(var(--u)*.3) calc(var(--u)*.9) calc(var(--u)*-.3) rgba(23,28,56,.34)}
+.gd-win::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.gd-guide{position:absolute;width:calc(var(--u)*3.56);height:auto;bottom:calc(var(--u)*-.92);user-select:none}
+
+/* 首屏 */
+.gd-hero{--w:max(min(1120px,74vw),43.75vw);--u:calc(var(--w)/11.2);position:relative;margin-top:-61px;padding-top:61px;overflow:hidden;background:var(--wall);color:var(--on-wall);isolation:isolate}
+.gd-room{position:absolute;z-index:-1;left:50%;bottom:0;width:calc(var(--u)*25.6);height:calc(var(--u)*15.8);margin-left:calc(var(--u)*-12.8);
+  mask-image:linear-gradient(transparent,#000 14%)}
+.gd-room i{position:absolute;inset:0;background:url(../assets/room/hero-day.webp) center/100% 100%}
+.gd-room .b{background-image:url(../assets/room/hero-day-b.webp);animation:gd-sway 9s ease-in-out infinite alternate}
+@keyframes gd-sway{0%,8%{opacity:0}92%,to{opacity:1}}
+/* 桌面端是傍晚，手机页桌上立着三台手机，企业版是夜班 */
+.gd-hero.dusk{--wall:var(--dusk)}
+.gd-hero:is(.dusk,.phones,.shift) .b{display:none}
+.gd-hero.dusk .a{background-image:url(../assets/room/hero-dusk.webp)}
+.gd-hero.phones .a{background-image:url(../assets/room/phones-day.webp)}
+.gd-hero.shift .a{background-image:url(../assets/room/shift.webp)}
+.gd-head{padding-top:clamp(40px,6.6vh,76px);text-align:center}
+.gd-head h1{font-size:clamp(40px,5.6vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1.08}
+/* 标题按意群断行 */
+:is(.gd-head,.gd-top) h1>span{display:inline-block}
+html[lang="en"] :is(.gd-head,.gd-top) h1>span{display:inline}
+html[lang="en"] .gd-hero.phones h1>span{display:block}
+.gd-head p{max-width:34em;margin:20px auto 0;color:var(--on-wall-2);font-size:clamp(16px,1.35vw,19px);line-height:1.65;text-wrap:balance}
+.gd-head .gd-cta{justify-content:center;margin-top:28px}
+.gd-hero .gd-desk{position:relative;width:var(--w);margin:clamp(36px,5.4vh,60px) auto 0;padding-bottom:calc(var(--u)*2.32)}
+.gd-hero .gd-win{height:calc(var(--u)*7.18)}
+.gd-hero .slim{display:none}
+/* 嘎呜站在窗口上沿 */
+.gd-hero .gd-guide{width:calc(var(--u)*2.14);left:calc(50% + var(--u)*3);top:calc(var(--u)*-1.77);bottom:auto}
+.gd-made{position:absolute;right:24px;bottom:16px;color:var(--on-wall-2);font-size:12px}
+.gd-hero .gd-head>*,.gd-hero .gd-desk{animation:gd-rise 1s cubic-bezier(.2,.7,.2,1) backwards}
+.gd-hero .gd-head>:nth-child(2){animation-delay:.08s}.gd-hero .gd-head>:nth-child(3){animation-delay:.16s}.gd-hero .gd-desk{animation-delay:.1s}
+@keyframes gd-rise{from{opacity:0;transform:translateY(24px)}}
+
+html[lang="en"] .gd-head h1{letter-spacing:-.03em;text-wrap:balance}
+@media (min-width:1081px){html[lang="en"] .gd-head h1{font-size:72px}}
+
+/* 两栏清单 */
+.gd-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);max-width:960px;margin:clamp(40px,5vw,64px) auto 0}
+.gd-cols h3{padding-bottom:16px;border-bottom:2px solid var(--ink);font-size:20px}
+.gd-cols ul{margin:0;padding:0;list-style:none;font-size:17px;line-height:1.6}
+.gd-cols li{padding:14px 0;border-bottom:1px solid var(--line)}
+.gd-cols p,.gd-cols .link{margin-top:18px;color:var(--muted);font-size:15px}.gd-cols .link{color:var(--primary)}
+
+.gd-sky{position:absolute;z-index:-1;left:50%;bottom:0;width:max(100%,calc(var(--u)*25.6));height:max(100%,calc(var(--u)*15.8));transform:translateX(-50%);
+  background:var(--wall) bottom center/calc(var(--u)*25.6) calc(var(--u)*15.8) no-repeat;transition:opacity 1.2s ease}
+
+/* 换着看：一排名字，下面一扇窗 */
+.gd-more{--u:100px;padding-top:clamp(88px,11vw,152px)}
+.gd-more h2{text-align:center}
+.gd-pick{display:flex;justify-content:center;gap:clamp(18px,2.6vw,36px);margin-top:36px;overflow-x:auto;scrollbar-width:none}
+.gd-pick::-webkit-scrollbar{display:none}
+.gd-pick button{flex:none;padding:8px 0 10px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:clamp(16px,1.5vw,20px);cursor:pointer;transition:color .2s,border-color .2s}
+.gd-pick button:hover{color:var(--ink)}
+.gd-pick button[aria-selected="true"]{border-color:var(--primary);color:var(--ink);font-weight:600}
+.gd-line{display:flex;justify-content:center;gap:8px 20px;flex-wrap:wrap;margin:22px 0 28px;color:var(--muted);font-size:17px;text-align:center}
+.gd-line q{color:var(--ink)}
+.gd-app .gd-win{height:680px}
+@media (min-width:1201px){.gd-app .ui{zoom:.8875}}
+.gd-app:not([hidden]) .gd-win{animation:gd-rise .5s cubic-bezier(.2,.7,.2,1)}
+.gd-note{margin-top:32px;color:var(--muted);font-size:14px;text-align:center}
+
+/* 三栏步骤、两栏说明：靠线和字，不用卡片 */
+.gd-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin:clamp(36px,4vw,56px) 0 0;padding:0;list-style:none;counter-reset:n}
+.gd-steps>*{padding-top:22px;border-top:2px solid var(--ink)}
+.gd-steps h3{font-size:21px;letter-spacing:-.02em}
+.gd-steps li h3::before{counter-increment:n;content:counter(n);display:block;margin-bottom:14px;color:var(--primary);font-size:15px;font-weight:600;letter-spacing:0}
+.gd-steps p{margin-top:10px;color:var(--muted);font-size:17px;line-height:1.7}
+.gd-steps .link{margin-top:14px}
+.gd-list{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,6vw,88px);margin:clamp(32px,4vw,52px) 0 0}
+.gd-list>div{padding:24px 0 26px;border-top:1px solid var(--line-strong)}
+.gd-list dt{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.gd-list dd .link{display:flex;width:fit-content;margin-top:8px}
+.gd-list dd{margin:8px 0 0;color:var(--muted);font-size:16px;line-height:1.7}
+.gd-cols.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);max-width:none}
+.gd-part{padding-top:clamp(88px,11vw,152px)}
+:is(.gd-part,.gd-part>.wrap)>h2{max-width:18em;text-wrap:balance}
+:is(.gd-part,.gd-part>.wrap)>.sub{max-width:38em;margin-top:16px;color:var(--muted);font-size:clamp(17px,1.4vw,19px);line-height:1.65}
+.gd-part>.link,.gd-part>.wrap>.link{margin-top:32px}
+.gd-part .gd-note{text-align:left}
+.gd-part .gd-cols{max-width:none}
+/* 整幅浅底的一段，用来分开前后的白 */
+.gd-band{margin-top:clamp(88px,11vw,152px);padding:clamp(72px,8vw,112px) 0;background:var(--bg-2)}
+.gd-band+.gd-end{margin-top:0}
+.gd-line .link{font-size:17px}
+
+/* 安静页面的页首：只有墙和光 */
+.gd-top{position:relative;isolation:isolate;overflow:hidden;margin-top:-61px;padding:calc(61px + clamp(64px,8vw,120px)) 0 clamp(56px,6vw,88px);text-align:center}
+.gd-top .gd-sky{inset:0;width:auto;height:auto;transform:none;background:var(--wall) url(../assets/room/end-day.webp) 50% 8%/max(100%,1500px) auto no-repeat;mask-image:linear-gradient(#000 30%,transparent)}
+.gd-top h1{font-size:clamp(38px,5vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
+.gd-top .lede{max-width:36em;margin:20px auto 0;color:var(--on-wall-2);font-size:clamp(16px,1.35vw,19px);line-height:1.7;text-wrap:balance}
+.gd-top .gd-cta{justify-content:center;margin-top:28px}
+.gd-top .tag{background:var(--panel)}
+html[lang="en"] .gd-top h1{letter-spacing:-.03em}
+
+/* 三台手机立在桌上。每台占 2.8u × 5.7u，位置与光影图里的立板对齐 */
+.gd-hero.phones{--u:max(min(100px,max(5.54vw,min(80px,9.09vw))),3.92vw);--w:calc(var(--u)*11.2)}
+.phones .phone-row{display:flex;justify-content:center;align-items:stretch;gap:calc(var(--u)*.9)}
+.phones .phone{width:calc(var(--u)*2.8);height:auto;min-height:calc(var(--u)*5.7);border-radius:calc(var(--u)*.45)}
+.gd-hero.phones .gd-guide{width:calc(var(--u)*3.56);left:calc(50% - var(--u)*9.15);top:auto;bottom:calc(var(--u)*1.4)}
+@media (max-width:1240px){.gd-hero.phones .gd-guide{display:none}}
+
+/* 夜班：字在左，窗在右 */
+.gd-hero.shift{--u:max(min(100px,7.6vw,10.6vh),3.92vw);display:flex;flex-direction:column;justify-content:flex-end;--w:auto;--wall:#363537;--on-wall:#f3efe9;--on-wall-2:#c9c2ba;min-height:calc(var(--u)*9.4)}
+.gd-hero.shift .gd-head{position:absolute;left:calc(50% - var(--u)*6);bottom:calc(var(--u)*5);width:calc(var(--u)*4.7);max-width:none;padding:0;text-align:left}
+.gd-hero.shift .gd-head h1{font-size:calc(var(--u)*.6);white-space:normal;letter-spacing:-.04em}
+.gd-hero.shift .gd-head h1 span{display:block;margin-top:.5em;font-size:.44em;font-weight:500;letter-spacing:-.01em;line-height:1.4}
+.gd-hero.shift .gd-head p{margin:14px 0 0;font-size:16px;text-wrap:pretty}
+.gd-hero.shift .gd-cta{justify-content:flex-start;margin-top:22px}
+.gd-hero.shift .gd-desk{width:calc(var(--u)*7.2);margin:clamp(24px,4vh,48px) 0 0 calc(50% - var(--u))}
+.gd-hero.shift .gd-win{height:calc(var(--u)*5.74);background:#1e293b;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 calc(var(--u)*.3) calc(var(--u)*.9) calc(var(--u)*-.2) rgba(0,0,0,.6)}
+.gd-hero.shift .gd-win::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.gd-hero.shift .gd-win img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.gd-hero.shift .gd-guide{width:calc(var(--u)*3.56);left:calc(50% - var(--u)*6.6);top:auto;bottom:calc(var(--u)*1.4)}
+
+/* 结尾：同一间屋子，窗口收走，只剩光 */
+.gd-end{--u:max(76px,3.92vw);box-sizing:border-box;position:relative;overflow:hidden;isolation:isolate;margin-top:clamp(96px,12vw,168px);min-height:clamp(480px,48vw,760px);padding-bottom:calc(var(--u)*4.7);background:var(--wall);color:var(--on-wall)}
+.gd-end .gd-sky{background-image:url(../assets/room/end-day.webp)}
+.gd-end .gd-guide{left:calc(50% - var(--u)*1.82);bottom:calc(var(--u)*1.42)}
+.gd-end .wrap{padding-top:clamp(72px,8vw,120px);text-align:center}
+.gd-end h1{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.035em;line-height:1.15}
+.gd-end p{margin-top:14px;color:var(--on-wall-2);font-size:17px}
+.gd-end .gd-cta{justify-content:center;margin-top:28px}
+
+/* 暗色主题：首屏换成开着台灯的夜里 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gd .ui{--ui-logo:var(--logo-dark)}
+  :root:not([data-theme="light"]) .gd{--wall:#363537;--dusk:#2f2c30;--on-wall:#f3efe9;--on-wall-2:#c9c2ba}
+  :root:not([data-theme="light"]) .gd-hero:not(.phones,.shift) .a{background-image:url(../assets/room/hero-night.webp)}
+  :root:not([data-theme="light"]) .gd-hero.phones .a{background-image:url(../assets/room/phones-night.webp)}
+  :root:not([data-theme="light"]) .gd-room .b{display:none}
+  :root:not([data-theme="light"]) .gd-top .gd-sky{background-image:url(../assets/room/end-night.webp)}
+  :root:not([data-theme="light"]) .gd-end .gd-sky{background-image:url(../assets/room/end-night.webp)}
+  :root:not([data-theme="light"]) .s1{background-image:url(../assets/room/day-dark.webp)}
+  :root:not([data-theme="light"]) .s2{background-image:url(../assets/room/dusk-dark.webp)}
+  :root:not([data-theme="light"]) .gd-win{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px -20px rgba(0,0,0,.6)}
+  :root:not([data-theme="light"]) .gd-win::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}}
+:root[data-theme="dark"] .gd .ui{--ui-logo:var(--logo-dark)}
+:root[data-theme="dark"] .gd{--wall:#363537;--dusk:#2f2c30;--on-wall:#f3efe9;--on-wall-2:#c9c2ba}
+:root[data-theme="dark"] .gd-hero:not(.phones,.shift) .a{background-image:url(../assets/room/hero-night.webp)}
+:root[data-theme="dark"] .gd-hero.phones .a{background-image:url(../assets/room/phones-night.webp)}
+:root[data-theme="dark"] .gd-room .b{display:none}
+:root[data-theme="dark"] .gd-top .gd-sky{background-image:url(../assets/room/end-night.webp)}
+:root[data-theme="dark"] .gd-end .gd-sky{background-image:url(../assets/room/end-night.webp)}
+:root[data-theme="dark"] .s1{background-image:url(../assets/room/day-dark.webp)}
+:root[data-theme="dark"] .s2{background-image:url(../assets/room/dusk-dark.webp)}
+:root[data-theme="dark"] .gd-win{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px -20px rgba(0,0,0,.6)}
+:root[data-theme="dark"] .gd-win::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* 手机：窗口换成窄版，屋子跟着靠近 */
+@media (max-width:760px){
+  .gd-hero{--w:calc(100vw - 32px);--u:calc(var(--w)/6.6)}
+  .gd-hero .wide{display:none}.gd-hero .slim{display:block}
+  .gd-hero .gd-win{height:calc(var(--u)*8.6)}
+  .gd-hero .gd-desk{margin-top:92px}
+  .gd-hero .gd-guide{width:calc(var(--u)*2);left:calc(50% + var(--u)*1.05);top:calc(var(--u)*-1.65)}
+  .gd-room{margin-left:calc(var(--u)*-15.7)}
+  .gd-hero:not(.phones,.shift) .a{background-image:url(../assets/room/day.webp)}.gd-room .b{display:none}
+  .gd-hero.dusk .a{background-image:url(../assets/room/dusk.webp)}
+  .gd-head h1{font-size:clamp(36px,11.2vw,52px);text-wrap:balance}
+  .gd-made{right:0;left:0;text-align:center}
+  .gd-cols{grid-template-columns:1fr}
+  .gd-pick{justify-content:flex-start;margin-left:-16px;margin-right:-16px;padding:0 16px}
+  .gd-line{justify-content:flex-start;text-align:left}
+  .gd-app .gd-win{height:560px}
+  .gd-more h2,.gd-note{text-align:left}
+  .gd-steps,.gd-list,.gd-cols.three{grid-template-columns:1fr}
+  .gd-steps{gap:32px}
+  .gd-hero.phones{--u:min(92px,23.5vw)}
+  .gd-end{--u:58px;min-height:520px}
+  .gd-end .wrap{padding-top:64px}
+  .gd-top h1{font-size:8.6vw}
+  .gd-hero.dusk h1{font-size:min(10.2vw,52px)}
+  .gd-hero.phones .gd-desk{width:auto;margin-top:28px}
+  .gd-hero.phones .gd-room{margin-left:calc(var(--u)*-12.8)}
+}
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
+  .gd-hero.shift{--u:calc((100vw - 32px)/7.2);min-height:0}
+  .gd-hero.shift .gd-head{position:static;width:auto;padding:44px 16px 0}
+  .gd-hero.shift .gd-head h1{font-size:clamp(38px,11vw,56px)}
+  .gd-hero.shift .gd-desk{width:auto;margin:40px 16px 0}
+  .gd-hero.shift .gd-room{margin-left:calc(var(--u)*-15.4)}
+  .gd-hero.shift .gd-guide{display:none}
+}

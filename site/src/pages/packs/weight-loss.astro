@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RoomEnd from '../../components/RoomEnd.astro';
 import AppUi from '../../components/AppUi.astro';
 import { desktopCta } from '../../data/status';
 import { href } from '../../lib/url';
@@ -63,7 +64,7 @@ const faqs = [
   <section class="wrap faq s-faq"><h2>常见问题</h2>
     <div>{faqs.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
-  <div class="final"><h2>从周一的第一句开始。</h2><div class="cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href={href('/packs/')}>看其他模板</a></div></div>
+  <RoomEnd title="从周一的第一句开始。"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href={href('/packs/')}>看其他模板</a></RoomEnd>
 </main>
 <style>
 .d-part{padding-top:72px}.d-sub{margin-top:10px;color:var(--muted);font-size:16px}

@@ -7,8 +7,10 @@ import { t } from '../lib/i18n';
 
 interface Props {
   page?: string;
+  /** 页首的墙总是暗的，页头先用浅字，滚过以后再恢复。 */
+  night?: boolean;
 }
-const { page = '' } = Astro.props;
+const { page = '', night } = Astro.props;
 const copy = t('zh');
 const cta = await desktopCta();
 const cur = (p: string) => (page === p ? 'page' : undefined);
@@ -27,7 +29,7 @@ const links = [
   { page: 'docs', label: copy.docs, to: '/docs/' },
 ];
 ---
-<header class="site-header" id="hdr">
+<header class:list={['site-header', { 'in-day night': night }]} id="hdr" data-night={night || undefined}>
   <div class="wrap nav">
     <a class="logo" href={href('/')} aria-label="格物首页">
       <img class="for-light" src={href('/brand/logo-light.webp')} alt="格物 Garwoo" />

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RoomEnd from '../../components/RoomEnd.astro';
 import { href } from '../../lib/url';
 import { PACKS, COUNT_LABELS } from '../../data/packs';
 
@@ -112,10 +113,8 @@ const cta = await desktopCta();
     </div>
   </div>
 
-  <div class="final">
-    <img class="mascot" src={href('/brand/mascot.webp')} alt="" width="512" height="512" />
-    <h2>一个包，一个领域。</h2>
-    <div class="cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a><a class="btn btn-lg" href={href('/packs/')}>回本体市场</a></div>
-  </div>
+  <RoomEnd title="一个包，一个领域。">
+    <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a><a class="btn btn-lg" href={href('/packs/')}>回本体市场</a>
+  </RoomEnd>
 </main>
 </Base>

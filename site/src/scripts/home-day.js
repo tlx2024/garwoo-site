@@ -1,13 +1,8 @@
 // 首页动效：首屏把一句话记进真实界面；往下滚动时，屋里的光从早到晚。
+import './room.js';
+
 const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-
-// 不认识声明式 Shadow DOM 的浏览器在这里补上
-for (const t of document.querySelectorAll('template[shadowrootmode]')) {
-  const root = t.parentNode.attachShadow({ mode: 'open' });
-  root.append(t.content);
-  t.remove();
-}
 
 const SAID = '72.1 公斤';
 async function record(ui) {
@@ -73,25 +68,3 @@ const plan = () => { if (!queued) { queued = true; requestAnimationFrame(() => {
 addEventListener('scroll', plan, { passive: true });
 addEventListener('resize', plan);
 scene();
-
-// 换一个小秘书
-const tabs = [...document.querySelectorAll('.gd-pick button')];
-const pick = (tab) => {
-  for (const t of tabs) {
-    const on = t === tab;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-  }
-};
-tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => pick(tab));
-  tab.addEventListener('keydown', (event) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const next = tabs[(i + step + tabs.length) % tabs.length];
-    pick(next);
-    next.focus();
-  });
-});

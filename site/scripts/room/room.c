@@ -19,7 +19,7 @@ static inline float clampf(float x, float a, float b) { return x < a ? a : x > b
 typedef struct { uint64_t s; } R;
 static inline float rnd(R *r) { r->s ^= r->s << 13; r->s ^= r->s >> 7; r->s ^= r->s << 17; return (r->s >> 40) * (1.f / 16777216.f); }
 
-static int G; // 0 首屏构图 1 滚动场景构图
+static int G; // 0 首屏构图 1 滚动场景构图 2 结尾 3 三台手机 4 夜班
 static int W, H, SPP, MODE; // 0 环境 1 晨光A 2 晨光B 3 夕照 4 台灯
 static V SUN; static float SUNR;
 #define WALL -4.0f
@@ -70,16 +70,17 @@ static float gobo(V p, V d) { // 沿太阳方向穿过左侧的窗
 static float smin(float a, float b, float k) { float h = clampf(.5f + .5f * (b - a) / k, 0, 1); return b + (a - b) * h - k * h * (1 - h); }
 static float rbox(V p, V b, float r) { V q = v(fabsf(p.x) - b.x + r, fabsf(p.y) - b.y + r, fabsf(p.z) - b.z + r); V m = v(fmaxf(q.x, 0), fmaxf(q.y, 0), fmaxf(q.z, 0)); return len(m) + fminf(fmaxf(q.x, fmaxf(q.y, q.z)), 0) - r; }
 static float cyl(V p, float r, float h, float e) { float a = sqrtf(p.x * p.x + p.z * p.z) - r + e, b = fabsf(p.y) - h + e; return fminf(fmaxf(a, b), 0) + sqrtf(fmaxf(a, 0) * fmaxf(a, 0) + fmaxf(b, 0) * fmaxf(b, 0)) - e; }
-#define LX (G == 2 ? 4.3f : G ? 7.55f : 6.75f)
+#define LX (G == 2 ? 4.3f : G == 1 || G == 4 ? 7.55f : 6.75f)
 #define LY 3.15f
 #define LZ -1.9f
 #define LR 1.32f
 static float dome(V p) { V q = sub(p, v(LX, LY, LZ)); q.y *= 1.12f; float s = len(q) - LR, cut = -.12f - q.y; float k = .12f, h = clampf(.5f - .5f * (cut - s) / k, 0, 1); return (cut + (s - cut) * h + k * h * (1 - h)) * .88f; }
 static float stem(V p) { V q = sub(p, v(LX, 0, LZ)); float y = clampf(q.y, 0, LY), r = .26f + .62f * expf(-y * 2.6f) + .05f * y; float a = sqrtf(q.x * q.x + q.z * q.z) - r; return fmaxf(a * .72f, q.y - LY); }
-static float mug(V p) { V q = sub(p, v((G == 2 ? -2.25f : G ? -1.55f : 6.45f), .52f, 1.5f)); float o = cyl(q, .5f, .52f, .1f), in = cyl(sub(q, v(0, .16f, 0)), .42f, .52f, .08f); float c = fmaxf(o, -in); V h = sub(q, v(G ? -.52f : .52f, .0f, .12f)); float a = sqrtf(h.x * h.x + h.y * h.y) - .27f; float t = sqrtf(a * a + h.z * h.z) - .07f; return fminf(c, fmaxf(t, -(sqrtf(q.x*q.x+q.z*q.z) - .46f))); }
+#define MUGX (G == 4 ? -2.1f : G == 2 ? -2.25f : G == 1 ? -1.55f : 6.45f)
+static float mug(V p) { V q = sub(p, v(MUGX, .52f, 1.5f)); float o = cyl(q, .5f, .52f, .1f), in = cyl(sub(q, v(0, .16f, 0)), .42f, .52f, .08f); float c = fmaxf(o, -in); V h = sub(q, v(MUGX < 0 ? -.52f : .52f, .0f, .12f)); float a = sqrtf(h.x * h.x + h.y * h.y) - .27f; float t = sqrtf(a * a + h.z * h.z) - .07f; return fminf(c, fmaxf(t, -(sqrtf(q.x*q.x+q.z*q.z) - .46f))); }
 static float bookA(V p) { V q = sub(p, v(8.95f, .2f, .3f)); float c = cosf(.2f), s = sinf(.2f); return rbox(v(c * q.x + s * q.z, q.y, -s * q.x + c * q.z), v(1.25f, .2f, .9f), .05f); }
 static float bookB(V p) { V q = sub(p, v(9.0f, .56f, .25f)); float c = cosf(-.12f), s = sinf(-.12f); return rbox(v(c * q.x + s * q.z, q.y, -s * q.x + c * q.z), v(1.1f, .16f, .8f), .05f); }
-#define GX (G == 2 ? 0.f : G ? -4.55f : 3.75f)
+#define GX (G == 3 ? -7.1f : G == 2 ? 0.f : G ? -4.55f : 3.75f)
 #define GZ (G ? 1.6f : 0.f)
 #define GY (G ? 0.f : 7.2f)
 #define GS (G ? 1.f : .6f)
@@ -88,24 +89,28 @@ static float map(V p, int *id) {
   float d = dome(p), e; *id = 3; if ((e = stem(p)) < d) d = e, *id = 4; if ((e = mug(p)) < d) d = e, *id = 5; if ((e = bookA(p)) < d) d = e, *id = 6; if ((e = bookB(p)) < d) d = e, *id = 7; return d;
 }
 static V BB[4][2];
-static void boxes(void) { float mx = G == 2 ? -2.25f : G ? -1.55f : 6.45f; V b[4][2] = {{{LX - 1.5f, -.01f, -3.4f}, {LX + 1.5f, 4.5f, -.4f}}, {{mx - .95f, -.01f, .8f}, {mx + .95f, 1.1f, 2.2f}}, {{7.4f, -.01f, -1.1f}, {10.6f, .8f, 1.7f}}, {{GX - 1.1f, GY - .01f, GZ - .9f}, {GX + 1.1f, GY + 2.1f, GZ + .9f}}}; memcpy(BB, b, sizeof b); }
+static void boxes(void) { float mx = MUGX; V b[4][2] = {{{LX - 1.5f, -.01f, -3.4f}, {LX + 1.5f, 4.5f, -.4f}}, {{mx - .95f, -.01f, .8f}, {mx + .95f, 1.1f, 2.2f}}, {{7.4f, -.01f, -1.1f}, {10.6f, .8f, 1.7f}}, {{GX - 1.1f, GY - .01f, GZ - .9f}, {GX + 1.1f, GY + 2.1f, GZ + .9f}}}; memcpy(BB, b, sizeof b); }
 static int slab(V o, V d, V a, V b, float *t0, float *t1) {
   float lo = 0, hi = 1e9f; const float *O = &o.x, *D = &d.x, *A = &a.x, *B = &b.x;
   for (int i = 0; i < 3; i++) { float k = 1.f / (fabsf(D[i]) < 1e-7f ? 1e-7f : D[i]), p = (A[i] - O[i]) * k, q = (B[i] - O[i]) * k; if (p > q) { float t = p; p = q; q = t; } if (p > lo) lo = p; if (q < hi) hi = q; if (lo > hi) return 0; }
   *t0 = lo; *t1 = hi; return 1;
 }
-#define SL (G ? -.4f : -5.6f)
-#define SRR (G ? 6.2f : 5.6f)
-#define SH (G ? 6.1f : 7.2f)
+// 立在桌上的窗口：左、右、高、圆角
+static const float SLAB[5][3][4] = {{{-5.6f, 5.6f, 7.2f, .13f}}, {{-.4f, 6.2f, 6.1f, .13f}}, {{0}}, {{-5.1f, -2.3f, 5.7f, .45f}, {-1.4f, 1.4f, 5.7f, .45f}, {2.3f, 5.1f, 5.7f, .45f}}, {{-1.f, 6.2f, 5.74f, .13f}}};
+static const int SLABS[5] = {1, 1, 0, 3, 1};
 static __thread int CAM;
 static int hit(V o, V d, float max, float *T, int *ID, V *N, int shadow) {
   float best = max; int id = 0; V n = {0, 0, 0}; float t0, t1;
   if (d.z < 0) { float t = (WALL - o.z) / d.z; if (t > 1e-3f && t < best && o.y + d.y * t > -.01f) best = t, id = 1, n = v(0, 0, 1); }
   if (d.y < 0) { float t = -o.y / d.y; if (t > 1e-3f && t < best) best = t, id = 2, n = v(0, 1, 0); }
   if (shadow && id) return 1;
-  V a = v(SL + .012f, .02f, -.05f), b = v(SRR - .012f, SH - .012f, .05f);
-  int box = G != 2 && slab(o, d, a, b, &t0, &t1) && t0 > 1e-3f && t0 < best; if (box) { V p = add(o, mul(d, t0)); float cx = fmaxf(fmaxf(SL + .13f - p.x, p.x - SRR + .13f), 0), cy = fmaxf(fmaxf(.13f - p.y, p.y - SH + .13f), 0); if (cx * cx + cy * cy > .0144f) box = 0; }
-  if (box) { best = t0; id = 8; V p = add(o, mul(d, t0)); n = fabsf(p.z) > .0499f ? v(0, 0, p.z > 0 ? 1 : -1) : p.x > SRR - 1e-3f ? v(1, 0, 0) : p.x < SL + 1e-3f ? v(-1, 0, 0) : v(0, p.y > 1 ? 1 : -1, 0); if (shadow) return 1; }
+  for (int k = 0; k < SLABS[G]; k++) {
+    float l = SLAB[G][k][0], e = SLAB[G][k][1], h = SLAB[G][k][2], c = SLAB[G][k][3];
+    if (!slab(o, d, v(l + .012f, .02f, -.05f), v(e - .012f, h - .012f, .05f), &t0, &t1) || t0 <= 1e-3f || t0 >= best) continue;
+    V p = add(o, mul(d, t0)); float cx = fmaxf(fmaxf(l + c - p.x, p.x - e + c), 0), cy = fmaxf(fmaxf(c - p.y, p.y - h + c), 0);
+    if (cx * cx + cy * cy > (c - .01f) * (c - .01f)) continue;
+    best = t0; id = 8; n = fabsf(p.z) > .0499f ? v(0, 0, p.z > 0 ? 1 : -1) : p.x > e - .013f ? v(1, 0, 0) : p.x < l + .013f ? v(-1, 0, 0) : v(0, p.y > 1 ? 1 : -1, 0); if (shadow) return 1;
+  }
   for (int k = 0; k < (CAM ? 3 : 4); k++) if (slab(o, d, BB[k][0], BB[k][1], &t0, &t1) && t0 < best) {
     float t = fmaxf(t0, 2e-3f), end = fminf(t1, best); int m;
     for (int i = 0; i < 90 && t < end; i++) { V p = add(o, mul(d, t)); float e = k == 3 ? (m = 9, guide(p)) : map(p, &m); if (e < 6e-4f) { best = t; id = m; const float h = 1e-3f; int z; if (k == 3) n = norm(v(guide(v(p.x + h, p.y, p.z)) - guide(v(p.x - h, p.y, p.z)), guide(v(p.x, p.y + h, p.z)) - guide(v(p.x, p.y - h, p.z)), guide(v(p.x, p.y, p.z + h)) - guide(v(p.x, p.y, p.z - h)))); else n = norm(v(map(v(p.x + h, p.y, p.z), &z) - map(v(p.x - h, p.y, p.z), &z), map(v(p.x, p.y + h, p.z), &z) - map(v(p.x, p.y - h, p.z), &z), map(v(p.x, p.y, p.z + h), &z) - map(v(p.x, p.y, p.z - h), &z))); if (shadow) return 1; break; } t += e * .95f; }

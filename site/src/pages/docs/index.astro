@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RoomEnd from '../../components/RoomEnd.astro';
 import { href } from '../../lib/url';
 import Icon from '../../components/Icon.astro';
 ---
@@ -31,10 +32,9 @@ import Icon from '../../components/Icon.astro';
       <a class="card hover" href={href('/egress/')}><div class="ic"><Icon name="shield" size={18} /></div><h3>出网清单</h3><p>逐条列出什么会发出去。</p></a>
     </div>
   </div>
-  <div class="final">
-    <h2>没找到想看的？</h2>
-    <div class="cta"><a class="btn btn-primary btn-lg" href={href('/how/')}>看工作方式</a><a class="btn btn-lg" href={href('/enterprise/#contact')}>联系我们</a></div>
-  </div>
+  <RoomEnd title="没找到想看的？">
+    <a class="btn btn-primary btn-lg" href={href('/how/')}>看工作方式</a><a class="btn btn-lg" href={href('/enterprise/#contact')}>联系我们</a>
+  </RoomEnd>
 </main>
 <style>
   .guide-search { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }

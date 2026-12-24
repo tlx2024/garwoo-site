@@ -1,229 +1,97 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/room.css';
+import AppUi from '../components/AppUi.astro';
+import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
-import Icon from '../components/Icon.astro';
-import AppTop from '../components/AppTop.astro';
-import AppSide from '../components/AppSide.astro';
 import { desktopCta } from '../data/status';
 const cta = await desktopCta();
+const mac = cta.macos.manifest;
+const places = [
+  { id: 'project-workflow', ui: 'desk-contract', title: '开一个项目', line: '选一个文件夹。查资料、核对出处、委派智能体都在里面。', to: '/docs/first-project/', link: '按步骤走一遍' },
+  { id: 'secretary', ui: 'desk-market', title: '开一个小秘书', line: '减重、备考、记账。每天记一句，它存好、画出来，每周整理成小结。', to: '/packs/#secretaries', link: '看六个模板' },
+  { id: 'personal-assistant', ui: 'desk-assistant', title: '交给个人助理', line: '跨项目的事说一声。需要你确认的，集中放在一处。', to: '/how/', link: '看工作方式' },
+];
+const steps = [
+  ['选要用的资料', '关联电脑上的文件夹，在「文件」查看原件，把需要查证的条目收进「资料库」。'],
+  ['提问并核对出处', '在项目对话里提问，从回答打开资料版本。也可以带着当前项目范围查看对象、Wiki、图谱、驾驶舱和孪生。'],
+  ['委派后回看结果', '把补测清单交给项目智能体。需要写入时先确认，完成后从项目历史查看回写和对话纪要。'],
+];
+const more = [
+  ['从资料找到依据', '把要用的文件收进项目资料库。打开回答的引用，核对原文和版本。'],
+  ['从资料里长出本体', 'AI 从字段表提出类型和关系，你点采纳才生效。'],
+  ['一句话建智能体', '说清楚它负责什么、什么时候交、哪些事不能替你定。'],
+  ['到点就办，结果回到对话', '成功、失败或跳过，都写回约定它的那条对话。'],
+  ['在孪生里看见对象', '产线、工位和设备按本体摆开，智能体挂在对应工位上。'],
+  ['官方 AI，或你自己的模型', '用积分即开即用，也能接局域网或本机模型。设置里按月、按小秘书查看用量。'],
+];
 ---
-<Base title="桌面端" description="格物是装在你电脑上的个人秘书：开小秘书记一件事，在项目里整理资料、委派智能体，也能接你自己的 AI。" page="desktop">
-<main>
-  <div class="wrap hero center">
-    <h1>桌面端</h1>
-    <p class="lede">格物是装在你电脑上的个人秘书。<br>资料和记录放在本机，可以接你自己的 AI。</p>
-    <div class="cta">
-      <a class="btn btn-primary btn-lg" href={href('/download/')}><span><Icon name="download" size={16} /></span>{cta.label}</a>
-      <a class="btn btn-lg" href={href('/packs/weight-loss/')}>看减重小秘书</a>
+<Base title="桌面端" description="格物是装在你电脑上的个人秘书：开小秘书记一件事，在项目里整理资料、委派智能体，也能接你自己的 AI。" page="desktop" room="theme">
+<main class="gd">
+  <section class="gd-hero dusk" aria-labelledby="headline">
+    <div class="gd-room" aria-hidden="true"><i class="a"></i></div>
+    <div class="wrap gd-head">
+      <h1 id="headline">装在你电脑上的秘书</h1>
+      <p>资料和记录放在本机，可以接你自己的 AI。</p>
+      <div class="gd-cta">
+        <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a>
+        <a class="btn btn-lg" href="#start">看它能做什么</a>
+      </div>
     </div>
-  </div>
-
-  <section class="wrap d-start" aria-label="从哪里开始">
-    <a href={href('/packs/#secretaries')}><h2>开一个小秘书</h2><p>减重、备考、记账。每天记一句，它存好、画出来，每周整理成小结。</p></a>
-    <a href="#personal-assistant"><h2>交给个人助理</h2><p>跨项目的事说一声。需要你确认的，集中放在一处。</p></a>
-    <a href="#project-workflow"><h2>开一个项目</h2><p>选一个文件夹。查资料、核对出处、委派智能体都在里面。</p></a>
+    <div class="gd-desk">
+      <img class="gd-guide mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
+      <div class="gd-win"><AppUi name="desk-files" /></div>
+    </div>
+    <p class="gd-made">画面是格物个人版的真实界面，数据为虚构。</p>
   </section>
 
-  
-  <div class="stage">
-    <div class="inner">
-      <div class="app" aria-label="项目文件界面示意">
-        <div class="app-top"><AppTop title="文件 · 格物" /></div>
-        <div class="app-body">
-          <nav class="app-side"><AppSide current="专利审查" projects="水性涂料配方研发,专利审查,泵站维护,项目周报" /></nav>
-          <div class="app-main">
-            <div class="app-head">
-              <h4>专利审查 · 冷却流量控制</h4>
-              <div class="path">界面示意 · 专利审查示例</div>
-              <div class="tabs"><span>对话</span><span class="on">文件</span><span>资料库</span><span>智能体</span><span>历史</span></div>
-            </div>
-            <div class="app-chat" style="gap:8px">
-              <div class="objrow"><div><b>CN-EX-2026-0412 冷却液流量自适应控制装置.md</b><div class="k">专利 · 权利要求 1–5</div></div><span class="st ok">已入库</span></div>
-              <div class="objrow"><div><b>SR-COOL-01 冷却系统流量控制通用要求-摘录.md</b><div class="k">规范</div></div><span class="st ok">已入库</span></div>
-              <div class="objrow"><div><b>参数对照.csv</b><div class="k">5 项参数</div></div><span class="st ok">已入库</span></div>
-              <div class="objrow"><div><b>审查要点.md</b><div class="k">模板</div></div><span class="st">模板</span></div>
-              <div class="objrow"><div><b>garwoo.md</b><div class="k">项目说明</div></div><span class="st">随对话带上</span></div>
-            </div>
-          </div>
-          <aside class="app-right">
-            <div class="hd">预览 · SR-COOL-01</div>
-            <div style="border:1px solid var(--line);border-radius:6px;padding:12px;font-size:12px;line-height:1.9;color:var(--ink-soft)">
-              4.2 <mark style="background:var(--primary-soft);color:var(--ink);padding:1px 2px;border-radius:3px">回水温度报警上限不得高于 80 ℃</mark>；工艺另有规定时须在设计文件中说明理由。
-            </div>
-            <div class="objrow" style="margin-top:10px"><div><div class="k">规范条款</div><b>4.2 回水温度上限 ≤ 80 ℃</b></div><span class="tag blue">被引用</span></div>
-          </aside>
-        </div>
-      </div>
+  <section class="wrap gd-more" id="start" aria-labelledby="start-heading">
+    <h2 id="start-heading">从哪里开始都行</h2>
+    <div class="gd-pick" role="tablist" aria-label="从哪里开始">
+      {places.map((p, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={p.id} id={`tab-${p.id}`} tabindex={i === 0 ? undefined : -1}>{p.title}</button>)}
     </div>
-  </div>
-
-  <div class="wrap">
-    <section class="sec" id="project-workflow">
-      <div class="sec-head"><h2>在项目里把一件事做完</h2><p>以下为新版桌面演示。可获取的版本和资格以下载页为准。</p></div>
-      <div class="grid g3">
-        <div class="card" style="padding:20px"><h3>选要用的资料</h3><p>关联电脑上的文件夹，在「文件」查看原件，把需要查证的条目收进「资料库」。</p></div>
-        <div class="card" style="padding:20px"><h3>提问并核对出处</h3><p>在项目对话里提问，从回答打开资料版本。也可以带着当前项目范围查看对象、Wiki、图谱、驾驶舱和孪生。</p></div>
-        <div class="card" style="padding:20px"><h3>委派后回看结果</h3><p>把补测清单交给项目智能体。需要写入时先确认，完成后从项目历史查看回写和对话纪要。</p></div>
+    {places.map((p, i) => (
+      <div class="gd-app" id={p.id} role="tabpanel" aria-labelledby={`tab-${p.id}`} hidden={i > 0}>
+        <p class="gd-line"><span>{p.line}</span><a class="link" href={href(p.to)}>{p.link}</a></p>
+        <div class="gd-win"><AppUi name={p.ui} /></div>
       </div>
-      <a class="link" style="margin-top:20px" href={href('/docs/first-project/')}>按步骤走一遍</a>
-    </section>
-    <section class="sec" id="personal-assistant">
-      <div class="sec-head"><h2>用个人助理跟进跨项目的事</h2><p>用「对话」交办，在「待处理」看需要你确认的事项，到「人和事」或「记录」查找上下文。选定目标项目后，结果会回到对应任务，项目历史可打开纪要。</p></div>
-      <figure style="margin:0">
-        <img class="card" src={href('/screens/desktop-personal-assistant.webp')} alt="个人助理的对话、待处理、人和事与记录页签，以及配方研发示例项目" width="1440" height="530" loading="lazy" decoding="async" style="width:100%;height:auto" />
-        <figcaption class="muted" style="margin-top:10px">个人助理候选界面，采集于 2026-11-22，使用配方研发演示项目。可用版本见下载页。</figcaption>
-      </figure>
-    </section>
-    <div class="feature">
-      <div class="ft"><h2>从资料找到依据</h2><p>把要用的文件收进项目资料库。打开回答的引用，核对原文和版本。</p></div>
-      <div class="fv reveal">
-        <div class="panel">
-          <div class="bub-a">权利要求 1 的回水温度上限 <b>85 ℃</b><span class="cite">1</span>，高于规范 4.2 条的 80 ℃<span class="cite">2</span>。另有供液压力下限、管路设计耐压两处与规范冲突。</div>
-          <div class="objrow" style="margin-top:12px"><div><div class="k">[1] CN-EX-2026-0412 · 权利要求 1</div>“回水温度设定上限为 85 ℃”</div></div>
-          <div class="objrow" style="margin-top:6px"><div><div class="k">[2] SR-COOL-01 · 4.2</div>“回水温度报警上限不得高于 80 ℃”</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature flip">
-      <div class="ft"><h2>从资料里长出本体</h2><p>AI 从字段表提出类型和关系，你点采纳才生效。</p></div>
-      <div class="fv reveal">
-        <div class="panel">
-          <div class="hd">AI 提议 · 来自 参数对照.csv<span class="tag blue">3 条</span></div>
-          <div class="row"><span><b>新类型</b> 权利要求</span><span class="st ok">已采纳</span></div>
-          <div class="row"><span><b>新类型</b> 规范条款</span><span style="display:flex;gap:6px"><span class="mbtn">忽略</span><span class="mbtn p">采纳</span></span></div>
-          <div class="row"><span><b>新关系</b> 参数 → 依据 → 规范条款</span><span style="display:flex;gap:6px"><span class="mbtn">忽略</span><span class="mbtn p">采纳</span></span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="ft"><h2>一句话建智能体</h2><p>说清楚它负责什么、什么时候交、哪些事不能替你定。</p></div>
-      <div class="fv reveal">
-        <div class="panel">
-          <div style="display:flex;justify-content:flex-end"><div class="bub-u">建一个审查助手，每周一检查专利目录里新增的文件</div></div>
-          <div class="objrow" style="margin-top:12px">
-            <div style="display:flex;gap:10px;align-items:center"><span class="av">审</span><div><b>专利审查助手</b><div class="k">只起草审查意见，结论由审查人确认</div></div></div>
-            <span class="st ok">已发布</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature flip">
-      <div class="ft"><h2>到点就办，结果回到对话</h2><p>成功、失败或跳过，都写回约定它的那条对话。</p></div>
-      <div class="fv reveal">
-        <div class="panel">
-          <div class="hd">专利审查助手 · 日程</div>
-          <div class="row"><span>时间</span><span>每周一 09:00</span></div>
-          <div class="row"><span>范围</span><span>专利审查项目</span></div>
-          <div class="row"><span>结果</span><span>写回本对话</span></div>
-          <div class="row"><span>状态</span><span style="display:flex;gap:10px;align-items:center"><span class="st">已暂停</span><span class="mbtn p">启用</span></span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="ft"><h2>在孪生里看见对象</h2><p>产线、工位和设备按本体摆开，智能体挂在对应工位上。</p></div>
-      <div class="fv reveal">
-        <div class="panel">
-          <div class="hd">数据孪生 · 干性产线 DRY-01</div>
-          <svg viewBox="0 0 420 150" style="width:100%" aria-hidden="true">
-            <g stroke="var(--line-strong)" stroke-width="1.5" fill="none"><path d="M90 50h20M200 50h20M310 50h20"/></g>
-            <path d="M155 70V112" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
-            <g font-size="12" text-anchor="middle" font-family="inherit">
-              <rect x="0" y="30" width="90" height="40" rx="8" fill="var(--panel)" stroke="var(--line-strong)"/><text x="45" y="55" fill="var(--ink)">母模上料</text>
-              <rect x="110" y="30" width="90" height="40" rx="8" fill="var(--primary)"/><text x="155" y="55" fill="#fff" font-weight="600">彩模移印</text>
-              <rect x="220" y="30" width="90" height="40" rx="8" fill="var(--panel)" stroke="var(--line-strong)"/><text x="265" y="55" fill="var(--ink)">印刷固化</text>
-              <rect x="330" y="30" width="90" height="40" rx="8" fill="var(--panel)" stroke="var(--line-strong)"/><text x="375" y="55" fill="var(--ink)">填料合模</text>
-              <rect x="60" y="112" width="190" height="34" rx="17" fill="var(--primary-soft)"/><text x="155" y="134" fill="var(--primary)">工位与流程梳理助理</text>
-            </g>
-          </svg>
-          <div class="row"><span>彩模移印机</span><span class="tag">隐形眼镜工厂起步包</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature flip">
-      <div class="ft"><h2>官方 AI，或你自己的模型</h2><p>用积分即开即用，也能接局域网或本机模型。设置里按月、按小秘书查看用量。</p></div>
-      <div class="fv reveal">
-        <div class="panel">
-          <div class="hd">模型</div>
-          <div class="row"><span>格物官方 AI</span><span class="st ok">使用中</span></div>
-          <div class="row"><span>局域网 · OpenAI 兼容</span><span class="st">已配置</span></div>
-          <div class="row"><span>本机 Ollama</span><span class="st">未启用</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature" id="external-ai">
-      <div class="ft"><h2>请外部 AI 来项目里帮忙</h2><p>新对话可以选用本机已安装的外部 AI，用你自己的账号。私密资料由你决定借不借，每次调用留有记录。</p></div>
-      <div class="fv reveal">
-        <div class="panel">
-          <div class="hd">外部 AI</div>
-          <div class="row"><span>Codex</span><span>持续对话</span></div>
-          <div class="row"><span>Antigravity</span><span>持续对话</span></div>
-          <div class="row"><span>Claude Code</span><span>后台任务</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  
-  <div class="band-gray" id="privacy">
-    <div class="wrap">
-      <div class="sec-head"><h2>什么会发出去，什么不会</h2></div>
-      <div class="grid g3">
-        <div class="card">
-          <div class="ic"><Icon name="cloud" size={18} /></div><h3>用官方 AI 时</h3>
-          <ul style="margin:14px 0 0;padding-left:18px;line-height:2;color:var(--ink-soft)">
-            <li>提问与命中的原文片段，转发后不落盘、不训练</li>
-            <li>额度确认，不含正文</li>
-            <li>扫描页图，报价确认后逐页发送</li>
-            <li>版本心跳，可在账号页关闭</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="ic"><Icon name="plug" size={18} /></div><h3>你接入后才发生</h3>
-          <ul style="margin:14px 0 0;padding-left:18px;line-height:2;color:var(--ink-soft)">
-            <li>微信、飞书、钉钉通道里的提问与回复</li>
-            <li>手机伴侣的端到端加密中继</li>
-            <li>你点击确认后上传的诊断包</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="ic blue"><Icon name="lock" size={18} /></div><h3>留在本机</h3>
-          <ul style="margin:14px 0 0;padding-left:18px;line-height:2;color:var(--ink-soft)">
-            <li>知识库原件、本体与向量索引</li>
-            <li>Word、Excel、文字版 PDF 的解析</li>
-            <li>接自己模型时的全部请求</li>
-            <li>离线时的浏览、编辑、检索与导出</li>
-          </ul>
-        </div>
-      </div>
-      <a class="link" style="margin-top:24px" href={href('/egress/')}>完整出网清单</a>
-    </div>
-  </div>
-
-  <section class="sec-sm">
-    <div class="wrap grid g4">
-      <div class="card"><div class="ic"><Icon name="win" size={16} /></div><h3>Windows 10 / 11</h3></div>
-      <div class="card"><div class="ic"><Icon name="desktop" size={18} /></div><h3>本机运行</h3></div>
-      <div class="card"><div class="ic"><Icon name="lock" size={18} /></div><h3>离线可用</h3></div>
-      <div class="card"><div class="ic"><Icon name="apple" size={16} /></div><h3>{!cta.macos.manifest ? 'Mac 规划中' : cta.macos.manifest.alternates?.length ? 'Apple 芯片和 Intel Mac' : cta.macos.manifest.arch === 'arm64' ? 'Apple 芯片 Mac' : 'Intel Mac'}</h3></div>
-    </div>
+    ))}
   </section>
 
-  <div class="final">
-    <img class="mascot" src={href('/brand/mascot.webp')} alt="" width="512" height="512" />
-    <h2>装上格物，嘎呜开工。</h2>
-    <div class="cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a></div>
-  </div>
+  <section class="wrap gd-part" aria-labelledby="steps-heading">
+    <h2 id="steps-heading">在项目里把一件事做完</h2>
+    <ol class="gd-steps">{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol>
+  </section>
+
+  <section class="wrap gd-part" aria-labelledby="more-heading">
+    <h2 id="more-heading">用久了，还能做这些</h2>
+    <dl class="gd-list">
+      {more.map(([title, body]) => <div><dt>{title}</dt><dd>{body}</dd></div>)}
+      <div id="external-ai"><dt>请外部 AI 来项目里帮忙</dt><dd>新对话可以选用本机已安装的外部 AI，用你自己的账号。私密资料由你决定借不借，每次调用留有记录。</dd></div>
+      <div><dt>断了网也能用</dt><dd>浏览、编辑、检索和导出都在本机完成。</dd></div>
+    </dl>
+    <p class="gd-note">可获取的版本和资格以下载页为准。</p>
+  </section>
+
+  <section class="gd-part gd-band" id="privacy" aria-labelledby="privacy-heading"><div class="wrap">
+    <h2 id="privacy-heading">什么会发出去，什么不会</h2>
+    <div class="gd-cols three">
+      <div><h3>留在本机</h3><ul><li>知识库原件、本体与向量索引</li><li>Word、Excel、文字版 PDF 的解析</li><li>接本机模型时的全部请求</li></ul></div>
+      <div><h3>用官方 AI 时</h3><ul><li>提问与命中的原文片段，转发后不落盘、不训练</li><li>额度确认，不含正文</li><li>扫描页图，报价确认后逐页发送</li><li>版本心跳，可在账号页关闭</li></ul></div>
+      <div><h3>你接入后才发生</h3><ul><li>微信、飞书、钉钉通道里的提问与回复</li><li>手机伴侣的端到端加密中继</li><li>你点击确认后上传的诊断包</li></ul></div>
+    </div>
+    <a class="link" href={href('/egress/')}>完整出网清单</a>
+  </div></section>
+
+  <RoomEnd title="装上格物，嘎呜开工。">
+    <p slot="note"><span>Windows 10 / 11</span>　<span>{!mac ? 'Mac 规划中' : mac.alternates?.length ? 'Apple 芯片和 Intel Mac' : mac.arch === 'arm64' ? 'Apple 芯片 Mac' : 'Intel Mac'}</span></p>
+    <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a>
+  </RoomEnd>
 </main>
-<style>
-.d-start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-bottom:64px}
-.d-start a{padding-top:18px;border-top:2px solid var(--line-strong);transition:border-color .15s}.d-start a:hover{border-color:var(--primary)}
-.d-start h2{font-size:20px}.d-start p{margin-top:8px;color:var(--muted)}
-@media(max-width:760px){.d-start{grid-template-columns:1fr;gap:24px}}
-</style>
+<script>
+  import '../scripts/room.js';
+  // 从别处带着锚点进来时，先换到那一页签
+  const open = () => { const tab = location.hash.length > 1 && document.getElementById(`tab-${location.hash.slice(1)}`); if (tab) { tab.click(); document.getElementById('start')!.scrollIntoView(); } };
+  addEventListener('hashchange', open); open();
+</script>
 </Base>
