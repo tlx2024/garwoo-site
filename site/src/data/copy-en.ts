@@ -387,7 +387,6 @@ export const copyEn: Record<string, string> = {
   '回答带出处。没查到就说没查到，不把缺口写成结论。': 'Answers cite their sources. If nothing was found, it says so.',
   '改动先确认': 'Changes need your approval',
   '会改动文件或对象的操作，先等你确认。AI 起草的本体，采纳之前不生效。': 'Anything that changes a file or object waits for you. An ontology drafted by AI has no effect until you accept it.',
-  '资料留在本机': 'Files stay on your computer',
   '知识库、原件和本体在你的电脑上。会发出去的内容，逐条列在出网清单里。': 'The knowledge base, originals, and ontology are on your computer. Everything that can leave it is itemized in the data and network list.',
   '状态照实写': 'Status is stated plainly',
   '各平台按制品和实际开放状态标注，价格示例就地说明。': 'Each platform is labeled by what has actually shipped, and example prices are marked as examples.',
