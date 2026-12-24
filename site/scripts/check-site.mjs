@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { walk } from './lib.mjs';
 import { siteTarget } from '../site-target.mjs';
 import { artifactProblems } from './artifact-policy.mjs';
-import { toneProblems, typographyProblems, visibleText } from './tone.mjs';
+import { STALE, toneProblems, typographyProblems, visibleText } from './tone.mjs';
 import { manifestProblems } from '../src/lib/manifest.mjs';
 import { LEGAL, legalPagePlaceholders, legalProblems } from '../src/data/legal.mjs';
 
@@ -35,7 +35,11 @@ for (const file of htmlFiles) {
   const copy = visibleText(html);
   const sourcePath = file.replace(/^zh\//, '');
   const chinese = file.startsWith('zh/');
-  const alternate = chinese ? sourcePath : `zh/${file}`;
+  // 本体动态没有英文对应页，语言切换回英文首页。文章正文只查过期数字，不查口吻和排版。
+  const chineseOnly = /^insights\//.test(sourcePath);
+  const article = /^insights\/[^/]+\//.test(sourcePath);
+  if (chineseOnly && !chinese) problems.push(`${file}: insights are Chinese only`);
+  const alternate = chineseOnly ? 'index.html' : chinese ? sourcePath : `zh/${file}`;
   const language = chinese ? 'zh-CN' : 'en';
   if (!html.includes(`<html lang="${language}"`)) problems.push(`${file}: wrong document language`);
   if (!fs.existsSync(path.join(dist, alternate))) problems.push(`${file}: missing alternate language page`);
@@ -44,15 +48,23 @@ for (const file of htmlFiles) {
     problems.push(`${file}: missing language switch to ${alternateUrl}`);
   // 出网清单的正文按契约原文照搬，术语不查；其余规则照常。
   // Starlight 文档页自带界面文字（搜索、目录），只查口吻与过期说法。
-  for (const problem of toneProblems(copy, { terms: !/^egress\//.test(sourcePath) && !/^docs\/./.test(sourcePath) }))
+  if (article) {
+    const stale = copy.match(STALE);
+    if (stale) problems.push(`${file}: 过期或错误说法：“${stale[0]}”`);
+  } else for (const problem of toneProblems(copy, { terms: !/^egress\//.test(sourcePath) && !/^docs\/./.test(sourcePath) }))
     problems.push(`${file}: ${problem}`);
   if (!chinese) {
+    // 英文页不该剩中文；语言切换和品牌字除外。文档页由 Starlight 管。
+    const left = !/^docs\//.test(sourcePath) && copy.replace(/中文|“格物”/g, '').match(/[\u3400-\u9fff][^\n]{0,40}/);
+    if (left) problems.push(`${file}: untranslated text: ${left[0]}`);
+    // 英文页上的产品界面是中文，要说清楚
+    if (html.includes('<template shadowrootmode') && !copy.includes('app interface is currently in Chinese')) problems.push(`${file}: product UI without a note that the app is in Chinese`);
     for (const [route, phrase] of knownMistranslations) {
       const match = route.test(sourcePath) && copy.match(phrase);
       if (match) problems.push(`${file}: mistranslation: ${match[0]}`);
     }
   }
-  for (const problem of typographyProblems(html)) problems.push(`${file}: ${problem}`);
+  if (!article) for (const problem of typographyProblems(html)) problems.push(`${file}: ${problem}`);
   if (chinese && /^legal\//.test(sourcePath))
     for (const problem of legalPagePlaceholders(LEGAL, copy)) problems.push(`${file}: ${problem}`);
   {
@@ -132,6 +144,12 @@ if (manifests.macos) {
 }
 if (manifests.android && !downloadPage.includes(manifests.android.cert_sha256))
   problems.push('download: the Android signing certificate fingerprint is not shown');
+const sitemapXml = fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8');
+if (sitemapXml.includes(`${target.site}${target.base}/insights/`)) problems.push('sitemap: insights must only be listed under /zh/');
+for (const file of htmlFiles.filter((name) => /^zh\/insights\/[^/]+\//.test(name))) {
+  const url = `${target.site}${target.base}/${file.replace(/index\.html$/, '')}`;
+  if (!sitemapXml.includes(`<loc>${url}</loc><lastmod>`)) problems.push(`${file}: missing from the sitemap or has no lastmod`);
+}
 const packCatalog = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'pack-catalog.json'), 'utf8'));
 for (const [slug, { version }] of Object.entries(packCatalog.packs)) {
   const page = path.join(dist, 'zh', 'packs', slug, 'index.html');

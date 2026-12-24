@@ -25,8 +25,12 @@ export const TERMS = [
 /** 已知写错过的数字、名称和过期说法。 */
 export const STALE = /\b(?:1,284|GX-118|B7|B9)\b|溶胀|GB\/T 11417|下载安装包|120\s*天|离线试用|桌面试用|下载试用|IAI-Trial_|原文永不上传|最终解释权/;
 
+/** 首页窗口里的界面从产品原样取出，字句归产品管，不按官网文案查。只认声明式 Shadow DOM，普通 template 照查。 */
+const PRODUCT_UI = /<template shadowrootmode="open">[\s\S]*?<\/template>/g;
+
 export function visibleText(html) {
   return html
+    .replace(PRODUCT_UI, '\n')
     .replace(/<script\b[\s\S]*?<\/script>/gi, '\n')
     .replace(/<style\b[\s\S]*?<\/style>/gi, '\n')
     .replace(/<(?:p|div|li|h[1-6]|tr|td|th|section|article|br)\b[^>]*>/gi, '\n')
@@ -56,6 +60,7 @@ export function toneProblems(text, { terms = true } = {}) {
 /** 排版：逐个文本节点检查，中文与拉丁字母、数字之间留空格，中文后不跟半角标点。 */
 export function typographyProblems(html) {
   const nodes = html
+    .replace(PRODUCT_UI, '\n')
     .replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gi, '\n')
     .replace(/<[^>]+>/g, '\n')
     // 备案号属于法定固定标识，不强行拆分空格

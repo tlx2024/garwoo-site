@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { href } from '../lib/url';
 import Icon from '../components/Icon.astro';
 import { PACKS, EXAMPLES } from '../data/packs';
+import { SECRETARIES } from '../data/secretaries';
 
 const domainBadge: Record<string, string> = {
   '离散制造': 'emerald',
@@ -20,15 +21,15 @@ const featured = PACKS.find(p => p.slug === 'personal-opc')!;
 const formulation = PACKS.find(p => p.slug === 'formulation-team')!;
 const domains = ['组织经营', '研发实验', '离散制造'] as const;
 ---
-<Base og="og-packs" title="本体市场" description="从专业包开始构建自己的领域。查看一人公司、配方研发组、隐形眼镜工厂起步包，以及七种项目任务示例。" page="packs">
+<Base og="og-packs" title="本体工坊" description="六个小秘书模板，三个专业起步包，七种项目任务示例。选一个装进格物，再按自己的情况改。" page="packs">
 <style is:global>
 .mk-wrap{max-width:980px;margin:0 auto;padding:48px 32px 64px}
 @media (max-width:640px){.mk-wrap{padding:32px 16px 48px}}
 .mk-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .mk-top h1{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em}
 .mk-top .sub{margin-top:6px;font-size:15px;color:var(--muted);max-width:560px}
-.mk-pills{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
-.mk-pills button{height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.mk-pills{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
+.mk-pills button{flex:none;height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .mk-pills button[aria-selected="true"]{background:var(--panel);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(16,24,40,.08)}
 
 .mk-toolbar{margin-top:20px;display:flex;flex-direction:column;gap:12px}
@@ -81,18 +82,21 @@ a.mk-row:hover,.mk-row.hover:hover{border-color:var(--line-strong);background:va
 .mk-meta{margin-top:4px;font-size:11px;color:var(--faint);display:flex;gap:6px;flex-wrap:wrap}
 .mk-act{flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
 a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);color:#fff}
+.mk-row.s .mk-desc{white-space:normal}
+#secretaries{scroll-margin-top:80px}
 .pack[hidden],.mk-shelf[hidden],.mk-hero[hidden]{display:none}
 </style>
 <main>
   <div class="mk-wrap">
     <div class="mk-top">
       <div>
-        <h1>本体市场</h1>
-        <p class="sub">选一个专业包，领域结构、出处文章和智能体配置一起装入项目。内置的本体包称为起步包，可按你的目标继续调整。</p>
+        <h1>本体工坊</h1>
+        <p class="sub">想管好一件事，选小秘书模板。要搭一个专业领域，选起步包。装好以后都能改。</p>
       </div>
       <div class="mk-pills" id="view-tabs" role="tablist" aria-label="市场分类视图">
-        <button type="button" role="tab" aria-selected="true" data-view="all">全部市场</button>
-        <button type="button" role="tab" aria-selected="false" data-view="starter">官方起步包</button>
+        <button type="button" role="tab" aria-selected="true" data-view="all">全部</button>
+        <button type="button" role="tab" aria-selected="false" data-view="secretary">小秘书模板</button>
+        <button type="button" role="tab" aria-selected="false" data-view="starter">专业起步包</button>
         <button type="button" role="tab" aria-selected="false" data-view="example">任务示例</button>
       </div>
     </div>
@@ -100,16 +104,43 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
     <div class="mk-toolbar">
       <label class="mk-search">
         <span><Icon name="search" size={16} /></span>
-        <input id="q" placeholder="搜索行业、对象或智能体" aria-label="搜索本体包" />
+        <input id="q" placeholder="搜索模板、行业或对象" aria-label="搜索本体包" />
       </label>
       <div class="mk-chips" id="chips" role="tablist" aria-label="领域筛选">
         <button type="button" role="tab" aria-selected="true" data-k="">全部领域</button>
+        <button type="button" role="tab" aria-selected="false" data-k="小秘书">小秘书</button>
         <button type="button" role="tab" aria-selected="false" data-k="组织经营">组织经营</button>
         <button type="button" role="tab" aria-selected="false" data-k="研发实验">研发实验</button>
         <button type="button" role="tab" aria-selected="false" data-k="离散制造">离散制造</button>
         <button type="button" role="tab" aria-selected="false" data-k="示例项目">任务示例</button>
       </div>
     </div>
+
+    <div id="packs">
+      <section class="mk-shelf" data-shelf="secretary" id="secretaries">
+        <div class="mk-shelf-hd">
+          <div>
+            <h2>小秘书模板</h2>
+            <p>一件事一个。随格物提供，装好后在“市场”里选“个人应用”。</p>
+          </div>
+        </div>
+        <div class="mk-rows">
+          {SECRETARIES.map((item) => {
+            const Row = item.page ? 'a' : 'article';
+            return (
+              <Row class="mk-row s pack hover" data-kind="secretary" data-k={item.keywords} href={item.page && href(item.page)}>
+                <span class="mk-ic"><Icon name={item.icon} size={20} /></span>
+                <div class="mk-info">
+                  <div class="mk-title"><h3>{item.title}</h3></div>
+                  <p class="mk-desc">{item.line}</p>
+                  <div class="mk-meta"><span>记什么</span><span>·</span><span>{item.records}</span></div>
+                </div>
+                {item.page && <span class="mk-act">看怎么用</span>}
+              </Row>
+            );
+          })}
+        </div>
+      </section>
 
     <div class="mk-hero" id="featured-hero">
       <div class="art" aria-hidden="true">
@@ -134,7 +165,6 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
       </div>
     </div>
 
-    <div id="packs">
       {domains.map((dom) => {
         const domPacks = PACKS.filter((p) => p.domain === dom);
         return (
@@ -247,7 +277,7 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
       var visibleInShelf = s.querySelectorAll('.pack:not([hidden])').length;
       s.hidden = visibleInShelf === 0;
     });
-    if (hero) hero.hidden = Boolean(t || key || view === 'example');
+    if (hero) hero.hidden = Boolean(t || key || (view !== 'all' && view !== 'starter'));
     empty.hidden = n > 0;
   }
   chips.forEach(function (c) { c.addEventListener('click', function () {

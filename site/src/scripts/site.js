@@ -18,7 +18,7 @@
   const mega = hdr.querySelector('.has-mega');
   const products = mega.querySelector('button');
   const productLinks = document.getElementById('product-links');
-  const compact = matchMedia('(max-width: 960px)');
+  const compact = matchMedia('(max-width: 1100px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let hoverPreview = false;
   function showProducts(open) {

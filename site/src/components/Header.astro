@@ -19,10 +19,11 @@ const products = [
   { icon: 'grid', label: copy.packs, to: '/packs/' },
 ];
 const links = [
-  { page: 'enterprise', label: copy.enterprise, to: '/enterprise/' },
-  { page: 'pricing', label: copy.pricing, to: '/pricing/' },
   { page: 'packs', label: copy.packs, to: '/packs/' },
-  { page: 'how', label: copy.how, to: '/how/' },
+  { page: 'pro', label: copy.pro, to: '/pro/' },
+  { page: 'pricing', label: copy.pricing, to: '/pricing/' },
+  { page: 'enterprise', label: copy.enterprise, to: '/enterprise/' },
+  { page: 'insights', label: copy.insights, to: '/insights/', zhOnly: true },
   { page: 'docs', label: copy.docs, to: '/docs/' },
 ];
 ---
@@ -42,7 +43,7 @@ const links = [
         </div>
       </li>
       {links.map((l) => (
-        <li><a href={href(l.to)} aria-current={cur(l.page)}>{l.label}</a></li>
+        <li data-zh-only={l.zhOnly || undefined}><a href={href(l.to)} aria-current={cur(l.page)}>{l.label}</a></li>
       ))}
       <li class="compact-action"><a href={accountHref('account')}>{copy.account}</a></li>
       <li class="compact-action"><a href={href('/download/')}>{cta.label}</a></li>
@@ -62,16 +63,20 @@ const links = [
 <style>
   #product-links[hidden] { display: none; }
   .compact-action { display: none; }
-  @media (min-width: 961px) {
+  @media (min-width: 1101px) {
     .has-mega.open::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1100px) {
     #site-menu { max-height: calc(100dvh - 100px); overflow-y: auto; }
+  }
+  .lang-switch, .menu > li > a, .menu > li > button { white-space: nowrap; }
+  @media (max-width: 1200px) { .nav { gap: 14px; } .menu > li > a, .menu > li > button { padding: 0 8px; } }
+  @media (max-width: 640px) {
+    .wide-action { display: none; }
+    .compact-action { display: list-item; }
   }
   @media (max-width: 480px) {
     .nav { gap: 12px; }
     .logo img { height: auto; max-width: min(159px, 27vw); }
-    .wide-action { display: none; }
-    .compact-action { display: list-item; }
   }
 </style>

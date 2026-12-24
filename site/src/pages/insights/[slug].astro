@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { publishedInsights, day } from '../../lib/insights';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await publishedInsights();
+  return posts.map((post) => {
+    // 先用手选的相关文章，不足两篇时按标签补。
+    const rest = posts.filter((p) => p.id !== post.id);
+    const picked = post.data.related.map((id) => rest.find((p) => p.id === id)).filter((p) => p !== undefined);
+    const byTag = rest.filter((p) => !picked.includes(p) && p.data.tags.some((t) => post.data.tags.includes(t)));
+    return { params: { slug: post.id }, props: { post, related: [...picked, ...byTag].slice(0, 2) } };
+  });
+}
+const { post, related } = Astro.props;
+const { title, description, date, updated, section, tags, relation, wechat } = post.data;
+const { Content } = await render(post);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: 'zh-CN',
+  datePublished: day(date), dateModified: day(updated ?? date), keywords: tags.join(', '),
+  author: { '@type': 'Organization', name: '格物 Garwoo' }, publisher: { '@type': 'Organization', name: '格物 Garwoo' },
+};
+---
+<Base title={title} description={description} page="insights" chineseOnly jsonLd={jsonLd} modified={day(updated ?? date)} published={day(date)} trail={[['本体动态', '/insights/']]}>
+<main id="main" class="wrap art">
+  <a class="back" href={href('/insights/')}>本体动态</a>
+  <h1>{title}</h1>
+  <p class="by"><time datetime={day(date)}>{day(date)}</time><span>{section}</span>{updated && <span>更新于 {day(updated)}</span>}</p>
+  <article class="prose"><Content /></article>
+  <aside><h2>和格物的关系</h2><p>{relation}</p></aside>
+  {wechat && <p><a class="link" href={wechat} rel="noopener">公众号原文</a></p>}
+  {related.length > 0 && <nav aria-label="相关文章"><h2>接着看</h2>{related.map((p) => <a href={href(`/insights/${p.id}/`)}><b>{p.data.title}</b><span>{p.data.description}</span></a>)}</nav>}
+</main>
+<style>
+.art{max-width:784px;padding-top:56px;padding-bottom:88px}
+.back{color:var(--primary);font-size:14px;font-weight:500}
+h1{margin-top:14px;font-size:clamp(30px,4.2vw,44px);line-height:1.25;text-wrap:balance}
+.by{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:14px;color:var(--muted)}
+.prose{margin-top:36px;font-size:17px;line-height:1.9;color:var(--ink-soft)}
+.prose :global(h2){margin:44px 0 14px;font-size:25px;color:var(--ink)}
+.prose :global(p){margin:0 0 18px}.prose :global(a){color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+.prose :global(ul),.prose :global(ol){margin:0 0 20px;padding-left:24px}.prose :global(li){margin-bottom:6px}
+.prose :global(strong){color:var(--ink)}.prose :global(img){max-width:100%;height:auto}
+.prose :global(table){display:block;overflow-x:auto;margin:0 0 24px;border-collapse:collapse;font-size:15px;line-height:1.7}
+.prose :global(th),.prose :global(td){padding:10px 14px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prose :global(pre){overflow-x:auto;padding:16px 18px;border-radius:8px;background:var(--bg-2)!important;font-size:14px;line-height:1.8}
+aside{margin-top:44px;padding:22px 24px;border:1px solid var(--line);border-radius:12px}aside h2,nav h2{font-size:17px}aside p{margin-top:8px;color:var(--ink-soft)}
+nav{margin-top:44px}nav a{display:block;padding:16px 0;border-bottom:1px solid var(--line)}nav b{font-weight:600}nav a:hover b{color:var(--primary)}nav span{display:block;font-size:14px;color:var(--muted)}
+</style>
+</Base>

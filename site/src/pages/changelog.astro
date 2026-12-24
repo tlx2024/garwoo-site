@@ -6,7 +6,7 @@ import { desktopCta } from '../data/status';
 const cta = await desktopCta();
 const releases = await releaseNotes();
 ---
-<Base title="更新日志" description="格物已记录的版本变更、当前公开发行与升级注意事项。" page="changelog">
+<Base title="更新日志" description="格物已记录的版本变更、当前公开发行与升级注意事项。" page="changelog" modified={releases[0]?.date}>
 <style is:global>
 .rel{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px}
 .rel + .rel{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}

@@ -1,41 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
-import HomeStory from '../components/HomeStory.astro';
+import SecretaryHome from '../components/SecretaryHome.astro';
 import { ENDPOINTS } from '../lib/target';
-import { href } from '../lib/url';
 import { platformStatus } from '../data/status';
 
+const windows = (await platformStatus('windows')).manifest;
 const mac = (await platformStatus('macos')).manifest;
-const macSystems = mac ? [mac, ...(mac.alternates ?? [])].map((f) => `${f.min_os} (${f.arch === 'arm64' ? 'Apple silicon' : 'Intel'})`) : [];
-
+// 标题与结构化数据里的系统只写已有公开安装包的。
+const open = [mac && 'Mac', windows && 'Windows'].filter(Boolean).join(' / ');
+const systems = [
+  ...(mac ? [mac, ...(mac.alternates ?? [])].map((f) => `${f.min_os} (${f.arch === 'arm64' ? 'Apple silicon' : 'Intel'})`) : []),
+  ...(windows ? ['Windows 10', 'Windows 11'] : []),
+];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: '格物 Garwoo',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: ['Windows 10', 'Windows 11', ...macSystems].join(', '),
-  description: '以本体组织领域知识、智能体和工作流程，让目标落实到行动。',
+  applicationCategory: 'LifestyleApplication',
+  ...(systems.length && { operatingSystem: systems.join(', ') }),
+  ...(windows || mac ? { softwareVersion: (windows ?? mac)!.version } : {}),
+  description: '装在电脑上的个人秘书：每天记一句，存好、画成曲线，每周整理成小结。',
   url: ENDPOINTS.site + '/',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY', description: '客户端免费，官方 AI 按积分计费' },
 };
 ---
-<Base og="og-home" jsonLd={jsonLd} description="跟随一项任务，从设定目标到记录结果。" page="home">
-  <script define:vars={{ examplesPage: href('/how/') }}>
-    function forwardExampleLink() {
-      if (/^#examples$|^#example-[a-z0-9-]+$/.test(location.hash)) {
-        const link = new URL(examplesPage, location.origin);
-        if (document.documentElement.lang === 'zh-CN') {
-          link.pathname = link.pathname.replace(/\/how\/$/, '/zh/how/');
-        }
-        link.search = location.search;
-        link.hash = location.hash;
-        location.replace(link);
-      }
-    }
-    forwardExampleLink();
-    addEventListener('hashchange', forwardExampleLink);
-  </script>
-  <main id="main">
-    <HomeStory />
-  </main>
+<Base og="og-home" jsonLd={jsonLd} fullTitle={`格物 Garwoo：装在电脑上的个人 AI 秘书${open && `（${open}）`}`}
+  description="给自己开一个小秘书：每天记一句，它存好、画成曲线，周日整理成小结。记录存在你的电脑里，本机功能免费。" page="home">
+  <main id="main"><SecretaryHome /></main>
 </Base>

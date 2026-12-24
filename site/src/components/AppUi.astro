@@ -1,0 +1,11 @@
+---
+// 产品界面的静态取景：结构和样式都从真实界面取出，放进 Shadow DOM，跟着官网明暗走。
+// 默认不可操作、读屏跳过，旁边要另有文字说明。live 用于允许勾选的设置窗口。
+import { href } from '../lib/url';
+interface Props { name: string; now?: 'before' | 'after'; live?: boolean; class?: string }
+const { name, now, live = false, class: extra } = Astro.props;
+const all = import.meta.glob<string>('../data/app-ui/*.html', { query: '?raw', import: 'default', eager: true });
+const html = all[`../data/app-ui/${name}.html`].replaceAll('src="/brand/', `src="${href('/brand/')}`);
+const root = `<template shadowrootmode="open"><link rel="stylesheet" href="${href('/ui/app-ui.css')}">${html}</template>`;
+---
+<div class:list={['ui', extra]} data-ui={name} data-now={now} lang="zh-CN" aria-hidden={live ? undefined : 'true'} inert={live ? undefined : true}><Fragment set:html={root} /></div>

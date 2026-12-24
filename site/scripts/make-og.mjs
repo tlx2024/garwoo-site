@@ -16,8 +16,8 @@ const mascot = `<image href="data:image/png;base64,${mascotPng}" x="0" y="0" wid
 
 const cards = {
   'og-default': ['格物 Garwoo', '格物致知，嘎呜开工。'],
-  'og-home': ['格物 Garwoo', '从本体出发，把一个领域的问题做成方案'],
-  'og-packs': ['格物本体市场', '一个包，一个领域'],
+  'og-home': ['格物 Garwoo', '给自己开一个小秘书'],
+  'og-packs': ['格物本体工坊', '一个包，一个领域'],
 };
 
 for (const [name, [title, sub]] of Object.entries(cards)) {

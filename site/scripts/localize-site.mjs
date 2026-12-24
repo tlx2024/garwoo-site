@@ -6,12 +6,14 @@ import { parse, parseFragment, serialize } from 'parse5';
 import { siteTarget } from '../site-target.mjs';
 import { chrome } from '../src/lib/i18n.ts';
 import { translations } from '../src/data/translations.ts';
+import { copyEn } from '../src/data/copy-en.ts';
 import { walk } from './lib.mjs';
 
 const target = siteTarget(process.env);
 const dist = fileURLToPath(new URL(`../${target.outDir}/`, import.meta.url));
 const overrides = {
   ...Object.fromEntries(Object.keys(chrome.zh).map(key => [chrome.zh[key], chrome.en[key]])),
+  ...copyEn,
   '格物': 'Garwoo',
   '格物 Garwoo': 'Garwoo',
   '格物首页': 'Garwoo home',
@@ -53,39 +55,55 @@ const documents = files.map(file => {
   const html = document.childNodes.find(node => node.tagName === 'html');
   const body = html.childNodes.find(node => node.tagName === 'body');
   const route = '/' + file.replace(/index\.html$/, '');
-  return { file, source, route, marketing: body.attrs.some(attr => attr.name === 'data-localize-site') };
+  return { file, source, route, marketing: body.attrs.some(attr => attr.name === 'data-localize-site'),
+    // 本体动态只有中文：只写 /zh/ 下的页面，英文页里指向它的链接一并去掉。
+    chineseOnly: body.attrs.some(attr => attr.name === 'data-chinese-page') };
 });
 const routes = new Set(documents.map(({ route }) => route));
-for (const { marketing, route } of documents) {
+for (const { marketing, route, chineseOnly } of documents) {
   if (marketing) routes.add(`/zh${route}`);
+  if (chineseOnly) routes.delete(route);
 }
 
 for (const page of documents) {
   if (page.marketing) {
     writePage(page, 'zh');
-    writePage(page, 'en');
+    if (page.chineseOnly) fs.rmSync(path.join(dist, page.file));
+    else writePage(page, 'en');
   } else {
     writePage(page, page.route.startsWith('/zh/') ? 'zh' : 'en');
   }
+}
+
+// 删掉英文页后留下的空目录，由深到浅。
+for (const { file } of documents.filter(page => page.chineseOnly).sort((a, b) => b.file.length - a.file.length)) {
+  const dir = path.dirname(path.join(dist, file));
+  if (!fs.readdirSync(dir).length) fs.rmdirSync(dir);
 }
 
 const sitemap = path.join(dist, 'sitemap-0.xml');
 if (fs.existsSync(sitemap)) {
   let xml = fs.readFileSync(sitemap, 'utf8');
   const chineseEntries = [];
-  for (const { marketing, route } of documents) {
+  for (const { marketing, route, source, chineseOnly } of documents) {
     const url = absoluteUrl(route);
     const original = `<url><loc>${url}</loc></url>`;
     if (!marketing || !xml.includes(original)) continue;
     const chineseUrl = absoluteUrl(`/zh${route}`);
+    const modified = source.match(/<meta (?:property="article:modified_time"|name="last-modified") content="(\d{4}-\d{2}-\d{2})"/)?.[1];
+    const lastmod = modified ? `<lastmod>${modified}</lastmod>` : '';
+    if (chineseOnly) {
+      xml = xml.replace(original, `<url><loc>${chineseUrl}</loc>${lastmod}</url>`);
+      continue;
+    }
     const alternates = `<xhtml:link rel="alternate" hreflang="en" href="${url}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${chineseUrl}"/>`;
-    xml = xml.replace(original, `<url><loc>${url}</loc>${alternates}</url>`);
-    chineseEntries.push(`<url><loc>${chineseUrl}</loc>${alternates}</url>`);
+    xml = xml.replace(original, `<url><loc>${url}</loc>${lastmod}${alternates}</url>`);
+    chineseEntries.push(`<url><loc>${chineseUrl}</loc>${lastmod}${alternates}</url>`);
   }
   fs.writeFileSync(sitemap, xml.replace('</urlset>', `${chineseEntries.join('')}</urlset>`));
 }
 
-function writePage({ file, source, route, marketing }, locale) {
+function writePage({ file, source, route, marketing, chineseOnly }, locale) {
   const document = parse(source);
   const html = document.childNodes.find(node => node.tagName === 'html');
   const chinese = locale === 'zh';
@@ -94,7 +112,8 @@ function writePage({ file, source, route, marketing }, locale) {
   const head = html.childNodes.find(node => node.tagName === 'head');
   const language = chinese ? 'zh-CN' : 'en';
   const rootRoute = localizedRoute.replace(/^\/zh\//, '/');
-  const alternate = chinese ? rootRoute : `/zh${rootRoute}`;
+  const alternate = chineseOnly ? '/' : chinese ? rootRoute : `/zh${rootRoute}`;
+  if (marketing && !chinese) removeChineseOnly(html);
   const canonical = absoluteUrl(localizedRoute);
 
   visit(html, node => {
@@ -104,17 +123,21 @@ function writePage({ file, source, route, marketing }, locale) {
       node.value = translate(node.value);
     }
     if (!node.attrs) return;
+    if (marketing && node.tagName === 'script' && node.attrs.some(attr => attr.value === 'application/ld+json')) {
+      const text = node.childNodes[0];
+      text.value = JSON.stringify(localizeData(JSON.parse(text.value), chinese));
+    }
     const attributes = Object.fromEntries(node.attrs.map(attr => [attr.name, attr]));
     if (node === html && marketing) attributes.lang.value = language;
     if (marketing && !chinese) {
-      for (const name of ['alt', 'aria-label', 'title', 'placeholder', 'content', 'data-label', 'data-record', 'data-pending']) {
+      for (const name of ['alt', 'aria-label', 'title', 'placeholder', 'content', 'data-label', 'data-l', 'data-record', 'data-pending']) {
         if (attributes[name]) attributes[name].value = translate(attributes[name].value);
       }
     }
     if (node.tagName === 'link' && attributes.rel?.value === 'canonical') attributes.href.value = canonical;
     if (attributes.property?.value === 'og:url') attributes.content.value = canonical;
     if (attributes.property?.value === 'og:locale') attributes.content.value = chinese ? 'zh_CN' : 'en_US';
-    if (marketing && !chinese && rootRoute.startsWith('/packs/') && rootRoute !== '/packs/' &&
+    if (marketing && !chinese && rootRoute.startsWith('/packs/') && !['/packs/', '/packs/weight-loss/'].includes(rootRoute) &&
         ['description', 'og:description', 'twitter:description'].includes((attributes.name ?? attributes.property)?.value)) {
       const title = head.childNodes.find(child => child.tagName === 'title').childNodes[0].value.split(' · ')[0];
       attributes.content.value = `${title}. Review the version, license, contents, and permissions before installing.`;
@@ -134,7 +157,7 @@ function writePage({ file, source, route, marketing }, locale) {
   });
 
   const extra = parseFragment([
-    routes.has(alternate) && !head.childNodes.some(node => node.attrs?.some(attr => attr.name === 'hreflang'))
+    !chineseOnly && routes.has(alternate) && !head.childNodes.some(node => node.attrs?.some(attr => attr.name === 'hreflang'))
       ? `<link rel="alternate" hreflang="en" href="${absoluteUrl(rootRoute)}"><link rel="alternate" hreflang="zh-CN" href="${absoluteUrl(`/zh${rootRoute}`)}"><link rel="alternate" hreflang="x-default" href="${absoluteUrl(rootRoute)}">`
       : '',
     `<script defer src="${target.base}/language.js?v=${languageScriptVersion}"></script>`,
@@ -143,6 +166,24 @@ function writePage({ file, source, route, marketing }, locale) {
   const destination = path.join(dist, output);
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.writeFileSync(destination, serialize(document));
+}
+
+function removeChineseOnly(node) {
+  if (!node.childNodes) return;
+  node.childNodes = node.childNodes.filter(child => !child.attrs?.some(attr => attr.name === 'data-zh-only'));
+  node.childNodes.forEach(removeChineseOnly);
+}
+
+/** 结构化数据按页面语言输出：英文页译文字，中文页把站内地址换成 /zh/。 */
+function localizeData(value, chinese) {
+  if (Array.isArray(value)) return value.map(item => localizeData(item, chinese));
+  if (value && typeof value === 'object')
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, localizeData(item, chinese)]));
+  if (typeof value !== 'string') return value;
+  if (!chinese) return translate(value);
+  const prefix = `${target.site}${target.base}`;
+  return value.startsWith(`${prefix}/`) && routes.has(`/zh${value.slice(prefix.length)}`)
+    ? `${prefix}/zh${value.slice(prefix.length)}` : value;
 }
 
 function visit(node, callback) {

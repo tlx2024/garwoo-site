@@ -28,6 +28,7 @@ const cta = await desktopCta();
 <main>
   <div class="wrap hero center" style="padding-bottom:40px">
     <h1>价格</h1>
+    <p class="lede">记录、曲线、提醒和小结在本机完成，不花模型费用。</p>
     <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap">
       <div class="seg" data-tabs role="tablist">
         <button aria-selected="true" data-target="tab-personal">个人</button>
@@ -41,10 +42,11 @@ const cta = await desktopCta();
   <div class="wrap" id="tab-personal">
     <div class="plans">
       <div class="plan">
-        <div class="nm">免费客户端</div>
+        <div class="nm">免费版</div>
         <div class="amt">¥0</div>
         <ul>
           <li><span><Icon name="check" size={15} /></span>项目、文件、本体与五层知识库</li>
+          <li><span><Icon name="check" size={15} /></span>六个小秘书模板</li>
           <li><span><Icon name="check" size={15} /></span>三个官方起步包</li>
           <li><span><Icon name="check" size={15} /></span>本机解析、检索、备份与导出</li>
           <li><span><Icon name="check" size={15} /></span>接自己的模型</li>
@@ -115,8 +117,10 @@ const cta = await desktopCta();
       <div class="sec-head"><h2>功能对比</h2></div>
       <div class="table-scroll">
         <table class="cmp">
-          <thead><tr><th></th><th>免费客户端</th><th>个人会员</th><th>企业版</th></tr></thead>
+          <thead><tr><th></th><th>免费版</th><th>个人会员</th><th>企业版</th></tr></thead>
           <tbody>
+            <tr class="grp"><td colspan="4">小秘书</td></tr>
+            <tr><td>记录、曲线、提醒与小结</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
             <tr class="grp"><td colspan="4">项目与知识</td></tr>
             <tr><td>项目、文件、对象</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>本体与起步包</td><td class="yes">✓</td><td class="yes">✓</td><td>全厂统一本体</td></tr>
@@ -158,6 +162,7 @@ const cta = await desktopCta();
       <h2>常见问题</h2>
       <div>
         <details open><summary>不买会员还能用吗？</summary><p>能。本机的浏览、编辑、检索、备份和导出都不依赖会员，也可以接自己的模型，用它跑智能体与日程。</p></details>
+        <details><summary>小秘书每天记录要花钱吗？</summary><p>不花。记录、曲线、提醒和小结都在本机算。和 AI 聊天时才用到模型：用官方 AI 扣积分，用自己的模型不扣。</p></details>
         <details><summary>积分怎么扣？</summary><p>第一次用官方 AI 时确认一次额度，默认 30 积分，按实际用量扣减；空闲 15 分钟或手动结束后退回没用完的部分。</p></details>
         <details><summary>会员到期后资料会怎样？</summary><p>资料都在你的电脑上，不受影响。</p></details>
         <details><summary>现在能购买吗？</summary><p>还不能。页面上的金额和积分是示例，注册与购买开放时以正式价格为准。</p></details>

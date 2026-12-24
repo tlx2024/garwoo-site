@@ -9,6 +9,8 @@ import { ENDPOINTS } from '../lib/target';
 interface Props {
   /** 页面名；首页不传。显示为“<页面名> · 格物 Garwoo”。 */
   title?: string;
+  /** 整个标题，用于首页；给了它就不再拼“· 格物 Garwoo”。 */
+  fullTitle?: string;
   /** 一句话，不超过 80 字。 */
   description?: string;
   /** 当前导航项，对应 Header 里的 page 值。 */
@@ -17,11 +19,23 @@ interface Props {
   og?: 'og-default' | 'og-home' | 'og-packs';
   /** 页面级结构化数据。 */
   jsonLd?: Record<string, unknown>;
+  /** 上级页面 [名称, 路径]，用来输出面包屑结构化数据。 */
+  trail?: [string, string][];
+  /** 只有中文、没有英文对应页（本体动态）。 */
+  chineseOnly?: boolean;
+  /** 文章的发布与更新日期，YYYY-MM-DD；更新日期也写进站点地图。 */
+  published?: string;
+  modified?: string;
 }
-const { title, description = '从本体出发，把一个领域的问题做成方案。', page = '', og = 'og-default', jsonLd } = Astro.props;
-const pageTitle = title ? `${title} · ${BRAND.full}` : BRAND.full;
+const { title, description = '从本体出发，把一个领域的问题做成方案。', page = '', og = 'og-default', jsonLd, fullTitle, trail, chineseOnly, published, modified } = Astro.props;
+const pageTitle = fullTitle ?? (title ? `${title} · ${BRAND.full}` : BRAND.full);
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL(href(`/og/${og}.png`), Astro.site).toString();
+const breadcrumb = trail && {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [...trail.map(([name, path]) => ({ name, item: new URL(href(path), Astro.site).toString() })), { name: title, item: canonical }]
+    .map((entry, i) => ({ '@type': 'ListItem', position: i + 1, ...entry })),
+};
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -32,7 +46,9 @@ const ogImage = new URL(href(`/og/${og}.png`), Astro.site).toString();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {ENDPOINTS.mode === 'pages' && <meta name="robots" content="noindex, nofollow" />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
     <meta property="og:site_name" content={BRAND.full} />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content={pageTitle} />
@@ -55,8 +71,10 @@ const ogImage = new URL(href(`/og/${og}.png`), Astro.site).toString();
       try { var t = localStorage.getItem('garwoo-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
+    {chineseOnly && <link rel="alternate" type="application/rss+xml" title="格物 · 本体动态" href={href('/zh/insights/rss.xml')} />}
   </head>
-  <body data-page={page} data-localize-site>
+  <body data-page={page} data-localize-site data-chinese-page={chineseOnly || undefined}>
     <Header page={page} />
     <slot />
     <Footer />

@@ -9,7 +9,7 @@ let links = [
   ['从手头的一份资料开始', '/docs/quickstart/'],
   ['看格物怎么做一个项目', '/how/'],
 ];
-if (within('/packs/') || within('/how/') || within('/desktop/')) {
+if (within('/packs/') || within('/insights/') || within('/how/') || within('/desktop/')) {
   heading = '准备好做自己的项目了？';
   links = [['按指南建第一个项目', '/docs/quickstart/'], ['查看桌面端下载方式', '/download/']];
 } else if (within('/mobile/')) {

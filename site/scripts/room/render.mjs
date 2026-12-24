@@ -1,0 +1,49 @@
+// 渲染首页那间屋子的光影图，写入 src/assets/room/。产物提交进仓，构建不依赖本脚本。
+// 用法：在 site/ 下执行 node scripts/room/render.mjs <工作目录> [--draft] [图名…]，需要 C 编译器。
+// 每种光单独渲染成一层，存在工作目录里，已有的层不重算；look.json 决定各层的颜色和明暗，只调颜色时几秒就能重出。
+// 正式渲染全部图层约半小时；--draft 是低清草稿，只写进工作目录，不动仓里的图。
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2), draft = args.includes('--draft');
+const [work, ...picked] = args.filter((a) => a !== '--draft');
+if (!work) throw new Error('用法：node scripts/room/render.mjs <工作目录> [--draft] [图名…]');
+const dir = path.resolve(work, draft ? 'draft' : 'final');
+fs.mkdirSync(dir, { recursive: true });
+
+// 图层名：构图 h 首屏、s 滚动场景、e 结尾；数字是光源，0 环境、1 和 2 晨光、3 夕照、4 台灯
+const SCENE = { h: [0, 1920], s: [1, 1920], e: [2, 1600] };
+const samples = (name) => ({ h2: 30, h4: 36, e0: 24, e1: 24, e4: 28 })[name] ?? 40;
+const look = JSON.parse(fs.readFileSync(path.join(here, 'look.json'), 'utf8'));
+const images = picked.length ? picked : Object.keys(look);
+for (const n of images) if (!look[n]) throw new Error(`look.json 里没有 ${n}`);
+
+const bin = path.join(dir, 'room');
+execFileSync('cc', ['-O3', '-march=native', '-ffast-math', '-o', bin, path.join(here, 'room.c'), '-lpthread', '-lm'], { stdio: 'inherit' });
+for (const name of new Set(images.flatMap((n) => look[n].layers.map(([f]) => f)))) {
+  const file = path.join(dir, `${name}.bin`), [scene, width] = SCENE[name[0]];
+  if (fs.existsSync(file)) continue;
+  // 先写临时文件，中途停掉不会留下半张
+  execFileSync('nice', ['-n', '10', bin, String(scene), name[1], String(draft ? 384 : width), String(draft ? 9 : samples(name)), `${file}.part`, '3'], { stdio: 'inherit' });
+  fs.renameSync(`${file}.part`, file); console.log('图层', name);
+}
+
+const load = (name) => { const b = fs.readFileSync(path.join(dir, `${name}.bin`)); return { w: b.readInt32LE(0), h: b.readInt32LE(4), d: new Float32Array(b.buffer.slice(b.byteOffset + 8, b.byteOffset + b.length)) }; };
+const tone = (x) => { x = Math.max(0, x); return x * (1 + x / 6.5) / (1 + x); }; // 高光柔和收拢
+for (const name of images) {
+  const { exposure, layers } = look[name], src = layers.map(([f, c]) => [load(f), c]), { w, h } = src[0][0], out = Buffer.alloc(w * h * 3);
+  let seed = 1;
+  for (let i = 0; i < w * h; i++) for (let j = 0; j < 3; j++) {
+    let y = 0; for (const [s, k] of src) y += s.d[i * 3 + j] * k[j];
+    y = tone(y * exposure); y = y <= .0031308 ? 12.92 * y : 1.055 * y ** (1 / 2.4) - .055;
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff; // 加一点噪点，避免大片渐变出现色带
+    out[i * 3 + j] = Math.max(0, Math.min(255, y * 255 + (seed / 0x7fffffff - .5) * 1.6));
+  }
+  const to = path.join(draft ? dir : path.resolve(here, '../../src/assets/room'), `${name}.webp`);
+  const info = await sharp(out, { raw: { width: w, height: h, channels: 3 } }).webp({ quality: 90, smartSubsample: true, effort: 6 }).toFile(to);
+  console.log(name, `${info.width}x${info.height}`, `${info.size >> 10} KB`);
+}

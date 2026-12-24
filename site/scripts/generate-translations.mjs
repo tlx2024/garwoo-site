@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { translations } from '../src/data/translations.ts';
+import { copyEn } from '../src/data/copy-en.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist', 'pages', 'zh');
@@ -37,7 +38,7 @@ for (const file of files) {
 
 // Keep reviewed English copy when seeding translations for new Chinese phrases.
 const translated = new Map(Object.entries(translations));
-const entries = [...phrases].filter(phrase => !translated.has(phrase));
+const entries = [...phrases].filter(phrase => !translated.has(phrase) && !Object.hasOwn(copyEn, phrase));
 let cursor = 0;
 async function worker() {
   while (cursor < entries.length) {

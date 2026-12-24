@@ -7,16 +7,22 @@ import AppSide from '../components/AppSide.astro';
 import { desktopCta } from '../data/status';
 const cta = await desktopCta();
 ---
-<Base title="桌面端" description="在格物桌面端关联本机资料，核对项目出处、委派智能体并查看结果。" page="desktop">
+<Base title="桌面端" description="格物是装在你电脑上的个人秘书：开小秘书记一件事，在项目里整理资料、委派智能体，也能接你自己的 AI。" page="desktop">
 <main>
   <div class="wrap hero center">
     <h1>桌面端</h1>
-    <p class="lede">把专业包、项目资料和智能体放在一起。<br>从一个文件夹开始，开展你的专业工作。</p>
+    <p class="lede">格物是装在你电脑上的个人秘书。<br>资料和记录放在本机，可以接你自己的 AI。</p>
     <div class="cta">
       <a class="btn btn-primary btn-lg" href={href('/download/')}><span><Icon name="download" size={16} /></span>{cta.label}</a>
-      <a class="btn btn-lg" href={href('/docs/first-project/')}>看第一个项目</a>
+      <a class="btn btn-lg" href={href('/packs/weight-loss/')}>看减重小秘书</a>
     </div>
   </div>
+
+  <section class="wrap d-start" aria-label="从哪里开始">
+    <a href={href('/packs/#secretaries')}><h2>开一个小秘书</h2><p>减重、备考、记账。每天记一句，它存好、画出来，每周整理成小结。</p></a>
+    <a href="#personal-assistant"><h2>交给个人助理</h2><p>跨项目的事说一声。需要你确认的，集中放在一处。</p></a>
+    <a href="#project-workflow"><h2>开一个项目</h2><p>选一个文件夹。查资料、核对出处、委派智能体都在里面。</p></a>
+  </section>
 
   
   <div class="stage">
@@ -36,7 +42,7 @@ const cta = await desktopCta();
               <div class="objrow"><div><b>SR-COOL-01 冷却系统流量控制通用要求-摘录.md</b><div class="k">规范</div></div><span class="st ok">已入库</span></div>
               <div class="objrow"><div><b>参数对照.csv</b><div class="k">5 项参数</div></div><span class="st ok">已入库</span></div>
               <div class="objrow"><div><b>审查要点.md</b><div class="k">模板</div></div><span class="st">模板</span></div>
-              <div class="objrow"><div><b>IAI.md</b><div class="k">项目说明</div></div><span class="st">随对话带上</span></div>
+              <div class="objrow"><div><b>garwoo.md</b><div class="k">项目说明</div></div><span class="st">随对话带上</span></div>
             </div>
           </div>
           <aside class="app-right">
@@ -139,13 +145,25 @@ const cta = await desktopCta();
     </div>
 
     <div class="feature flip">
-      <div class="ft"><h2>官方 AI，或你自己的模型</h2><p>用积分即开即用，也能接局域网或本机模型。</p></div>
+      <div class="ft"><h2>官方 AI，或你自己的模型</h2><p>用积分即开即用，也能接局域网或本机模型。设置里按月、按小秘书查看用量。</p></div>
       <div class="fv reveal">
         <div class="panel">
           <div class="hd">模型</div>
           <div class="row"><span>格物官方 AI</span><span class="st ok">使用中</span></div>
           <div class="row"><span>局域网 · OpenAI 兼容</span><span class="st">已配置</span></div>
           <div class="row"><span>本机 Ollama</span><span class="st">未启用</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature" id="external-ai">
+      <div class="ft"><h2>请外部 AI 来项目里帮忙</h2><p>新对话可以选用本机已安装的外部 AI，用你自己的账号。私密资料由你决定借不借，每次调用留有记录。</p></div>
+      <div class="fv reveal">
+        <div class="panel">
+          <div class="hd">外部 AI</div>
+          <div class="row"><span>Codex</span><span>持续对话</span></div>
+          <div class="row"><span>Antigravity</span><span>持续对话</span></div>
+          <div class="row"><span>Claude Code</span><span>后台任务</span></div>
         </div>
       </div>
     </div>
@@ -202,4 +220,10 @@ const cta = await desktopCta();
     <div class="cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a></div>
   </div>
 </main>
+<style>
+.d-start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-bottom:64px}
+.d-start a{padding-top:18px;border-top:2px solid var(--line-strong);transition:border-color .15s}.d-start a:hover{border-color:var(--primary)}
+.d-start h2{font-size:20px}.d-start p{margin-top:8px;color:var(--muted)}
+@media(max-width:760px){.d-start{grid-template-columns:1fr;gap:24px}}
+</style>
 </Base>

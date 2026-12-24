@@ -69,4 +69,7 @@ test('tone gate rejects reversal, jargon, em dash and stale claims; accepts plai
   assert.deepEqual(toneProblems('回答带出处，没查到就说没查到。'), []);
   assert.deepEqual(toneProblems('本地工作区浏览、编辑照常可用', { terms: false }), []);
   assert.equal(visibleText('<p>甲</p><script>var a = "！";</script><p>乙</p>').includes('！'), false);
+  // 产品界面取景不查口吻，普通 template 和页面文字照查
+  assert.equal(visibleText('<template shadowrootmode="open"><p>已记！</p></template>').includes('！'), false);
+  assert.ok(visibleText('<template><p>全新发布！</p></template><p>甲</p>').includes('！'));
 });

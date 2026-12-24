@@ -25,6 +25,14 @@ Node 22，进入 `site/` 后执行 `npm ci`、`npm test`、`npm run check`。Win
 
 本仓是公开仓：不要放内网地址、本机路径、私有仓名、口令或密钥，也不要把产品仓方案文档的原文拷进来。
 
+## 文案与本体动态
+
+- 页面以中文为源。英文写在 `site/src/data/copy-en.ts`（人工写，优先）和 `translations.ts`；英文页残留中文会让构建失败。
+- 本体动态是 `site/src/content/insights/<网址名>.md`，只有中文，发布在 `/zh/insights/`。`draft: true` 的不生成页面；网址名发布后不改。只在中文页出现的链接加 `data-zh-only`。
+- 首页是一间屋子里的一天：光影是离线渲染的图（`site/src/assets/room/`，浅色与暗色各一套，由 `site/scripts/room/render.mjs` 生成，配色在同目录 `look.json`），窗口、嘎呜按 `home-day.css` 里的 `--u` 对齐；动效在 `site/src/scripts/home-day.js`。系统要求减少动态时没有过渡，改动后两种都要看。
+- 窗口里的界面从产品原样取出，放在 `site/src/data/app-ui/` 与 `site/public/ui/app-ui.css`，由 `AppUi.astro` 显示。不要手改；产品界面变化时重新取一遍，再在 `site/` 下执行 `node scripts/pack-app-ui.mjs <取景输出目录>` 生成。
+- 首页与小秘书页的界面是产品的真实界面，数据虚构，页面上要写明；英文页还要写明界面目前是中文。能写哪些能力，以已公开的安装包为准。
+
 ## 与产品仓的关系
 
 起步包的版本、体积、计数、许可、最低客户端和权限来自产品目录的公开字段副本 `site/src/data/pack-catalog.json`。更新时核对产品目录及目标制品，正文把目录版本与当前可获取的客户端内置版本分开说明。构建会检查包详情展示的目录版本与副本一致。

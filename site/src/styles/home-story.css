@@ -1,8 +1,8 @@
-body[data-page="home"] {
+body[data-page="pro"] {
   --story-end:color-mix(in srgb,var(--bg) 95%,var(--primary));
 }
 
-body[data-page="home"] .site-footer {
+body[data-page="pro"] .site-footer {
   background:var(--story-end);
 }
 
