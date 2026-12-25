@@ -164,7 +164,6 @@ export const translations: Record<string, string> = {
   "把一人公司的业务范畴、AI 代理画像、委托契约、流程、任务、交付成果、线索、营销活动与收支等经营要素放进同一套本体。": "Put the business scope of a one-person company, AI agent portrait, entrustment contract, process, tasks, deliverables, leads, marketing activities, revenue and expenditure and other business elements into the same ontology.",
   "把照片归到检验记录": "Assign photos to inspection records",
   "把专业包、项目资料和智能体放在一起。": "Put professional packages, project materials and agents together.",
-  "版本 1.11.0 · 16 项": "Version 1.11.0 · 16 items",
   "版本 2026.11.25-draft.2": "Version 2026.11.25-draft.2",
   "版本 2026.12.24": "Version 2026.12.24",
   "版本变化和已知调整见": "For version changes and known adjustments, see",

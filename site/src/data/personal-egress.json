@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "格物（IAI 个人版）出网清单单一来源契约",
-  "version": "1.11.0",
-  "updatedAt": "2026-11-22",
+  "version": "1.16.0",
+  "updatedAt": "2026-12-23",
   "description": "个人版出网清单的唯一来源。桌面设置页（apps/web/lib/personal-egress.json）与官网隐私页（garwoo-site / iai-pages site/src/data/personal-egress.json）各持一份副本，由 scripts/repos/repos.py check 核对一致；云端审计字段的对账尚未接入。修改须过评审。",
   "principles": [
     "资料在本机：知识库、原件、本体与本地向量索引永不主动上传。",
@@ -45,7 +45,7 @@
     {
       "id": "ontology_draft",
       "fn": "AI 引导起草本体",
-      "what": "用户对引导问题的回答文本 + 选定范式包的基础类型定义",
+      "what": "用户对引导问题的回答文本 + 选定范式包的基础类型定义；“自己开一个”小秘书时，只发你写的那段要求",
       "where": "格物官方网关（api.garwoo.com，兼容期与 api.iai.xianjian.ltd 双挂） → 上游推理模型",
       "retention": "转发上游后不落盘，草案仅写入本地草稿区，由用户逐条采纳",
       "cost": "从本次官方 AI 额度中按实际 Token 扣减",
@@ -85,7 +85,7 @@
     {
       "id": "im_channels",
       "fn": "微信、飞书、钉钉通道",
-      "what": "在聊天里发给机器人的提问、图片与文件，机器人回复的正文、出处标题和定时任务的推送摘要",
+      "what": "在聊天里发给机器人的提问、图片与文件，机器人回复的正文、出处标题和定时任务的推送摘要；小秘书的提醒默认不发，只有你逐条选了“也发到微信”才发，可选不带任何内容",
       "where": "腾讯 iLink（微信）、飞书开放平台、钉钉开放平台",
       "retention": "按各平台自己的规则保存，IAI 无法控制；IAI 不会在这些平台之外另存",
       "cost": "通道本身免费；问答照常消耗额度",
@@ -170,6 +170,36 @@
       "retention": "格物不保存；检索服务与网站按各自规则记录访问",
       "cost": "免费（不扣积分）",
       "offline": "默认关闭；关闭或断网时 AI 只用项目资料和知识库回答",
+      "status": "available"
+    },
+    {
+      "id": "external_harness_dispatch",
+      "fn": "个人助理派活给本机的 Claude Code / Codex",
+      "what": "你在确认卡上看过的任务说明；外部 AI 在项目文件夹里干活时自己读取的文件与命令输出。默认不带个人本体和资料库",
+      "where": "你本机已登录的 Claude Code（Anthropic）或 Codex（OpenAI）及其云端模型；格物不经手",
+      "retention": "格物只在本机记录任务台账与收件；对方按你与 Anthropic / OpenAI 的账号条款处理",
+      "cost": "走你自己的 Claude / Codex 账号，不扣格物积分",
+      "offline": "默认关闭；每次派出与外部 AI 每次改文件、跑命令前都要你确认，不确认不执行",
+      "status": "available"
+    },
+    {
+      "id": "external_harness_setup",
+      "fn": "安装外部 AI 运行环境（Node.js 与适配器）",
+      "what": "下载请求本身（固定版本的 Node.js 官方发行包、外部 AI 适配器的 npm 包），不发送你的任何资料",
+      "where": "Node.js 官网（nodejs.org），连不上时改用 npmmirror.com 镜像；适配器来自 npm 源（registry.npmjs.org 或你设置的镜像）",
+      "retention": "格物不上传任何内容；Node.js 发行包的 SHA-256 写死在格物里，不一致不安装",
+      "cost": "免费（不扣积分）",
+      "offline": "无法安装；已装好的 Node.js 与适配器照常使用",
+      "status": "available"
+    },
+    {
+      "id": "desktop_update",
+      "fn": "检查与安装桌面端更新",
+      "what": "当前版本号、系统与架构（体现在清单地址里）；你确认后下载新版安装包",
+      "where": "格物下载站（download.garwoo.com）",
+      "retention": "格物不上传任何内容；安装包必须带官方签名且签名版本与清单一致才安装",
+      "cost": "免费（不扣积分）",
+      "offline": "提示检查更新失败，格物照常使用",
       "status": "available"
     },
     {
