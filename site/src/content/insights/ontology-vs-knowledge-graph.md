@@ -4,7 +4,7 @@ description: 本体写的是结构和规矩，知识图谱装的是具体事实�
 section: 概念
 tags: [本体, 知识图谱]
 date: 2026-12-23
-relation: 在格物里，你在本体资产里改类型和关系，在图谱里看具体对象怎么连。AI 起草的类型要你逐条采纳后才生效。
+relation: 在格物里，你在领域对象里改类型和关系，在图谱里看具体对象怎么连。AI 起草的类型要你逐条采纳后才生效。
 related: [what-is-ontology, build-your-first-ontology]
 ---
 

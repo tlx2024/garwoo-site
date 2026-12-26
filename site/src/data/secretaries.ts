@@ -1,4 +1,4 @@
-// 随个人版提供的小秘书模板。只写模板里真实存在的记录项；界面里它们在“本体工坊 → 市场 → 个人应用”。
+// 随个人版提供的小秘书模板。只写模板里真实存在的记录项；界面里它们在“领域工坊 → 市场 → 个人应用”。
 export type Secretary = { slug: string; title: string; icon: string; line: string; records: string; sample: string; keywords: string; page?: string };
 
 export const SECRETARIES: Secretary[] = [
