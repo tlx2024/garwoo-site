@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { href } from '../lib/url';
 import Icon from '../components/Icon.astro';
 import { PACKS, EXAMPLES } from '../data/packs';
-import { SECRETARIES } from '../data/secretaries';
+import { DAILY_APPS, SECRETARIES } from '../data/secretaries';
 
 const domainBadge: Record<string, string> = {
   '离散制造': 'emerald',
@@ -125,15 +125,19 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
           </div>
         </div>
         <div class="mk-rows">
-          {SECRETARIES.map((item) => {
+          {[...SECRETARIES, ...DAILY_APPS].map((item) => {
             const Row = item.page ? 'a' : 'article';
+            const isDaily = DAILY_APPS.some((d) => d.slug === item.slug);
             return (
               <Row class="mk-row s pack hover" data-kind="secretary" data-k={item.keywords} href={item.page && href(item.page)}>
                 <span class="mk-ic"><Icon name={item.icon} size={20} /></span>
                 <div class="mk-info">
                   <div class="mk-title"><h3>{item.title}</h3></div>
                   <p class="mk-desc">{item.line}</p>
-                  <div class="mk-meta"><span>记什么</span><span>·</span><span>{item.records}</span></div>
+                  <div class="mk-meta">
+                    <span>记什么</span><span>·</span><span>{item.records}</span>
+                    {isDaily && <><span>·</span><span>内容由 AI 起草，未经专业人员核对</span></>}
+                  </div>
                 </div>
                 {item.page && <span class="mk-act">看怎么用</span>}
               </Row>
