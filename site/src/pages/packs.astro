@@ -23,35 +23,35 @@ const domains = ['组织经营', '研发实验', '离散制造'] as const;
 ---
 <Base og="og-packs" title="领域工坊" description="六个小秘书模板，三个专业起步包，七种项目任务示例。选一个装进格物，再按自己的情况改。" page="packs">
 <style is:global>
-.mk-wrap{max-width:980px;margin:0 auto;padding:48px 32px 64px}
+.mk-wrap{max-width:1200px;margin:0 auto;padding:clamp(56px,8vw,120px) 32px 64px}
 @media (max-width:640px){.mk-wrap{padding:32px 16px 48px}}
-.mk-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.mk-top h1{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em}
-.mk-top .sub{margin-top:6px;font-size:15px;color:var(--muted);max-width:560px}
-.mk-pills{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
+.mk-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.mk-top{display:grid!important;justify-items:center;gap:28px!important;text-align:center}.mk-top h1{font-size:clamp(38px,6vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1.1}
+.mk-top .sub{margin:22px auto 0;font-size:clamp(17px,1.45vw,21px);line-height:1.65;color:var(--muted);max-width:34em;text-wrap:balance}
+.mk-pills{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .mk-pills button{flex:none;height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .mk-pills button[aria-selected="true"]{background:var(--panel);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(16,24,40,.08)}
 
 .mk-toolbar{margin-top:20px;display:flex;flex-direction:column;gap:12px}
-.mk-search{display:flex;align-items:center;gap:10px;width:100%;height:42px;padding:0 16px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);color:var(--faint);transition:border-color .15s,background .15s}
+.mk-search{display:flex;align-items:center;gap:10px;width:100%;height:52px;padding:0 22px;border-radius:999px;background:var(--card);border:1px solid transparent;box-shadow:var(--card-shadow);color:var(--faint);transition:border-color .15s,background .15s}
 .mk-search:focus-within{border-color:var(--primary);background:var(--panel)}
 .mk-search input{flex:1;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);outline:none;min-width:0}
 .mk-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.mk-chips button{height:28px;padding:0 12px;border-radius:999px;border:1px solid transparent;background:var(--panel-2);color:var(--muted);font-size:12px;cursor:pointer;transition:background .15s,color .15s}
+.mk-chips button{height:28px;padding:0 12px;border-radius:999px;border:1px solid transparent;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--muted);font-size:13px;cursor:pointer;transition:background .15s,color .15s}
 .mk-chips button:hover{color:var(--ink)}
 .mk-chips button[aria-selected="true"]{background:var(--ink);color:var(--panel);font-weight:500}
 
-.mk-hero{margin-top:24px;display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 1px 3px rgba(16,24,40,.04)}
-.mk-hero .art{min-height:240px;background:linear-gradient(135deg,var(--primary-soft),var(--bg-2) 55%,var(--primary-soft));border-right:1px solid var(--line);display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}
-.mk-hero .art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
+.mk-hero{margin-top:24px;display:grid;grid-template-columns:1.08fr .92fr;border-radius:28px;overflow:hidden;background:var(--card);box-shadow:var(--card-shadow)}
+.mk-hero .art{min-height:240px;background:var(--panel-2);display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}
+.mk-hero .art::before{display:none;content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
 .mk-hero .tile-grid{position:relative;display:grid;grid-template-columns:repeat(3,56px);gap:14px}
-.mk-hero .tile{width:56px;height:56px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 16px rgba(16,24,40,.08);display:grid;place-items:center;color:var(--primary)}
-.mk-hero .tile.t1{transform:rotate(-6deg);color:#2563eb}
-.mk-hero .tile.t2{transform:translateY(6px);color:#7c3aed}
-.mk-hero .tile.t3{transform:rotate(6deg);color:#059669}
-.mk-hero .tile.t4{transform:rotate(3deg);color:#d97706}
+.mk-hero .tile{width:56px;height:56px;border-radius:50%;background:var(--card);box-shadow:var(--card-shadow);display:grid;place-items:center;color:var(--primary)}
+.mk-hero .tile.t1{transform:rotate(-6deg)}
+.mk-hero .tile.t2{transform:translateY(6px)}
+.mk-hero .tile.t3{transform:rotate(6deg)}
+.mk-hero .tile.t4{transform:rotate(3deg)}
 .mk-hero .tile.t5{transform:translateY(-4px);color:var(--primary)}
-.mk-hero .tile.t6{transform:rotate(-4deg);color:#0891b2}
+.mk-hero .tile.t6{transform:rotate(-4deg)}
 .mk-hero .txt{padding:28px 32px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .mk-hero .eyebrow{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);display:inline-flex;align-items:center;gap:6px}
 .mk-hero h2{font-size:24px}
@@ -63,24 +63,20 @@ const domains = ['组织经营', '研发实验', '离散制造'] as const;
 .mk-shelf{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
 .mk-shelf:first-of-type{border-top:0;padding-top:0}
 .mk-shelf-hd{margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.mk-shelf-hd h2{font-size:17px;display:inline-flex;align-items:center;gap:6px}
+.mk-shelf-hd h2{font-size:clamp(24px,2.4vw,34px);font-weight:650;letter-spacing:-.035em;display:inline-flex;align-items:center;gap:6px}
 .mk-shelf-hd p{font-size:13px;color:var(--muted);margin-top:3px}
 .mk-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:720px){.mk-rows{grid-template-columns:1fr}}
 
-.mk-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .15s,background .15s;min-width:0}
-a.mk-row:hover,.mk-row.hover:hover{border-color:var(--line-strong);background:var(--bg-2)}
-.mk-ic{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary)}
-.mk-ic.blue{background:rgba(37,99,235,.1);color:#2563eb;border-color:rgba(37,99,235,.2)}
-.mk-ic.violet{background:rgba(124,58,237,.1);color:#7c3aed;border-color:rgba(124,58,237,.2)}
-.mk-ic.emerald{background:rgba(5,150,105,.1);color:#059669;border-color:rgba(5,150,105,.2)}
-.mk-ic.neutral{background:var(--panel-2);color:var(--ink-soft);border-color:var(--line)}
+.mk-row{display:flex;align-items:center;gap:14px;padding:20px 22px;border:1px solid transparent;border-radius:24px;background:var(--card);box-shadow:var(--card-shadow);transition:border-color .15s,background .15s;min-width:0}
+a.mk-row:hover,.mk-row.hover:hover{border-color:var(--primary)}
+.mk-ic{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary)}
 .mk-info{flex:1;min-width:0}
 .mk-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mk-title h3{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mk-desc{margin-top:3px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mk-meta{margin-top:4px;font-size:11px;color:var(--faint);display:flex;gap:6px;flex-wrap:wrap}
-.mk-act{flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.mk-act{flex:none;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 15px;border-radius:17px;border:0;background:var(--panel-2);font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
 a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);color:#fff}
 .mk-row.s .mk-desc{white-space:normal}
 #secretaries{scroll-margin-top:80px}

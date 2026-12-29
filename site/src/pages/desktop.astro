@@ -1,16 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import AppUi from '../components/AppUi.astro';
+import Bead from '../components/Bead.astro';
+import Proof from '../components/Proof.astro';
+import '../styles/story.css';
 import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
 import { desktopCta } from '../data/status';
 const cta = await desktopCta();
 const mac = cta.macos.manifest;
 const places = [
-  { id: 'project-workflow', ui: 'desk-contract', title: '开一个项目', line: '选一个文件夹。查资料、核对出处、委派智能体都在里面。', to: '/docs/first-project/', link: '按步骤走一遍' },
-  { id: 'secretary', ui: 'desk-market', title: '开一个小秘书', line: '减重、备考、记账。每天记一句，它存好、画出来，每周整理成小结。', to: '/packs/#secretaries', link: '看六个模板' },
-  { id: 'personal-assistant', ui: 'desk-assistant', title: '交给个人助理', line: '跨项目的事说一声。需要你确认的，集中放在一处。', to: '/how/', link: '看工作方式' },
-];
+  { id: 'project-workflow', scene: 'ask', title: '开一个项目', line: '选一个文件夹。查资料、核对出处、委派智能体都在里面。', to: '/docs/first-project/', link: '按步骤走一遍' },
+  { id: 'secretary', scene: 'log', title: '开一个小秘书', line: '减重、备考、记账。每天记一句，它存好、画出来，每周整理成小结。', to: '/packs/#secretaries', link: '看六个模板' },
+  { id: 'personal-assistant', scene: 'todo', title: '交给个人助理', line: '跨项目的事说一声。需要你确认的，集中放在一处。', to: '/how/', link: '看工作方式' },
+] as const;
+const pile = [[-41, 46], [-35, 22], [-31, 60], [-25.5, 30], [-22, 18], [-18.5, 44], [18.5, 18], [22.5, 56], [27.5, 26], [31, 40], [35, 20], [39, 50], [43, 28], [-45, 24]];
 const steps = [
   ['选要用的资料', '关联电脑上的文件夹，在「文件」查看原件，把需要查证的条目收进「资料库」。'],
   ['提问并核对出处', '在项目对话里提问，从回答打开资料版本。也可以带着当前项目范围查看对象、知识百科、图谱，打开应用里的看板和现场。'],
@@ -27,36 +30,25 @@ const more = [
   ['官方 AI，或你自己的模型', '用积分即开即用，也能接局域网或本机模型。设置里按月、按小秘书查看用量。'],
 ];
 ---
-<Base title="桌面端" description="格物是装在你电脑上的个人秘书：开小秘书记一件事，在项目里整理资料、委派智能体，也能接你自己的 AI。" page="desktop" room="theme">
+<Base title="桌面端" description="格物是装在你电脑上的个人秘书：开小秘书记一件事，在项目里整理资料、委派智能体，也能接你自己的 AI。" page="desktop">
 <main class="gd">
-  <section class="gd-hero dusk" aria-labelledby="headline">
-    <div class="gd-room" aria-hidden="true"><i class="a"></i></div>
-    <div class="wrap gd-head">
-      <h1 id="headline">装在你电脑上的秘书</h1>
-      <p>资料和记录放在本机，可以接你自己的 AI。</p>
-      <div class="gd-cta">
-        <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a>
-        <a class="btn btn-lg" href="#start">看它能做什么</a>
-      </div>
+  <section class="t-hero" data-ch="hero" aria-labelledby="headline"><div class="wrap">
+    <h1 id="headline">装在你电脑上的秘书</h1>
+    <p class="lede">资料和记录放在本机，可以接你自己的 AI。</p>
+    <div class="gd-cta">
+      <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a>
+      <a class="btn btn-lg" href="#start">看它能做什么</a>
     </div>
-    <div class="gd-desk">
-      <img class="gd-guide mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
-      <div class="gd-win"><AppUi name="desk-files" /></div>
+    <div class="ground" data-floor aria-hidden="true">
+      {pile.map(([x, size], i) => <Bead i={i} t={i % 6 === 2 ? 1 : i % 7 === 5 ? 3 : 0} still style={`left:${50 + x}%;--s:${size}px`} />)}
+      <img class="mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
     </div>
-    <p class="gd-made">画面是格物个人版的真实界面，数据为虚构。</p>
-  </section>
+  </div></section>
 
-  <section class="wrap gd-more" id="start" aria-labelledby="start-heading">
-    <h2 id="start-heading">从哪里开始都行</h2>
-    <div class="gd-pick" role="tablist" aria-label="从哪里开始">
-      {places.map((p, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={p.id} id={`tab-${p.id}`} tabindex={i === 0 ? undefined : -1}>{p.title}</button>)}
-    </div>
-    {places.map((p, i) => (
-      <div class="gd-app" id={p.id} role="tabpanel" aria-labelledby={`tab-${p.id}`} hidden={i > 0}>
-        <p class="gd-line"><span>{p.line}</span><a class="link" href={href(p.to)}>{p.link}</a></p>
-        <div class="gd-win"><AppUi name={p.ui} /></div>
-      </div>
-    ))}
+  <section class="wrap t-sec" id="start" aria-labelledby="start-heading">
+    <h2 id="start-heading" data-rise>从哪里开始都行</h2>
+    {places.map((p) => <Proof id={p.id} title={p.title} body={p.line} scene={p.scene}><a class="link" href={href(p.to)}>{p.link}</a></Proof>)}
+    <p class="gd-made">画面按格物个人版的实际功能绘制，数据为虚构。</p>
   </section>
 
   <section class="wrap gd-part" aria-labelledby="steps-heading">
@@ -90,9 +82,6 @@ const more = [
   </RoomEnd>
 </main>
 <script>
-  import '../scripts/room.js';
-  // 从别处带着锚点进来时，先换到那一页签
-  const open = () => { const tab = location.hash.length > 1 && document.getElementById(`tab-${location.hash.slice(1)}`); if (tab) { tab.click(); document.getElementById('start')!.scrollIntoView(); } };
-  addEventListener('hashchange', open); open();
+  import '../scripts/topic.js';
 </script>
 </Base>

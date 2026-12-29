@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import NextTopic from '../components/NextTopic.astro';
 import Proof from '../components/Proof.astro';
+import Scene from '../components/Scene.astro';
 import TopicTop from '../components/TopicTop.astro';
 import { filmData } from '../data/films';
 import { href } from '../lib/url';
@@ -20,16 +21,16 @@ const limits = [
   ['只做记录和整理', '不提供医疗或营养诊断。有基础疾病或感到不适，请先咨询医生。'],
 ];
 ---
-<Base fullTitle="随手记一句，长成你的个人资料图谱 - 格物" title="攒自己的资料库" description={description} page="your-data" room="night" jsonLd={filmData('your-data', description, new URL('/og/og-default.png', Astro.site).toString())}>
+<Base fullTitle="随手记一句，长成你的个人资料图谱 - 格物" title="攒自己的资料库" description={description} page="your-data" jsonLd={filmData('your-data', description, new URL('/og/og-default.png', Astro.site).toString())}>
   <main id="main" class="gd">
-    <TopicTop title={['你的资料，', '越记越有用']} lede="随手记一句。记录、曲线和关系，都存在你的电脑里。" shot="win-data" film="your-data" watch="53 秒，看记录怎么连起来" wall="night" />
+    <TopicTop title={['你的资料，', '越记越有用']} lede="随手记一句。记录、曲线和关系，都存在你的电脑里。" film="your-data" watch="53 秒，看记录怎么连起来"><Scene of="log" s="0" /></TopicTop>
     <section class="wrap t-sec" aria-labelledby="trace-heading">
-      <h2 id="trace-heading" class="hang">“72.1 公斤”去过哪里</h2><p class="sub">跟着一条记录走一遍。实线在这台电脑里，虚线会经过网络。</p>
-      <ol class="trace">{trace.map((t) => <li class:list={{ net: t.net }}><h3>{t.at}</h3><div class="v"><span>{t.what}</span><small>{t.where}</small></div><p>{t.note}</p></li>)}</ol>
+      <h2 id="trace-heading" >“72.1 公斤”去过哪里</h2><p class="sub">跟着一条记录走一遍。实线在这台电脑里，虚线会经过网络。</p>
+      <ol class="trace pane">{trace.map((t) => <li class:list={{ net: t.net }}><h3>{t.at}</h3><div class="v"><span>{t.what}</span><small>{t.where}</small></div><p>{t.note}</p></li>)}</ol>
       <a class="link" href={href('/egress/')}>查看完整出网清单</a>
     </section>
-    <section class="wrap night-ui" aria-label="按项授权">
-      <Proof soon="grants" title="只给一项，从某天起" body="让健身应用看体重，不看别的；从 12 月 23 日起，到期自动停。不想给了，点“撤回”。" shot="grant" caption="开发中的界面，数据为示例。现在的版本可以按项勾选、随时收回。" />
+    <section class="wrap" aria-label="按项授权">
+      <Proof soon="grants" title="只给一项，从某天起" body="让健身应用看体重，不看别的；从 12 月 23 日起，到期自动停。不想给了，点“撤回”。" scene="grant" caption="画面为示意。现在的版本可以按项勾选、随时收回。" />
     </section>
     <section class="wrap t-sec" aria-labelledby="limits-heading">
       <h2 id="limits-heading">先说清楚</h2>

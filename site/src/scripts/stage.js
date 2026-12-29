@@ -1,120 +1,74 @@
-// 首页和专题页共用：页头跟着身后的墙换深浅、步骤切换、关灯放片、领域包四层。
-import './room.js';
+// 首页和专题页共用：标题进场、随滚动换幕、放片。
+import { createBeads, moving } from './beads.js';
 
+export { moving };
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-export const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const wait = (ms) => new Promise((done) => setTimeout(done, quiet ? 0 : ms));
+export const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 export const clamp = (v, low = 0, high = 1) => Math.min(high, Math.max(low, v));
 
-// 滚动时要做的事，合在一帧里
 const jobs = [];
 let queued = false;
-const run = () => jobs.forEach((job) => job());
-const plan = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; run(); }); } };
+const run = () => { queued = false; jobs.forEach((job) => job()); };
+const plan = () => { if (!queued) { queued = true; requestAnimationFrame(run); } };
 export function onScroll(job) { jobs.push(job); job(); }
 addEventListener('scroll', plan, { passive: true });
 addEventListener('resize', plan);
 
-// 页头
-const root = document.documentElement;
-const header = document.getElementById('hdr');
-const dark = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches);
-const walls = $$('[data-wall]');
-function tone() {
-  const wall = walls.find((el) => { const box = el.getBoundingClientRect(); return box.top <= 30 && box.bottom > 60; })?.dataset.wall;
-  header.classList.toggle('in-day', Boolean(wall));
-  header.classList.toggle('on-blue', wall === 'blue');
-  header.classList.toggle('night', wall === 'night' || wall === 'blue' || (Boolean(wall) && isDark()));
+if (moving) {
+  document.documentElement.classList.add('moving');
+  const watch = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); watch.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  $$('[data-rise]').forEach((el) => watch.observe(el));
 }
-onScroll(tone);
-new MutationObserver(tone).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-dark.addEventListener('change', tone);
 
-/** 一组标签和它们的画面。play 从头放一遍；点任一标签就停下。 */
-export function deck(box, times = []) {
-  const tabs = $$('[role=tab]', box), views = $$('[data-view]', box);
-  let turn = 0;
-  const show = (i) => {
-    box.dataset.at = i;
-    tabs.forEach((tab, n) => { tab.setAttribute('aria-selected', String(n === i)); tab.tabIndex = n === i ? 0 : -1; });
-    views.forEach((view) => view.classList.toggle('on', view.dataset.view === String(i)));
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => { turn++; box.classList.remove('playing'); show(i); });
-    tab.addEventListener('keydown', (event) => {
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      next.focus();
-      next.click();
-    });
-  });
-  show(0);
-  return {
-    show,
-    touched: () => turn > 0,
-    async play() {
-      const mine = ++turn;
-      box.classList.add('playing');
-      for (let i = 0; i < tabs.length; i++) {
-        box.style.setProperty('--t', `${times[i]}ms`);
-        show(i);
-        await wait(times[i]);
-        if (mine !== turn) return;
+/** 各屏的珠子。state 里的词和 data-s 对得上的位置才算数。 */
+export function chapters(options = {}) {
+  if (!moving) return { refresh() {} };
+  const beads = createBeads(), list = $$('[data-ch]').map((el) => ({ el, name: el.dataset.ch, n: Number(el.dataset.n) || 0, at: 0, spots: $$('.b', el) }));
+  let key = '';
+  const update = () => {
+    let now = list[0];
+    for (const ch of list) {
+      const box = ch.el.getBoundingClientRect();
+      if (box.top < innerHeight * 0.6) now = ch;
+      if (!ch.n) continue;
+      const p = clamp(-box.top / (box.height - innerHeight)), at = Math.min(ch.n, 1 + Math.floor(p * ch.n * 0.999));
+      if (at !== ch.at) {
+        const old = ch.at;
+        ch.at = at;
+        ch.el.dataset.at = at;
+        $$('[data-view]', ch.el).forEach((v) => v.classList.toggle('on', v.dataset.view === String(at)));
+        options[ch.name]?.step?.(at, old);
       }
-      box.classList.remove('playing');
-    },
+    }
+    if (now.el.getBoundingClientRect().bottom < innerHeight * 0.25) now = { name: '', spots: [] };
+    const state = [String(now.at ?? 0), ...(options[now.name]?.state?.() ?? [])], next = `${now.name}:${state.join()}`;
+    if (next === key) return;
+    const [was] = key.split(':'), before = key;
+    key = next;
+    const spots = [];
+    for (const el of now.spots) if (el.offsetParent !== null && (!el.dataset.s || el.dataset.s.split(' ').some((s) => state.includes(s)))) spots[Number(el.dataset.b)] = el;
+    beads.go(spots, options[now.name]?.move?.(before, next, was) ?? {});
   };
+  onScroll(update);
+  return { refresh: update, beads };
 }
 
-// 放片：点了才加载。屋里的灯暗下来，窗口变成银幕
+// 放片：点了才加载，放在盖住全页的对话框里；Esc 和点外面都能关
 for (const button of $$('[data-film]')) button.addEventListener('click', () => {
-  const hero = button.closest('.gd-hero'), win = $('.gd-win', hero);
-  if (hero.classList.contains('cinema')) return;
-  const wall = hero.dataset.wall, screen = document.createElement('div'), video = document.createElement('video'), close = document.createElement('button');
-  screen.className = 'screen';
-  Object.assign(video, { controls: true, playsInline: true, preload: 'metadata', src: button.dataset.film });
-  video.setAttribute('aria-label', button.getAttribute('aria-label'));
-  Object.assign(close, { type: 'button', className: 'btn btn-sm shut', textContent: '关闭影片' });
-  const failed = document.createElement('p');
-  failed.className = 'nofilm';
+  const box = document.createElement('dialog'), video = document.createElement('video'), close = document.createElement('button'), failed = document.createElement('p');
+  box.className = 'cinema';
+  box.setAttribute('aria-label', button.getAttribute('aria-label'));
+  Object.assign(video, { controls: true, playsInline: true, autoplay: true, src: button.dataset.film });
+  Object.assign(close, { type: 'button', className: 'btn btn-sm', textContent: '关闭影片' });
   failed.textContent = '影片没有加载出来，请稍后再试。';
   failed.hidden = true;
-  screen.append(video, failed, close);
-  win.append(screen);
-  hero.classList.add('cinema');
-  hero.dataset.wall = 'night';
-  tone();
-  win.scrollIntoView({ behavior: quiet ? 'auto' : 'smooth', block: 'center' });
-  const shut = () => {
-    removeEventListener('keydown', escape);
-    video.pause();
-    screen.remove();
-    hero.classList.remove('cinema');
-    hero.dataset.wall = wall;
-    tone();
-    button.focus({ preventScroll: true });
-  };
-  const escape = (event) => { if (event.key === 'Escape') shut(); };
-  addEventListener('keydown', escape);
-  close.addEventListener('click', shut);
+  box.append(video, failed, close);
+  document.body.append(box);
+  close.addEventListener('click', () => box.close());
+  box.addEventListener('click', (event) => { if (event.target === box) box.close(); });
+  box.addEventListener('close', () => { video.pause(); box.remove(); button.focus({ preventScroll: true }); });
   video.addEventListener('error', () => { failed.hidden = false; video.hidden = true; });
-  close.focus({ preventScroll: true });
-  wait(900).then(() => { if (screen.isConnected) video.play().catch(() => {}); });
+  box.showModal();
+  close.focus();
 });
-
-// 领域包四层：滚到眼前时合拢；指到哪一行，哪一层亮
-for (const stack of $$('[data-stack]')) {
-  if (!quiet) onScroll(() => {
-    const p = clamp((innerHeight * 0.22 - stack.getBoundingClientRect().top) / (innerHeight * 0.42));
-    stack.style.setProperty('--shut', (p * p * (3 - 2 * p)).toFixed(3));
-  });
-  const top = stack.parentElement;
-  for (const row of $$('.layers [data-layer]', top)) {
-    row.addEventListener('pointerenter', () => { top.dataset.layer = row.dataset.layer; });
-    row.addEventListener('pointerleave', () => { delete top.dataset.layer; });
-  }
-}

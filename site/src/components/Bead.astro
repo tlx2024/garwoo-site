@@ -1,0 +1,7 @@
+---
+// 一颗珠子的位置。i 是编号，同一编号在各屏之间是同一颗。t：0 蓝 1 青 2 深蓝 3 白。
+// s 写在哪几步出现；still 表示没有动效时也画出来；solid 是固定的一颗，不跟着飞。
+interface Props { i: number; t?: number; s?: string; l?: string; still?: boolean; solid?: boolean; style?: string }
+const { i, t = 0, s, l, still, solid, style } = Astro.props;
+---
+<i class:list={['b', still && 'still', solid && 'still solid']} data-b={i} data-t={t} data-s={s} data-l={l} style={style} aria-hidden="true"></i>

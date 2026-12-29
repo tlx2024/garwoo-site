@@ -1,32 +1,22 @@
 ---
-// 专题页页首：标题、真实界面窗口。有视频时窗口上有播放按钮，点了关灯放片；英文页不放视频。
+// 专题页页首：标题、一句话，下面放这一页的主画面（插槽）。有影片时多一个按钮，英文页不放。
 import '../styles/story.css';
-import Snap from './Snap.astro';
 import Soon from './Soon.astro';
 import { FILMS, filmUrl, type FilmId } from '../data/films';
 import { SHIPPED, SOON, type Feature } from '../data/features';
 import { href } from '../lib/url';
-interface Props { title: [string, string]; lede: string; shot: 'win-apps' | 'win-team' | 'win-data' | 'win-pack'; film: FilmId; watch: string; wall?: 'day' | 'dusk' | 'night'; soon?: Feature }
-const { title, lede, shot, film, watch, wall = 'day', soon } = Astro.props;
+interface Props { title: [string, string]; lede: string; film: FilmId; watch: string; soon?: Feature }
+const { title, lede, film, watch, soon } = Astro.props;
 const video = filmUrl(film);
-// 手机上：有窄版界面就换窄版，没有的放大到看得清，从主区裁起
-const slim = shot === 'win-apps' ? 'slim-play' : shot === 'win-pack' ? 'phone-fit' : undefined;
 ---
-<section class:list={['gd-hero', 'stage', wall]} data-wall={wall} aria-labelledby="headline">
-  <div class="gd-room" aria-hidden="true"><i class="a"></i>{wall === 'day' && <i class="b"></i>}<i class="lights-out"></i></div>
-  <div class="wrap gd-head">
+<section class="t-hero" data-ch="hero" aria-labelledby="headline">
+  <div class="wrap">
     {soon && <Soon of={soon} />}
     <h1 id="headline">{title.map((line) => <span>{line}</span>)}</h1>
-    <p>{lede}</p>
+    <p class="lede">{lede}</p>
+    {video && <div class="gd-cta" data-zh-only><button class="btn btn-lg" data-film={video} aria-label={`${watch}：${FILMS[film].title}`}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8L12 7z" fill="currentColor" /></svg>{watch}</button></div>}
+    <div class="t-view"><img class="mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" /><slot /></div>
+    <p class="gd-made">画面按格物个人版的实际功能绘制，数据为虚构。</p>
   </div>
-  <div class="gd-desk">
-    <img class="gd-guide mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
-    <div class="gd-win">
-      <Snap name={shot} class={slim ? 'full' : 'crop'} />
-      {slim && <Snap name={slim} class="slim" />}
-      {video && <button class="play" data-zh-only data-film={video} aria-label={`${watch}：${FILMS[film].title}`}><i><svg width="26" height="26" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8L12 7z" fill="currentColor" /></svg></i><span>{watch}</span></button>}
-    </div>
-  </div>
-  <p class="gd-made">画面是格物个人版的真实界面，数据为虚构。</p>
 </section>
 {video && <details class="script" data-zh-only><summary>影片文字稿</summary>{soon && !SHIPPED[soon] && <p>片中的分工流程{SOON}。</p>}<p>{FILMS[film].script}</p></details>}

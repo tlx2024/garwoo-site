@@ -1,121 +1,71 @@
 ---
+// 专业用法：选一个领域，跟着一项任务从目标走到结果。三个领域的内容都在页面里，由单选按钮换，不用脚本。
+import '../styles/story.css';
 import '../styles/home-story.css';
+import Bead from './Bead.astro';
+import RoomEnd from './RoomEnd.astro';
 import { homeCases } from '../data/home-cases';
 import { desktopCta } from '../data/status';
 import { href } from '../lib/url';
 
 const { label: downloadLabel } = await desktopCta();
-const art = (file: string) => href(`/home/${file}`);
-const stages = [
-  ['domains', '选择领域'],
-  ['goal', '设定目标'],
-  ['organize', '整理资料'],
-  ['review', '核对结果'],
-  ['finish', '完成闭环'],
-] as const;
-
-const nodes = [
-  { key: 'source', title: '资料', note: '12 份文件', x: 110, y: 160 },
-  { key: 'object', title: '对象关系', note: '24 个对象', x: 330, y: 370 },
-  { key: 'goal', title: '目标', note: '本周计划', x: 535, y: 150 },
-  { key: 'action', title: '行动', note: '可执行', x: 535, y: 250 },
-  { key: 'result', title: '结果', note: '有出处', x: 535, y: 350 },
-] as const;
-
+const nodes = [['资料', '12 份文件', 1, 104], ['对象关系', '24 个对象', 2, 128], ['目标', '本周计划', 0, 112], ['行动', '可执行', 0, 112], ['结果', '有出处', 1, 104]] as const;
 const chapters = [
-  { id: 'goal', label: stages[1][1], title: 'goal', picture: 'cover' },
-  { id: 'organize', label: stages[2][1], title: 'evidence', picture: 'evidenceArt' },
-  { id: 'review', label: stages[3][1], title: 'review', picture: 'reviewArt' },
+  { id: 'goal', label: '设定目标', title: 'goal' },
+  { id: 'organize', label: '整理资料', title: 'evidence' },
+  { id: 'review', label: '核对结果', title: 'review' },
 ] as const;
 ---
 
-<div class="home-story">
-  <div class="hero-stage">
-  <section class="story-hero wrap brand-hero" aria-labelledby="headline">
-    <div class="hero-text">
-      <h1 id="headline">格物 <span>构建你自己的专业领域</span></h1>
-      <p class="lede">把资料整理成本体与对象，再按目标排出能核对出处的行动。</p>
-      <div class="actions">
-        <a class="btn btn-primary btn-lg" href="#domains">选择领域</a>
-        <a class="btn btn-lg" href="#goal">看案例</a>
-      </div>
+<div class="gd home-story">
+  <section class="t-hero" data-ch="hero" aria-labelledby="headline"><div class="wrap">
+    <h1 id="headline"><span>构建你自己的</span><span>专业领域</span></h1>
+    <p class="lede">把资料整理成本体与对象，再按目标排出能核对出处的行动。</p>
+    <div class="gd-cta">
+      <a class="btn btn-primary btn-lg" href="#domains">选择领域</a>
+      <a class="btn btn-lg" href="#goal">看案例</a>
     </div>
-    <figure class="hero-art" role="img" aria-label="资料经本体整理成对象关系，再落到目标、行动与结果的示意">
-      <div class="hero-network" aria-hidden="true">
-        <div class="network-kicker">个人项目 / 01</div>
-        <div class="network-title">示例项目：配方研发</div>
-        <svg class="network-lines" viewBox="0 0 620 440" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle class="network-orbit orbit-a" cx="330" cy="235" r="78" />
-          <circle class="network-orbit orbit-b" cx="330" cy="235" r="112" />
-          <path class="network-line line-a" d="M110 160C205 160 235 235 330 235" />
-          <path class="network-line line-b" d="M330 235C430 235 440 150 535 150" />
-          <path class="network-line line-c" d="M330 235C430 235 450 250 535 250" />
-          <path class="network-line line-d" d="M330 235C430 235 440 350 535 350" />
-          <path class="network-line line-e" d="M330 235L330 370" />
-          <path class="network-line line-f" d="M125 290C125 235 110 215 110 160" />
-        </svg>
-        {nodes.map((node) => (
-          <div class={`network-node node-${node.key}`} style={`--x:${node.x};--y:${node.y}`}>
-            <span class="node-dot"></span><b>{node.title}</b><small>{node.note}</small>
-          </div>
-        ))}
-        <div class="network-core"><span>格物</span><small>本体</small></div>
-        <div class="network-mascot"><img src={art('guide-brand-hero.webp?v=2')} width="768" height="768" alt="" fetchpriority="high" /></div>
-        <div class="network-status"><i></i>正在按本体整理项目资料</div>
-      </div>
-    </figure>
-  </section>
-  </div>
+    <ol class="chain" data-float="5">{nodes.map(([title, note, t, size], i) => <li><span class="at" style={`--s:${size}px`}><Bead i={i} t={t} l={title} still /></span><b class="sr-only">{title}</b><small>{note}</small></li>)}</ol>
+  </div></section>
 
-  <div class="story-flow">
-    <nav class="flow-nav" aria-label="任务流程">
-      <ol class="wrap stage-rail">
-        {stages.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
-      </ol>
-    </nav>
-
-    <section class="choice-section wrap" id="domains" aria-labelledby="domains-heading">
-      <h2 id="domains-heading">你想先做哪件事？</h2>
-      <fieldset class="choices">
-        <legend class="sr-only">选择一个领域查看完整任务</legend>
-        {homeCases.map((item) => (
-          <label class="choice">
-            <input class="sr-only" type="radio" name="domain" id={`field-${item.key}`}
-              checked={item.key === 'lab'} data-record={item.record}
-              data-pending={item.checks.find((row) => row[3] === 'warn')?.[2]} />
-            <span class="choice-art">
-              <img src={art(`domain-${item.key}.webp`)} width="320" height="320" alt="" loading="lazy" decoding="async" />
-            </span>
-            <span class="choice-name">{item.domain}</span>
-          </label>
-        ))}
-      </fieldset>
-      <div class="case-summary" id="workflow" aria-live="polite">
-        {homeCases.map((item) => (
-          <div class="task-lead" data-case={item.key}>
-            <div>
-              <div class="chapter-heading">
-                <a class="pack-link" href={href(`/packs/${item.packSlug}/`)}>{item.pack}</a>
-                <span class="case-number">{item.id}</span>
-              </div>
-              <h3>{item.question}</h3>
+  <section class="choice-section wrap t-sec" id="domains" aria-labelledby="domains-heading">
+    <h2 id="domains-heading" data-rise>你想先做哪件事？</h2>
+    <fieldset class="choices">
+      <legend class="sr-only">选择一个领域查看完整任务</legend>
+      {homeCases.map((item) => (
+        <label class="choice">
+          <input class="sr-only" type="radio" name="domain" id={`field-${item.key}`} checked={item.key === 'lab'} />
+          <img src={href(`/home/domain-${item.key}.webp`)} width="320" height="320" alt="" loading="lazy" decoding="async" />
+          <span class="choice-name">{item.domain}</span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="case-summary" id="workflow" aria-live="polite">
+      {homeCases.map((item) => (
+        <div class="task-lead" data-case={item.key}>
+          <div>
+            <div class="chapter-heading">
+              <a class="pack-link" href={href(`/packs/${item.packSlug}/`)}>{item.pack}</a>
+              <span class="case-number">{item.id}</span>
             </div>
-            <a class="plain-link" href="#goal">查看任务</a>
+            <h3>{item.question}</h3>
           </div>
-        ))}
-      </div>
-    </section>
+          <a class="plain-link" href="#goal">查看任务</a>
+        </div>
+      ))}
+    </div>
+  </section>
 
-    {chapters.map((chapter) => (
-      <section class="chapter wrap" id={chapter.id} aria-label={chapter.label}>
-        {homeCases.map((item) => (
-          <article class="chapter-variant" data-case={item.key}>
-            <div class="chapter-content">
-              <div class="chapter-copy">
-                <div class="chapter-heading"><span>{chapter.label}</span><span class="case-number">{item.id}</span></div>
-                <h2>{item[chapter.title]}</h2>
-              </div>
-              <div class="chapter-detail">
+  {chapters.map((chapter) => (
+    <section class="chapter wrap" id={chapter.id} aria-label={chapter.label}>
+      {homeCases.map((item) => (
+        <article class="chapter-variant" data-case={item.key}>
+          <div class="chapter-copy">
+            <div class="chapter-heading"><span>{chapter.label}</span><span class="case-number">{item.id}</span></div>
+            <h2>{item[chapter.title]}</h2>
+            {chapter.id === 'goal' && <p class="saved">{item.goalSource}</p>}
+          </div>
+              <div class="chapter-detail pane">
                 {chapter.id === 'goal' && (
                   <dl class="metrics">
                     {item.criteria.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -146,16 +96,10 @@ const chapters = [
                   </>
                 )}
               </div>
-            </div>
-            <figure class="chapter-picture">
-              <img src={art(item[chapter.picture][0])} alt={item[chapter.picture][1]}
-                width="960" height="640" loading="lazy" decoding="async" />
-              {chapter.id === 'goal' && <figcaption>{item.goalSource}</figcaption>}
-            </figure>
-          </article>
-        ))}
-      </section>
-    ))}
+        </article>
+      ))}
+    </section>
+  ))}
 
     <section class="chapter finish" id="finish" aria-label="完成闭环">
       <div class="wrap">
@@ -165,7 +109,7 @@ const chapters = [
               <div class="chapter-heading"><span>完成闭环</span><span class="case-number">{item.id}</span></div>
               <h2>{item.finish}</h2>
             </div>
-            <ol class="return-flow">
+            <ol class="return-flow pane">
               {item.steps.map(([label, title]) => <li><span class="label">{label}</span><h3>{title}</h3></li>)}
             </ol>
             <p class="saved">{item.saved}</p>
@@ -176,38 +120,17 @@ const chapters = [
         ))}
       </div>
     </section>
-  </div>
 
-  <div class="site-tail">
-    <section class="wrap start" id="arrival" aria-labelledby="start-heading">
-      <div>
-        <h2 id="start-heading">开始自己的任务</h2>
-        <div class="actions">
-          <a class="btn btn-primary btn-lg" href={href('/download/')}>{downloadLabel}</a>
-          <a class="btn btn-lg" href={href('/docs/first-project/')}>看第一个项目</a>
-        </div>
-        <nav class="start-links" aria-label="了解格物">
-          <a href={href('/desktop/')}>桌面端</a>
-          <a href={href('/egress/')}>资料与出网</a>
-          <a href={href('/enterprise/')}>企业版</a>
-          <a href={href('/docs/faq/')}>常见问题</a>
-        </nav>
-      </div>
-      <figure class="footer-dock" role="img" aria-label="嘎呜放下资料夹">
-        <img class="dock-folder dock-art" src={art('guide-project-folder.webp')} width="280" height="280" alt="" />
-        <img class="dock-guide dock-art" src={art('guide-brand-docked.webp?v=2')} width="768" height="768" alt="" loading="lazy" />
-      </figure>
-    </section>
-
-    <div class="wrap story-return"><a class="plain-link replay" href="#hdr" data-story-replay>↑ 回到顶部</a></div>
-  </div>
-
-  <canvas class="journey-cord" aria-hidden="true" hidden></canvas>
-  <img class="journey-folder" src={art('guide-project-folder.webp')} width="280" height="280" alt="" aria-hidden="true" hidden />
-  <canvas class="journey-guide" data-src={art('guide-brand-motion.webp')} width="320" height="320" aria-hidden="true" hidden></canvas>
-  <span class="journey-note" aria-hidden="true" hidden></span>
+  <RoomEnd title="开始自己的任务" id="arrival">
+    <a class="btn btn-primary btn-lg" href={href('/download/')}>{downloadLabel}</a>
+    <a class="btn btn-lg" href={href('/docs/first-project/')}>看第一个项目</a>
+    <nav slot="foot" class="start-links" aria-label="了解格物">
+      <a href={href('/desktop/')}>桌面端</a>
+      <a href={href('/egress/')}>资料与出网</a>
+      <a href={href('/enterprise/')}>企业版</a>
+      <a href={href('/docs/faq/')}>常见问题</a>
+    </nav>
+  </RoomEnd>
 </div>
 
-<script>
-  import '../scripts/home-story.js';
-</script>
+<script>import '../scripts/topic.js';</script>

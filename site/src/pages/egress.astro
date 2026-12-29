@@ -12,7 +12,7 @@ const status = (value: string) => (value === 'available' ? { cls: 'st ok', label
 const columns = [['发送什么', 'what'], ['发到哪', 'where'], ['云端保留', 'retention'], ['费用', 'cost'], ['离线时', 'offline']] as const;
 import Icon from '../components/Icon.astro';
 ---
-<Base title="出网清单" description="格物个人版逐条列出什么会发出去：发送什么、发到哪、云端保留多久、费用和离线时的行为。" page="egress" room="theme">
+<Base title="出网清单" description="格物个人版逐条列出什么会发出去：发送什么、发到哪、云端保留多久、费用和离线时的行为。" page="egress">
 <style is:global>
 .pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .pr li{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px}

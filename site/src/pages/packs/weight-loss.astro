@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RoomEnd from '../../components/RoomEnd.astro';
-import AppUi from '../../components/AppUi.astro';
+import Scene from '../../components/Scene.astro';
+import '../../styles/story.css';
 import { desktopCta } from '../../data/status';
 import { href } from '../../lib/url';
 import '../../styles/secretary.css';
@@ -27,35 +28,33 @@ const faqs = [
 ] as const;
 ---
 <Base title="减重小秘书" description="每天记一句体重、运动和吃了什么，看曲线怎么变，周日收到一份小结。只做记录和趋势，不做医疗诊断。" page="packs" trail={[['领域工坊', '/packs/']]}>
-<main id="main" class="sec-detail">
-  <section class="s-hero wrap">
-    <div>
+<main id="main" class="gd sec-detail">
+  <section class="t-hero"><div class="wrap">
       <h1>只管减重的小秘书</h1>
       <p class="lede">每天记一句称了多少、动了多久、吃了什么。它画出曲线，周日起草小结。</p>
-      <div class="cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href="#seven">先看 7 天怎么用</a></div>
-    </div>
-    <figure class="s-shot">
-      <div class="s-frame"><AppUi name="trend" /></div>
-      <figcaption>产品里的真实卡片，数据为虚构。没记的日子断开，不补数。</figcaption>
+      <div class="gd-cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href="#seven">先看 7 天怎么用</a></div>
+    <figure class="t-view">
+      <Scene of="log" />
+      <figcaption>数据为虚构。没记的日子断开，不补数。</figcaption>
     </figure>
-  </section>
+  </div></section>
 
-  <section class="wrap d-part">
+  <section class="wrap gd-part d-part">
     <h2>这样说，它就能记</h2>
-    <dl class="d-say">{phrases.map(([kind, lines]) => <div><dt>{kind}</dt>{lines.map((line) => <dd>{line}</dd>)}</div>)}</dl>
+    <dl class="d-say pane">{phrases.map(([kind, lines]) => <div><dt>{kind}</dt>{lines.map((line) => <dd>{line}</dd>)}</div>)}</dl>
     <p class="d-note">“晚上加班没运动”“跑步怎么不伤膝盖？”这类话不会被当成记录。</p>
   </section>
 
-  <section class="wrap d-part" id="seven">
+  <section class="wrap gd-part d-part" id="seven">
     <h2>用 7 天试一试</h2>
     <p class="d-sub">从周一开始，到周日收到第一份完整的小结。</p>
     <div class="d-seven">
       <ol>{days.map(([when, task, see]) => <li><b>{when}</b><div><p>{task}</p><span>{see}</span></div></li>)}</ol>
-      <figure class="s-shot"><div class="s-frame tall"><AppUi name="summary" /></div></figure>
+      <figure class="s-shot"><Scene of="week" /></figure>
     </div>
   </section>
 
-  <section class="wrap d-part">
+  <section class="wrap gd-part d-part">
     <h2>开始前要知道</h2>
     <p class="d-health">本应用只做记录和趋势展示，不提供医疗诊断。有基础疾病或感到不适，请先咨询医生。</p>
     <p class="d-note">提醒默认关闭，由你打开；电脑和格物要开着才会运行。它不承诺减重效果。</p>
@@ -67,15 +66,16 @@ const faqs = [
   <RoomEnd title="从周一的第一句开始。"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href={href('/packs/')}>看其他模板</a></RoomEnd>
 </main>
 <style>
-.d-part{padding-top:72px}.d-sub{margin-top:10px;color:var(--muted);font-size:16px}
-.d-say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.t-view{margin-top:56px}figcaption{margin-top:16px;color:var(--faint);font-size:13px;text-align:center}figure{margin:0}.d-sub{margin-top:10px;color:var(--muted);font-size:16px}
+.d-say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:36px 0 0;padding:clamp(24px,3vw,44px)}
 .d-say dt{font-weight:600;margin-bottom:8px}.d-say dd{margin:0;padding:6px 0;color:var(--ink-soft)}
 .d-note{margin-top:20px;color:var(--muted)}
 .d-seven{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,72px);align-items:start;margin-top:28px}
-.d-seven ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.d-seven li{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.d-seven ol{list-style:none;margin:0;padding:0}.d-seven li:first-child{padding-top:0}
+.d-seven li{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-strong)}.d-seven li:last-child{border:0}
 .d-seven li span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
-.d-health{margin-top:20px;padding:18px 20px;border:1px solid var(--line-strong);border-radius:12px;font-size:16px}
+.d-health{margin-top:20px;padding:28px 34px;border-radius:28px;background:var(--card);box-shadow:var(--card-shadow);font-size:18px}
 @media(max-width:800px){.d-say,.d-seven{grid-template-columns:minmax(0,1fr)}.d-say{gap:20px}.d-seven li{grid-template-columns:84px 1fr}}
 </style>
+<script>import '../../scripts/topic.js';</script>
 </Base>

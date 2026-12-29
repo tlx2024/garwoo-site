@@ -1,12 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import NextTopic from '../components/NextTopic.astro';
-import PackStack from '../components/PackStack.astro';
+import Bead from '../components/Bead.astro';
+import Box from '../components/Box.astro';
+import FitnessGraph from '../components/FitnessGraph.astro';
 import Proof from '../components/Proof.astro';
 import TopicTop from '../components/TopicTop.astro';
 import { filmData } from '../data/films';
+import { NODES } from '../data/fitness-graph';
 
 const description = '把类型、资料、智能体和应用装进一个领域包，发给别人装上就能用。工坊市场与订阅分成即将开放。';
+const layers = [['应用', '今天练什么'], ['智能体', '每天排练习'], ['资料', '动作要领、新手入门、安全提醒'], ['类型', '动作、肌群、器械，以及它们的关系']];
+const tone: Record<string, number> = { 动作: 0, 肌群: 2, 器械: 1 };
 const bone = [['练哪里', '背、手臂'], ['怎么做', '背部平直，拉向腰侧'], ['要用', '哑铃'], ['没有就换成', '弹力带划船']];
 const steps = [
   ['想清楚给谁用', '一件你做熟了、别人常来问的事。'],
@@ -14,15 +19,18 @@ const steps = [
   ['来信说一声', '写明称呼、领域、使用场景和操作系统。'],
 ];
 ---
-<Base fullTitle="把你跑通的方法，打包分享给更多人 - 格物" title="把方法打包分享" description={description} page="creators" room="theme" jsonLd={filmData('creators', description, new URL('/og/og-default.png', Astro.site).toString())}>
+<Base fullTitle="把你跑通的方法，打包分享给更多人 - 格物" title="把方法打包分享" description={description} page="creators" jsonLd={filmData('creators', description, new URL('/og/og-default.png', Astro.site).toString())}>
   <main id="main" class="gd">
-    <TopicTop title={['把你跑通的方法，', '打包分享给更多人']} lede="拿家庭健身举例：练熟的动作和顺序，怎么变成一个包。" shot="win-pack" film="creators" watch="48 秒，看一个包怎么来" />
+    <TopicTop title={['把你跑通的方法，', '打包分享给更多人']} lede="拿家庭健身举例：练熟的动作和顺序，怎么变成一个包。" film="creators" watch="48 秒，看一个包怎么来"><div class="mesh show"><FitnessGraph />{NODES.map(([, , kind, x, y], i) => <Bead i={i} t={tone[kind]} style={`left:${x / 10}%;top:${(y / 620) * 100}%;--d:${kind === '动作' ? 1 : 1.7}`} />)}</div></TopicTop>
     <section class="wrap t-sec" aria-labelledby="bone-heading">
       <h2 id="bone-heading">方法先拆成结构</h2><p class="sub">你脑子里的“没有哑铃就换弹力带”，在格物里是一条查得到的关系。</p>
-      <div class="bone"><div class="root"><small>动作</small><span>哑铃划船</span></div><dl>{bone.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl></div>
+      <div class="bone pane"><div class="root"><small>动作</small><span>哑铃划船</span></div><dl>{bone.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl></div>
     </section>
-    <section class="pack" aria-label="四样东西，一个包"><PackStack title={['四样东西，', '一个包']} note="打包时不带你的个人记录。" /></section>
-    <section class="wrap" aria-label="升级"><Proof title="你出新版，对方改过的留着" body="加了什么、换了什么，逐条列出来。对方自己调过的目标，默认不动。" shot="update" caption="“家庭健身”升级时的真实界面，数据为示例。" /></section>
+    <section class="wrap t-sec two" data-ch="box" aria-labelledby="pack-heading">
+      <div><h2 id="pack-heading" data-rise><span>四样东西，</span><span>一个包</span></h2><p class="sub">打包时不带你的个人记录。</p><dl class="four">{layers.map(([name, what]) => <div><dt>{name}</dt><dd>{what}</dd></div>)}</dl></div>
+      <Box />
+    </section>
+    <section class="wrap" aria-label="升级"><Proof title="你出新版，对方改过的留着" body="加了什么、换了什么，逐条列出来。对方自己调过的目标，默认不动。" scene="update" /></section>
     <section class="wrap t-sec" id="apply" aria-labelledby="apply-heading">
       <h2 id="apply-heading">我们在找第一批种子创作者</h2><p class="sub">工坊市场与订阅分成即将开放。现在可以先把包做出来，导出成文件，发给别人装上就能用。</p>
       <ol class="gd-steps">{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol>

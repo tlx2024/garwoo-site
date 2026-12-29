@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import NextTopic from '../components/NextTopic.astro';
 import Proof from '../components/Proof.astro';
+import Sheet from '../components/Sheet.astro';
 import TopicTop from '../components/TopicTop.astro';
 import { filmData } from '../data/films';
 
@@ -14,18 +15,18 @@ const orders = [
   ['定稿', '你', '', '点头，才算定稿', '完成'],
 ];
 ---
-<Base fullTitle="让最擅长的 AI 各干各的活 - 格物" title="组一支 AI 团队" description={description} page="team" room="theme" jsonLd={filmData('team', description, new URL('/og/og-default.png', Astro.site).toString())}>
+<Base fullTitle="让最擅长的 AI 各干各的活 - 格物" title="组一支 AI 团队" description={description} page="team" jsonLd={filmData('team', description, new URL('/og/og-default.png', Astro.site).toString())}>
   <main id="main" class="gd">
-    <TopicTop title={['让最擅长的 AI，', '按你的分工干活']} lede="写一篇手冲咖啡指南，看三个模型怎么接力。" shot="win-team" film="team" watch="54 秒，看一次分工" wall="dusk" soon="relay" />
+    <TopicTop title={['让最擅长的 AI，', '按你的分工干活']} lede="写一篇手冲咖啡指南，看三个模型怎么接力。" film="team" watch="54 秒，看一次分工" soon="relay"><div class="relay" data-at="4"><Sheet s="0" /></div></TopicTop>
     <section class="wrap t-sec" aria-labelledby="orders-heading">
       <h2 id="orders-heading">这是一张分工单</h2><p class="sub">谁做哪一步、交出什么，开工前就写好。</p>
-      <table class="sheet-t"><thead><tr><th>步骤</th><th>交给谁</th><th>做什么</th><th>交出什么</th></tr></thead>
-        <tbody>{orders.map(([step, who, note, does, gives]) => <tr><td>{step}</td><td><b>{who}</b>{note && <small>{note}</small>}</td><td>{does}</td><td>{gives}</td></tr>)}</tbody></table>
+      <div class="pane table"><table class="sheet-t"><thead><tr><th>步骤</th><th>交给谁</th><th>做什么</th><th>交出什么</th></tr></thead>
+        <tbody>{orders.map(([step, who, note, does, gives]) => <tr><td>{step}</td><td><b>{who}</b>{note && <small>{note}</small>}</td><td>{does}</td><td>{gives}</td></tr>)}</tbody></table></div>
     </section>
-    <section class="wrap" aria-label="真实界面">
-      <Proof soon="relay" title="出了问题，就停在那一步" body="模型断线了，它会写明停在哪里。你可以换一个，或者从这步继续。它不会自己换成别的模型。" shot="stop" caption="开发中的界面。模型为示例，中断是取景时故意制造的。" />
-      <Proof title="能看不等于能改" body="改记录、改定义是两个开关，默认都关。每个外部 AI 分开给。" shot="switch" caption="“个人助理”设置里的外部 AI 名单。" />
-      <Proof title="省着用，还是用好的" body="简单的事用省的模型，要多想的用好的。花费按应用记，看得到花在哪儿。" shot="tier" caption="费用由所选的模型服务收取。" />
+    <section class="wrap" aria-label="三件放心的事">
+      <Proof soon="relay" title="出了问题，就停在那一步" body="模型断线了，它会写明停在哪里。你可以换一个，或者从这步继续。它不会自己换成别的模型。" scene="stop" caption="画面为示意，模型为示例。" />
+      <Proof title="能看不等于能改" body="改记录、改定义是两个开关，默认都关。每个外部 AI 分开给。" scene="switch" />
+      <Proof title="省着用，还是用好的" body="简单的事用省的模型，要多想的用好的。花费按应用记，看得到花在哪儿。" scene="tier" caption="费用由所选的模型服务收取。" />
     </section>
     <section class="wrap t-sec" aria-label="现在和以后">
       <div class="gd-cols wide-cols">

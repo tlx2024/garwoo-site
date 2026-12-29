@@ -1,15 +1,4 @@
-// 专题页：五句话那一段，滚到哪一句，右边换成哪一处界面。
-import { $, $$ } from './stage.js';
+// 专题页和产品页：页首的珠子、随滚动换幕的几句话。
+import { chapters } from './stage.js';
 
-const talk = $('[data-talk]');
-if (talk) {
-  const says = $$('.say-step', talk), views = $$('.talk-v .view', talk);
-  const watch = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-      says.forEach((el) => el.classList.toggle('on', el === target));
-      views.forEach((el, i) => el.classList.toggle('on', says[i] === target));
-    }
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  says.forEach((el) => watch.observe(el));
-}
+chapters({ talk: { move: (before, next) => (before === 'talk:3' && next === 'talk:4' ? { drop: [15, 16, 17, 18, 19], spread: 9 } : {}) } });

@@ -1,0 +1,17 @@
+---
+// 一页稿子：线索、初稿、核对、定稿，跟着外层的 data-at 走。
+import Bead from './Bead.astro';
+interface Props { s?: string }
+const { s = '1 2 3 4' } = Astro.props;
+const clues = ['水温 92 度', '粉水比 1 : 15', '两分半钟冲完'];
+---
+<div class="pane sheet">
+  <h4>手冲咖啡：第一周怎么练</h4>
+  <ul class="clue">{clues.map((c, i) => <li><Bead i={i + 1} t={1} s={s} still /><span>{c}</span></li>)}</ul>
+  <div class="draft">
+    <p><span>新手常把四个变量一起改，结果说不清哪一步起了作用。</span></p>
+    <p><span>第一周，粉水比固定 1 比 15，水温 92 度。</span><span class="fix"><del>每天冲一杯。</del><ins>每天冲同一支豆子。</ins></span></p>
+    <p><span>偏酸，磨细一格；偏苦，磨粗一格。</span></p>
+  </div>
+  <footer><p class="why"><b>为什么改</b><span>换豆子会影响比较，先固定下来。</span></p><span class="ok">看过了，采用</span></footer>
+</div>

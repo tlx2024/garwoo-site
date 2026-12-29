@@ -7,10 +7,10 @@ import Icon from '../components/Icon.astro';
 import { desktopCta } from '../data/status';
 const cta = await desktopCta();
 ---
-<Base title="价格" description="格物价格：客户端免费，官方 AI 按积分；接自己的模型不扣积分。页面金额为示例。" page="pricing" room="theme">
+<Base title="价格" description="格物价格：客户端免费，官方 AI 按积分；接自己的模型不扣积分。页面金额为示例。" page="pricing">
 <style is:global>
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column}
+.plan{background:var(--card);border:2px solid transparent;border-radius:28px;box-shadow:var(--card-shadow);padding:28px;display:flex;flex-direction:column}
 .plan.hl{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
 .plan .nm{font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center}
 .plan .amt{font-size:44px;font-weight:600;letter-spacing:-.03em;margin:18px 0 0;line-height:1}
@@ -20,7 +20,7 @@ const cta = await desktopCta();
 .plan li svg{flex:none;margin-top:4px;color:var(--primary)}
 @media (max-width:900px){.plans{grid-template-columns:1fr}}
 .calc{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.stepper{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;height:40px}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;height:40px}
 .stepper button{width:40px;height:100%;border:0;background:var(--panel-2);cursor:pointer;font-size:18px;color:var(--ink-soft)}
 .stepper output{min-width:120px;text-align:center;font-weight:500}
 .total{font-size:32px;font-weight:600;letter-spacing:-.02em}

@@ -29,11 +29,11 @@ Node 22，进入 `site/` 后执行 `npm ci`、`npm test`、`npm run check`。Win
 
 - 页面以中文为源。英文写在 `site/src/data/copy-en.ts`（人工写，优先）和 `translations.ts`；英文页残留中文会让构建失败。
 - 本体动态是 `site/src/content/insights/<网址名>.md`，只有中文，发布在 `/zh/insights/`。`draft: true` 的不生成页面；网址名发布后不改。只在中文页出现的链接加 `data-zh-only`。
-- 首页是一间屋子里的一天：光影是离线渲染的图（`site/src/assets/room/`，浅色与暗色各一套，由 `site/scripts/room/render.mjs` 生成，配色在同目录 `look.json`），窗口、嘎呜按 `home-day.css` 里的 `--u` 对齐；动效在 `site/src/scripts/home-day.js`。系统要求减少动态时没有过渡，改动后两种都要看。
-- 其他页面用同一间屋子，样式在 `site/src/styles/room.css`：桌面端是傍晚（`hero-dusk`），手机伴侣是桌上三台手机（`phones-day`、`phones-night`），企业版是夜班（`shift`，明暗主题都用它）；价格、下载、工作方式、关于、更新日志、出网清单用 `RoomTop.astro` 的墙和光，结尾统一用 `RoomEnd.astro`。窗口和手机的位置要与 `room.c` 里的立板对齐，改一处就得重渲染。
-- 窗口里的界面从产品原样取出，放在 `site/src/data/app-ui/` 与 `site/public/ui/app-ui.css`，由 `AppUi.astro` 显示。不要手改；产品界面变化时重新取一遍，再在 `site/` 下执行 `node scripts/pack-app-ui.mjs <取景输出目录>` 生成。
-- 桌面端页面的界面另有一套：`site/src/data/app-ui/desk-*.html` 与 `site/public/ui/desk-ui.css`，由 `node scripts/pack-desk-ui.mjs <取景输出目录>` 整理。企业版页的运行中心画面（`site/src/assets/shots/run-center.webp`）裁自 IAI 企业站宣传片，数据是演示数据。
-- 首页与小秘书页的界面是产品的真实界面，数据虚构，页面上要写明；英文页还要写明界面目前是中文。能写哪些能力，以已公开的安装包为准。
+- 整站是一面墙，上面只有三样东西：字、白卡片、珠子。墙的底色和窗光在 `site/src/styles/site.css`（`#wall`），窗光图 `light.webp` 由 `node scripts/make-light.mjs` 生成；页面不要另铺底色；
+- 白卡片、标题、清单和页尾在 `room.css`，首页、专题页和产品页的画面在 `story.css`，专业用法在 `home-story.css`；
+- 珠子贴图由 `node scripts/make-beads.mjs` 生成，和吉祥物同一种材质。`Bead.astro` 只标位置，`src/scripts/beads.js` 让同一编号的珠子在各屏之间飞；没有脚本或要求减少动态时，页面直接显示完整内容；
+- 界面画面按产品的实际功能重画（`Scene.astro`、`WordCard.astro`、`Sheet.astro`、`Records.astro`、`Box.astro`），数据虚构，页面上要写明是绘制的。只画已有的功能，没发布的标“即将开放”；画里的字和正文一样要有英文；
+- 能写哪些能力，以已公开的安装包为准。旧的原样取景（`AppUi.astro`、`data/app-ui/`、`public/ui/`、`pack-app-ui.mjs`、`pack-desk-ui.mjs`）和房间光影（`assets/room/`、`scripts/room/`）页面已不再使用。
 
 ## 与产品仓的关系
 
@@ -55,7 +55,7 @@ Node 22，进入 `site/` 后执行 `npm ci`、`npm test`、`npm run check`。Win
 
 当前站点是预览形态（`robots.txt` 与 `<meta name="robots">` 都不让收录），以下事项没做完之前不要用正式域名构建发布：
 
-- **真实截图。** 首页、小秘书页和桌面端页已是真实界面；手机伴侣的三台手机、起步包与工作方式页里的界面仍是 HTML 画的示意。对话类截图要用真实模型的回答。
+- **画面。** 全站界面都是按实际功能重画的，不是截图。产品界面变化时，对照着改 `Scene.astro` 等组件。
 - **品牌规范。** 吉祥物与字标已换成设计稿 v2；最小尺寸、安全边距、禁用示例等规范还没定稿，品牌页上的色值是从素材里取样的近似值。
 - **域名与备案。** 核对 `garwoo.com` 的 ICP 备案与页脚备案信息。
 - **预约演示、注册与购买。** 目前没有提交端点，企业页的预约表单是禁用状态，不放登录入口。

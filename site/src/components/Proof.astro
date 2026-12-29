@@ -1,13 +1,13 @@
 ---
-// 左边一句话，右边一处真实界面。
-import Snap from './Snap.astro';
+// 左边一句话，右边一个小场景。
+import Scene from './Scene.astro';
 import Soon from './Soon.astro';
 import type { Feature } from '../data/features';
 import type { ComponentProps } from 'astro/types';
-interface Props { title: string; body: string; shot: ComponentProps<typeof Snap>['name']; caption: string; soon?: Feature }
-const { title, body, shot, caption, soon } = Astro.props;
+interface Props { id?: string; title: string; body: string; scene: ComponentProps<typeof Scene>['of']; caption?: string; soon?: Feature }
+const { id, title, body, scene, caption, soon } = Astro.props;
 ---
-<div class="proof">
-  <div>{soon && <Soon of={soon} />}<h3>{title}</h3><p>{body}</p></div>
-  <figure><div class="pane"><Snap name={shot} /></div><figcaption>{caption}</figcaption></figure>
+<div class="proof" id={id}>
+  <div>{soon && <Soon of={soon} />}<h3 data-rise>{title}</h3><p>{body}</p><slot /></div>
+  <figure><Scene of={scene} />{caption && <figcaption>{caption}</figcaption>}</figure>
 </div>

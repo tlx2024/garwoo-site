@@ -1,18 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import NextTopic from '../components/NextTopic.astro';
-import Snap from '../components/Snap.astro';
+import Scene from '../components/Scene.astro';
 import TopicTop from '../components/TopicTop.astro';
+import WordCard from '../components/WordCard.astro';
 import { filmData } from '../data/films';
 
 const description = '背单词、健身、练口算，说一句就起草，先试再装；用着想改再说一句，以前的记录全部保留。';
 const steps = [
-  { said: '帮我做个应用，每天背 20 个单词', title: '它起草', body: '每天几题、练哪些主题，先列清楚。题目由 AI 写，可能有错，点“看清单”能逐条改。', shot: 'draft', pane: 'pad' },
-  { said: '先试几题', title: '试玩不留记录', body: '不满意就接着说。还没装，什么都不会变。', shot: 'game-try' },
-  { said: '行，装上', title: '要不要提醒，由你勾', body: '装之前写明会放进来什么、谁来出题、内容发给哪个模型。', shot: 'confirm', pane: 'mid' },
-  { said: '20 个太多，改成 15 个', title: '先看会改什么', body: '点了“换上”才生效。以前的记录和进度全部保留。', shot: 'change', pane: 'mid' },
-  { said: '背腻了，换个玩法', title: '题还是那些题', body: '闯关小路换成点气泡，进度接着算。答题类的应用都能换。', shot: 'game-bubble' },
-] as const;
+  { said: '帮我做个应用，每天背 20 个单词', title: '它起草', body: '每天几题、练哪些主题，先列清楚。题目由 AI 写，可能有错，点“看清单”能逐条改。' },
+  { said: '先试几题', title: '试玩不留记录', body: '不满意就接着说。还没装，什么都不会变。' },
+  { said: '行，装上', title: '要不要提醒，由你勾', body: '装之前写明会放进来什么、谁来出题、内容发给哪个模型。' },
+  { said: '20 个太多，改成 15 个', title: '先看会改什么', body: '点了“换上”才生效。以前的记录和进度全部保留。' },
+  { said: '背腻了，换个玩法', title: '题还是那些题', body: '闯关小路换成点气泡，进度接着算。答题类的应用都能换。' },
+];
 const limits = [
   ['要先接一个模型', '自己的就行。做应用和改应用时，你说的话会发给它。'],
   ['有两类暂时不能这样改', '从现场做的、装领域包得到的，暂时不能用一句话改。'],
@@ -20,18 +21,18 @@ const limits = [
   ['手机端内测中', '要先装桌面端并配对。'],
 ];
 ---
-<Base fullTitle="说一句，做出每天顺手用的应用 - 格物" title="做自己的应用" description={description} page="apps" room="theme" jsonLd={filmData('apps', description, new URL('/og/og-default.png', Astro.site).toString())}>
+<Base fullTitle="说一句，做出每天顺手用的应用 - 格物" title="做自己的应用" description={description} page="apps" jsonLd={filmData('apps', description, new URL('/og/og-default.png', Astro.site).toString())}>
   <main id="main" class="gd">
-    <TopicTop title={['说一句，', '做出每天顺手用的应用']} lede="拿一个背单词的应用，从头走一遍。" shot="win-apps" film="apps" watch="52 秒，看它怎么做出来" />
-    <section class="wrap t-sec" aria-labelledby="talk-heading">
-      <h2 id="talk-heading">一共说了五句话</h2><p class="sub">每句话都配着格物里真实的界面。</p>
-      <div class="talk" data-talk>
-        <div>{steps.map((s, i) => (
-          <div class:list={['say-step', { on: i === 0 }]}><p class="q">{`“${s.said}”`}</p><h3>{s.title}</h3><p>{s.body}</p><div class="m-view"><div class:list={['pane', 'pane' in s && s.pane]}><Snap name={s.shot} /></div></div></div>
-        ))}</div>
-        <div class="talk-v">{steps.map((s, i) => <div class:list={['view', { on: i === 0 }]}><div class:list={['pane', 'pane' in s && s.pane]}><Snap name={s.shot} /></div></div>)}</div>
-      </div>
-    </section>
+    <TopicTop title={['说一句，', '做出每天顺手用的应用']} lede="拿一个背单词的应用，从头走一遍。" film="apps" watch="52 秒，看它怎么做出来"><WordCard at={2} s="0" /></TopicTop>
+    <section class="pin talk" data-ch="talk" data-n="5" aria-labelledby="talk-heading"><div class="scene">
+      <div class="wrap lead"><h2 id="talk-heading" data-rise>一共说了五句话</h2><p class="sub">每说一句，它做一步。</p></div>
+      <ol class="wrap five">{steps.map((s, i) => (
+        <li data-view={i + 1}>
+          <div><p class="q">{`“${s.said}”`}</p><h3>{s.title}</h3><p>{s.body}</p></div>
+          <div>{i < 2 ? <WordCard at={i as 0 | 1} s={String(i + 1)} /> : <Scene of={(['confirm', 'change', 'bubbles'] as const)[i - 2]} s={String(i + 1)} />}</div>
+        </li>
+      ))}</ol>
+    </div></section>
     <section class="wrap t-sec" aria-labelledby="limits-heading">
       <h2 id="limits-heading">先说清楚</h2>
       <dl class="gd-list">{limits.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>

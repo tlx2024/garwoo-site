@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
-import runCenter from '../assets/shots/run-center.webp';
+import Scene from '../components/Scene.astro';
+import '../styles/story.css';
 const night = [
   ['02:15', '压片机 A03 主电机温升报警，唤起“温升异常排查”智能体', '已唤起'],
   ['02:15', '调用只读技能：设备对象、当日运行数据、报警归纳', '只读'],
@@ -19,26 +19,21 @@ const layers = [
   ['治理', ['权限', '审计', '备份', '本机模型']],
 ] as const;
 ---
-<Base title="格物企业版" description="格物企业版：同一套本体放大到一座工厂，由 IAI 智能工厂中枢提供，私有化交付。" page="enterprise" room="night">
+<Base title="格物企业版" description="格物企业版：同一套本体放大到一座工厂，由 IAI 智能工厂中枢提供，私有化交付。" page="enterprise">
 <main class="gd">
-  <section class="gd-hero shift" aria-labelledby="headline">
-    <div class="gd-room" aria-hidden="true"><i class="a"></i></div>
-    <div class="gd-head">
-      <h1 id="headline">格物企业版 <span>工厂的知识，在工厂里运转</span></h1>
-      <p>部署在工厂内网的智能体与知识系统，由 IAI 智能工厂中枢提供，私有化交付。</p>
-      <div class="gd-cta"><a class="btn btn-primary btn-lg" href="#contact">查看咨询方式</a><a class="btn btn-lg" href="#arch">看架构</a></div>
-    </div>
-    <div class="gd-desk">
-      <div class="gd-win"><Image src={runCenter} alt="IAI 运行中心：A03 温升异常夜间排查已完成，等待早班确认" widths={[720, 1104]} sizes="(max-width:760px) 100vw, 720px" loading="eager" /></div>
-    </div>
-    <img class="gd-guide mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
-    <p class="gd-made">画面是 IAI 运行中心，演示数据。智能体中心还在工程验证中。</p>
-  </section>
+  <section class="t-hero" data-ch="hero" aria-labelledby="headline"><div class="wrap">
+    <p class="over">格物企业版</p>
+    <h1 id="headline"><span>工厂的知识，</span><span>在工厂里运转</span></h1>
+    <p class="lede">部署在工厂内网的智能体与知识系统，由 IAI 智能工厂中枢提供，私有化交付。</p>
+    <div class="gd-cta"><a class="btn btn-primary btn-lg" href="#contact">查看咨询方式</a><a class="btn btn-lg" href="#arch">看架构</a></div>
+    <div class="t-view"><img class="mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" /><Scene of="heat" s="0" /></div>
+    <p class="gd-made">画面为示意，数据为演示数据。智能体中心还在工程验证中。</p>
+  </div></section>
 
   <section class="wrap gd-part" aria-labelledby="night-heading">
     <h2 id="night-heading">夜里报警，智能体先去查</h2>
     <p class="sub">它只跑只读技能，查完把根因候选和证据交给早班确认。以下为演示数据。</p>
-    <ol class="en-night">{night.map(([at, what, state]) => <li><time>{at}</time><p>{what}</p><span>{state}</span></li>)}</ol>
+    <ol class="en-night pane">{night.map(([at, what, state]) => <li><time>{at}</time><p>{what}</p><span>{state}</span></li>)}</ol>
   </section>
 
   <section class="wrap gd-part" aria-labelledby="use-heading">
@@ -53,7 +48,7 @@ const layers = [
   <section class="gd-part gd-band" id="arch" aria-labelledby="arch-heading"><div class="wrap">
     <h2 id="arch-heading">向下接系统，向上给岗位</h2>
     <p class="sub">与个人版共用本体框架，按岗位、系统和审批要求独立配置。个人版成果进入企业前，需要核对本体包与目标权限，由企业管理员采纳。现场接入与写操作按项目验收开放。</p>
-    <dl class="en-arch">{layers.map(([name, items], i) => <div class:list={{ core: i === 2 }}><dt>{name}</dt>{items.map((item) => <dd>{item}</dd>)}</div>)}</dl>
+    <dl class="en-arch pane">{layers.map(([name, items], i) => <div class:list={{ core: i === 2 }}><dt>{name}</dt>{items.map((item) => <dd>{item}</dd>)}</div>)}</dl>
   </div></section>
 
   <section class="wrap gd-part" aria-labelledby="safe-heading">
@@ -103,12 +98,12 @@ const layers = [
   </RoomEnd>
 </main>
 <style>
-.en-night{margin:clamp(32px,4vw,52px) 0 0;padding:0;list-style:none}
-.en-night li{display:grid;grid-template-columns:130px 1fr auto;gap:8px 28px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line-strong)}
+.gd :is(.en-night,.en-arch){padding:clamp(12px,1.6vw,22px) clamp(20px,3vw,44px)}.en-night{margin:clamp(32px,4vw,52px) 0 0;list-style:none}
+.en-night li{display:grid;grid-template-columns:130px 1fr auto;gap:8px 28px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line-soft)}.en-night li:first-child,.en-arch div:first-child{border-top:0}
 .en-night time{font-size:30px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .en-night p{font-size:18px}.en-night span{color:var(--muted);font-size:15px}
 .en-arch{margin:clamp(32px,4vw,52px) 0 0}
-.en-arch div{display:grid;grid-template-columns:200px repeat(4,1fr);gap:8px 20px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line-strong)}
+.en-arch div{display:grid;grid-template-columns:200px repeat(4,1fr);gap:8px 20px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line-soft)}
 .en-arch dt{font-size:20px;font-weight:600;letter-spacing:-.015em}.en-arch dd{margin:0;font-size:17px;color:var(--ink-soft)}
 .en-arch .core{border-top:2px solid var(--primary)}.en-arch .core+div{border-top:2px solid var(--primary)}.en-arch .core :is(dt,dd){color:var(--primary)}
 .en-deploy{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
@@ -116,5 +111,5 @@ const layers = [
 @media (max-width:760px){.en-night li{grid-template-columns:84px 1fr}.en-night time{font-size:22px}.en-night p{font-size:16px}.en-night span{grid-column:2}
   .en-arch div{grid-template-columns:repeat(2,1fr)}.en-arch dt{grid-column:1/-1}.en-deploy{grid-template-columns:minmax(0,1fr)}}
 </style>
-<script>import '../scripts/room.js';</script>
+<script>import '../scripts/topic.js';</script>
 </Base>

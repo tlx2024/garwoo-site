@@ -1,0 +1,18 @@
+---
+// 领域包：一个盒子四格。twin 时旁边再出一盒，是别人装上的那份，里面有一颗他自己改过的。
+import Bead from './Bead.astro';
+interface Props { twin?: boolean }
+const { twin } = Astro.props;
+const parts = [['应用', '今天练什么'], ['智能体', '每天排练习'], ['资料', '动作要领、安全提醒'], ['类型', '动作、肌群、器械']];
+const count = [3, 3, 6, 8], tone = [0, 1, 3, 2];
+const from = count.map((_, i) => count.slice(0, i).reduce((a, b) => a + b, 0));
+---
+{[0, ...(twin ? [1] : [])].map((copy) => (
+  <figure class:list={['kit', copy ? 'theirs' : 'mine']}>
+    <figcaption>{copy ? '别人装上的' : '你的领域包'}</figcaption>
+    <div class="cells">{parts.map(([name, what], p) => (
+      <div><b>{name}</b><small>{what}</small><div class="tray">{Array.from({ length: count[p] }, (_, n) => <Bead i={copy * 20 + from[p] + n} t={copy && p === 1 && n === 1 ? 0 : tone[p]} s={copy ? '2' : undefined} still />)}</div></div>
+    ))}</div>
+    {copy ? <p class="kept">他自己改过的，照样留着</p> : null}
+  </figure>
+))}

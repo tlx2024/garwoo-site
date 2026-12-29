@@ -1,0 +1,20 @@
+---
+// “每日单词”：起草、先试、装好三个样子。at 固定停在哪一步（专题页用）。
+import Bead from './Bead.astro';
+interface Props { at?: 0 | 1 | 2; s?: string }
+const { at = 0, s = 'row' } = Astro.props;
+const faces = [
+  { note: '起草好了' },
+  { note: '试玩，不留记录', q: 'platform', a: ['登机', '站台', '延误', '换乘'], yes: 1 },
+  { note: '今天第 3 个', q: 'boarding', a: ['站台', '收据', '登机', '延误'], yes: 2 },
+];
+const done = [20, 1, 3][at];
+---
+<div class="pane word" data-word data-face={at}>
+  <header><b>每日单词</b>{faces.map((f, i) => <span class="face-note" data-view={i}>{f.note}</span>)}</header>
+  <div class="row20">{Array.from({ length: 20 }, (_, i) => <Bead i={i} t={i < done ? 0 : 3} s={s} still />)}</div>
+  <div class="faces">
+    <div class="face draft" data-view="0"><p class="big">每天 20 个</p><p class="soft">出行、工作、生活</p><p class="acts"><span class="on">安装</span><span>试一下</span><span>看清单</span></p></div>
+    {faces.slice(1).map((f, i) => <div class="face" data-view={i + 1}><p class="big en" lang="en">{f.q}</p><ul>{f.a!.map((a, n) => <li class:list={{ yes: n === f.yes }}>{a}</li>)}</ul></div>)}
+  </div>
+</div>
