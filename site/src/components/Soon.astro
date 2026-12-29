@@ -1,0 +1,6 @@
+---
+// 能力还没放进安装包时显示“即将开放”；发布后在 data/features.ts 改一处就消失。
+import { SHIPPED, SOON, type Feature } from '../data/features';
+interface Props { of: Feature }
+---
+{!SHIPPED[Astro.props.of] && <span class="soon">{SOON}</span>}

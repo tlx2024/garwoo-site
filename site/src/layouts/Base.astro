@@ -1,5 +1,7 @@
 ---
 import '../styles/site.css';
+// 房间样式先于各页面的样式加载，页面里才盖得过它
+import '../styles/room.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { BRAND } from '../data/site';

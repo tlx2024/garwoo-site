@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import NextTopic from '../components/NextTopic.astro';
+import PackStack from '../components/PackStack.astro';
+import Proof from '../components/Proof.astro';
+import TopicTop from '../components/TopicTop.astro';
+import { filmData } from '../data/films';
+
+const description = '把类型、资料、智能体和应用装进一个领域包，发给别人装上就能用。工坊市场与订阅分成即将开放。';
+const bone = [['练哪里', '背、手臂'], ['怎么做', '背部平直，拉向腰侧'], ['要用', '哑铃'], ['没有就换成', '弹力带划船']];
+const steps = [
+  ['想清楚给谁用', '一件你做熟了、别人常来问的事。'],
+  ['带上已有的资料', '笔记、清单、讲义都行。内容要有使用和分发的权利。'],
+  ['来信说一声', '写明称呼、领域、使用场景和操作系统。'],
+];
+---
+<Base fullTitle="把你跑通的方法，打包分享给更多人 - 格物" title="把方法打包分享" description={description} page="creators" room="theme" jsonLd={filmData('creators', description, new URL('/og/og-default.png', Astro.site).toString())}>
+  <main id="main" class="gd">
+    <TopicTop title={['把你跑通的方法，', '打包分享给更多人']} lede="拿家庭健身举例：练熟的动作和顺序，怎么变成一个包。" shot="win-pack" film="creators" watch="48 秒，看一个包怎么来" />
+    <section class="wrap t-sec" aria-labelledby="bone-heading">
+      <h2 id="bone-heading">方法先拆成结构</h2><p class="sub">你脑子里的“没有哑铃就换弹力带”，在格物里是一条查得到的关系。</p>
+      <div class="bone"><div class="root"><small>动作</small><span>哑铃划船</span></div><dl>{bone.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl></div>
+    </section>
+    <section class="pack" aria-label="四样东西，一个包"><PackStack title={['四样东西，', '一个包']} note="打包时不带你的个人记录。" /></section>
+    <section class="wrap" aria-label="升级"><Proof title="你出新版，对方改过的留着" body="加了什么、换了什么，逐条列出来。对方自己调过的目标，默认不动。" shot="update" caption="“家庭健身”升级时的真实界面，数据为示例。" /></section>
+    <section class="wrap t-sec" id="apply" aria-labelledby="apply-heading">
+      <h2 id="apply-heading">我们在找第一批种子创作者</h2><p class="sub">工坊市场与订阅分成即将开放。现在可以先把包做出来，导出成文件，发给别人装上就能用。</p>
+      <ol class="gd-steps">{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol>
+      <div class="gd-cta"><a class="btn btn-primary btn-lg" href="https://www.iai.xianjian.ltd/enterprise/contact/">写信给我们</a></div>
+    </section>
+    <NextTopic to="/apps/" title="说一句，做出每天顺手用的应用" />
+  </main>
+</Base>
+<script>import '../scripts/topic.js';</script>

@@ -6,12 +6,12 @@ import { platformStatus } from '../data/status';
 
 const windows = (await platformStatus('windows')).manifest;
 const mac = (await platformStatus('macos')).manifest;
-// 标题与结构化数据里的系统只写已有公开安装包的。
-const open = [mac && 'Mac', windows && 'Windows'].filter(Boolean).join(' / ');
+// 结构化数据里的系统只写已有公开安装包的。
 const systems = [
   ...(mac ? [mac, ...(mac.alternates ?? [])].map((f) => `${f.min_os} (${f.arch === 'arm64' ? 'Apple silicon' : 'Intel'})`) : []),
   ...(windows ? ['Windows 10', 'Windows 11'] : []),
 ];
+const description = '装在你的电脑上。说出你想要的，它来起草，你先试，满意再装；记录留在本地，随时可改可导出。';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -19,12 +19,11 @@ const jsonLd = {
   applicationCategory: 'LifestyleApplication',
   ...(systems.length && { operatingSystem: systems.join(', ') }),
   ...(windows || mac ? { softwareVersion: (windows ?? mac)!.version } : {}),
-  description: '装在电脑上的个人秘书：每天记一句，存好、画成曲线，每周整理成小结。',
+  description,
   url: ENDPOINTS.site + '/',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY', description: '客户端免费，官方 AI 按积分计费' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY', description: '本机功能和接入自有模型免费' },
 };
 ---
-<Base og="og-home" jsonLd={jsonLd} fullTitle={`格物 Garwoo：装在电脑上的个人 AI 秘书${open && `（${open}）`}`}
-  description="给自己开一个小秘书：每天记一句，它存好、画成曲线，周日整理成小结。记录存在你的电脑里，本机功能免费。" page="home" room="theme">
+<Base og="og-home" jsonLd={jsonLd} fullTitle="格物 Garwoo：说一句，做出自己的应用" description={description} page="home" room="theme">
   <main id="main"><SecretaryHome /></main>
 </Base>

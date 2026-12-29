@@ -16,7 +16,7 @@ const mascot = `<image href="data:image/png;base64,${mascotPng}" x="0" y="0" wid
 
 const cards = {
   'og-default': ['格物 Garwoo', '格物致知，嘎呜开工。'],
-  'og-home': ['格物 Garwoo', '给自己开一个小秘书'],
+  'og-home': ['格物 Garwoo', '说一句，做出自己的应用'],
   'og-packs': ['格物本体工坊', '一个包，一个领域'],
 };
 

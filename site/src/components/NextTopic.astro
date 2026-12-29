@@ -1,0 +1,11 @@
+---
+import Soon from './Soon.astro';
+import { TOPICS } from '../data/topics';
+import { desktopCta } from '../data/status';
+import { href } from '../lib/url';
+interface Props { to: string; title: string }
+const { to, title } = Astro.props;
+const { label } = await desktopCta();
+const soon = TOPICS.find((topic) => topic.to === to)?.soon;
+---
+<div class="wrap next"><a href={href(to)}><small>接着看</small><span>{title}</span>{soon && <Soon of={soon} />}</a><a class="btn btn-primary btn-lg" href={href('/download/')}>{label}</a></div>

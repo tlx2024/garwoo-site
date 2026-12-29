@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { publishedInsights } from '../lib/insights';
 import { ENDPOINTS } from '../lib/target';
 import { href } from '../lib/url';
+import { TOPICS } from '../data/topics';
+import { SHIPPED, SOON } from '../data/features';
 
 export const GET: APIRoute = async () => {
   const origin = new URL(ENDPOINTS.site).origin;
@@ -9,9 +11,11 @@ export const GET: APIRoute = async () => {
   const posts = await publishedInsights();
   const body = [
     '# 格物 Garwoo', '',
-    '> 装在电脑上的个人秘书。每天记一句，它存好、画成曲线，每周起草小结。记录和资料存在本机，可以接自己的模型。', '',
+    '> 装在你的电脑上。说出你想要的，它来起草，你先试，满意再装；记录留在本地，随时可改可导出。可以接自己的模型。', '',
+    '## 能做什么', '',
+    ...TOPICS.map((t) => link(t.name, `/zh${t.to}`, t.soon && !SHIPPED[t.soon] ? `${t.note}（${SOON}）` : t.note)), '',
     '## 产品', '',
-    link('首页', '/zh/', '一件事一个小秘书'),
+    link('首页', '/zh/', '说一句，做出自己的应用'),
     link('桌面端', '/zh/desktop/', '个人助理、项目、智能体与看板'),
     link('领域工坊', '/zh/packs/', '小秘书模板与专业起步包'),
     link('专业用法', '/zh/pro/', '用本体组织资料、智能体和流程'),

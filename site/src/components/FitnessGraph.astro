@@ -1,0 +1,16 @@
+---
+// “家庭健身”的知识图谱。构建时画好，没有脚本也看得到；指到一个名字，data-label 里的那句话写到 .graph-say。
+import { EDGES, NODES, sayings } from '../data/fitness-graph';
+const said = sayings();
+const tone: Record<string, string> = { 动作: 'move', 肌群: 'muscle', 器械: 'gear' };
+---
+<div class="graph" data-graph>
+  <svg viewBox="0 0 1000 620" role="group" aria-label="家庭健身应用的知识图谱">
+    {EDGES.map(([a, b]) => <line data-a={a} data-b={b} x1={NODES[a][3]} y1={NODES[a][4]} x2={NODES[b][3]} y2={NODES[b][4]} pathLength="1" />)}
+    {NODES.map(([name, , kind, x, y], i) => (
+      <g class:list={['n', tone[kind]]} transform={`translate(${x} ${y})`} style={`--i:${i}`} tabindex="0" role="button" aria-label={`${kind}：${name}`} data-label={said[i]}>
+        <circle class="hit" r="22" /><circle r={kind === '动作' ? 5 : 8} /><text x={kind === '动作' ? 11 : 14} y="5">{name}</text>
+      </g>
+    ))}
+  </svg>
+</div>

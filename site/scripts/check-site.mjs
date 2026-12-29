@@ -7,6 +7,7 @@ import { siteTarget } from '../site-target.mjs';
 import { artifactProblems } from './artifact-policy.mjs';
 import { STALE, toneProblems, typographyProblems, visibleText } from './tone.mjs';
 import { manifestProblems } from '../src/lib/manifest.mjs';
+import { featureProblems } from '../src/data/features.ts';
 import { LEGAL, legalPagePlaceholders, legalProblems } from '../src/data/legal.mjs';
 
 const target = siteTarget(process.env);
@@ -53,7 +54,11 @@ for (const file of htmlFiles) {
     if (stale) problems.push(`${file}: 过期或错误说法：“${stale[0]}”`);
   } else for (const problem of toneProblems(copy, { terms: !/^egress\//.test(sourcePath) && !/^docs\/./.test(sourcePath) }))
     problems.push(`${file}: ${problem}`);
+  if (chinese) for (const problem of featureProblems(copy)) problems.push(`${file}: ${problem}`);
   if (!chinese) {
+    // 没发布的能力，英文页也要标
+    const badges = (page) => page.match(/class="soon"/g)?.length ?? 0;
+    if (!chineseOnly && fs.existsSync(path.join(dist, alternate)) && badges(html) !== badges(fs.readFileSync(path.join(dist, alternate), 'utf8'))) problems.push(`${file}: “Coming soon” badges differ from the Chinese page`);
     // 英文页不该剩中文；语言切换和品牌字除外。文档页由 Starlight 管。
     const left = !/^docs\//.test(sourcePath) && copy.replace(/中文|“格物”/g, '').match(/[\u3400-\u9fff][^\n]{0,40}/);
     if (left) problems.push(`${file}: untranslated text: ${left[0]}`);

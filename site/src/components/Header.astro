@@ -1,5 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import Soon from './Soon.astro';
+import { TOPICS } from '../data/topics';
 import { href } from '../lib/url';
 import { accountHref } from '../lib/target';
 import { desktopCta } from '../data/status';
@@ -15,14 +17,13 @@ const copy = t('zh');
 const cta = await desktopCta();
 const cur = (p: string) => (page === p ? 'page' : undefined);
 const products = [
-  { icon: 'desktop', label: copy.desktop, to: '/desktop/' },
-  { icon: 'phone', label: copy.mobile, to: '/mobile/' },
-  { icon: 'wechat', label: copy.wechat, to: '/mobile/#weapp' },
-  { icon: 'grid', label: copy.packs, to: '/packs/' },
+  { label: copy.desktop, to: '/desktop/' },
+  { label: copy.mobile, to: '/mobile/' },
+  { label: copy.wechat, to: '/mobile/#weapp' },
+  { label: copy.pro, to: '/pro/' },
 ];
 const links = [
   { page: 'packs', label: copy.packs, to: '/packs/' },
-  { page: 'pro', label: copy.pro, to: '/pro/' },
   { page: 'pricing', label: copy.pricing, to: '/pricing/' },
   { page: 'enterprise', label: copy.enterprise, to: '/enterprise/' },
   { page: 'insights', label: copy.insights, to: '/insights/', zhOnly: true },
@@ -39,9 +40,8 @@ const links = [
       <li class="has-mega">
         <button aria-expanded="false" aria-controls="product-links">{copy.products}<svg class="caret" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></button>
         <div class="mega" id="product-links">
-          {products.map((p) => (
-            <a href={href(p.to)}><span class="mi"><Icon name={p.icon} /></span><b>{p.label}</b></a>
-          ))}
+          <div>{TOPICS.map((topic) => <a href={href(topic.to)} aria-current={cur(topic.page)}><b>{topic.name}{topic.soon && <Soon of={topic.soon} />}</b><small>{topic.note}</small></a>)}</div>
+          <div>{products.map((p) => <a href={href(p.to)}>{p.label}</a>)}</div>
         </div>
       </li>
       {links.map((l) => (
@@ -64,11 +64,16 @@ const links = [
 </header>
 <style>
   #product-links[hidden] { display: none; }
+  #product-links { width: 520px; grid-template-columns: 1.7fr 1fr; gap: 8px; }
+  #product-links a { display: block; padding: 10px 12px; }
+  #product-links b { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
+  #product-links small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; }
   .compact-action { display: none; }
   @media (min-width: 1101px) {
     .has-mega.open::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
   }
   @media (max-width: 1100px) {
+    #product-links { width: auto; grid-template-columns: 1fr; }
     #site-menu { max-height: calc(100dvh - 100px); overflow-y: auto; }
   }
   .lang-switch, .menu > li > a, .menu > li > button { white-space: nowrap; }

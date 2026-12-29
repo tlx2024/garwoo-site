@@ -129,7 +129,7 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
             const Row = item.page ? 'a' : 'article';
             const isDaily = DAILY_APPS.some((d) => d.slug === item.slug);
             return (
-              <Row class="mk-row s pack hover" data-kind="secretary" data-k={item.keywords} href={item.page && href(item.page)}>
+              <Row id={item.slug} class="mk-row s pack hover" data-kind="secretary" data-k={item.keywords} href={item.page && href(item.page)}>
                 <span class="mk-ic"><Icon name={item.icon} size={20} /></span>
                 <div class="mk-info">
                   <div class="mk-title"><h3>{item.title}</h3></div>

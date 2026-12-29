@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import NextTopic from '../components/NextTopic.astro';
+import Proof from '../components/Proof.astro';
+import TopicTop from '../components/TopicTop.astro';
+import { filmData } from '../data/films';
+import { href } from '../lib/url';
+
+const description = '记录留在本地，曲线和小结由本机程序计算，谁能看你的资料由你勾了才算。';
+const trace = [
+  { at: '记下', what: '称重，72.1 kg，12 月 20 日', where: '在这台电脑', note: '日期和数字由程序认出来。缺了数字它会问你，写错了可以撤销。' },
+  { at: '画成曲线', what: '比期初少 1.5 kg', where: '在这台电脑，不调用 AI', note: '漏记的日子如实空着，不瞎补。' },
+  { at: '写进周小结', what: '称重 5 条，运动 115 分钟', where: '在这台电脑，不调用 AI', note: '它起草，你确认后才定稿。' },
+  { at: '给别的应用看', what: '家庭健身想看“体重”', where: '在这台电脑，要你先勾选', note: '哪个应用想看哪类记录，先经你勾选；取消勾选，立刻收回。' },
+  { at: '和 AI 聊到它', what: '相关内容发给你选的模型', where: '会经过网络', note: '用本机模型时不出这台电脑。从微信、飞书或钉钉发消息，会经过对应平台。', net: true },
+  { at: '带走，或者删掉', what: '一个压缩包，每类记录一张表', where: '在这台电脑，存到你选的位置', note: '卸载应用时默认留下记录，也可以一并删除。' },
+];
+const limits = [
+  ['提醒要电脑开着', '默认关闭，由你打开。错过的提醒，下次打开格物后补最近一次。'],
+  ['只做记录和整理', '不提供医疗或营养诊断。有基础疾病或感到不适，请先咨询医生。'],
+];
+---
+<Base fullTitle="随手记一句，长成你的个人资料图谱 - 格物" title="攒自己的资料库" description={description} page="your-data" room="night" jsonLd={filmData('your-data', description, new URL('/og/og-default.png', Astro.site).toString())}>
+  <main id="main" class="gd">
+    <TopicTop title={['你的资料，', '越记越有用']} lede="随手记一句。记录、曲线和关系，都存在你的电脑里。" shot="win-data" film="your-data" watch="53 秒，看记录怎么连起来" wall="night" />
+    <section class="wrap t-sec" aria-labelledby="trace-heading">
+      <h2 id="trace-heading" class="hang">“72.1 公斤”去过哪里</h2><p class="sub">跟着一条记录走一遍。实线在这台电脑里，虚线会经过网络。</p>
+      <ol class="trace">{trace.map((t) => <li class:list={{ net: t.net }}><h3>{t.at}</h3><div class="v"><span>{t.what}</span><small>{t.where}</small></div><p>{t.note}</p></li>)}</ol>
+      <a class="link" href={href('/egress/')}>查看完整出网清单</a>
+    </section>
+    <section class="wrap night-ui" aria-label="按项授权">
+      <Proof soon="grants" title="只给一项，从某天起" body="让健身应用看体重，不看别的；从 12 月 23 日起，到期自动停。不想给了，点“撤回”。" shot="grant" caption="开发中的界面，数据为示例。现在的版本可以按项勾选、随时收回。" />
+    </section>
+    <section class="wrap t-sec" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">先说清楚</h2>
+      <dl class="gd-list">{limits.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>
+    </section>
+    <NextTopic to="/creators/" title="把你跑通的方法，打包分享给更多人" />
+  </main>
+</Base>
+<script>import '../scripts/topic.js';</script>

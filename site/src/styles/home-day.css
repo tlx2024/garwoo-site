@@ -1,16 +1,11 @@
-/* 首页独有的部分：一天三幕、换小秘书、设置窗口。共用的房间在 room.css。 */
-/* 一天三幕 */
+/* 首页随滚动换幕的房间、设置窗口、动态和常见问题。共用的房间在 room.css，各屏版式在 story.css。 */
+/* 随滚动换幕 */
 .gd-day{--u:min(100px,7.6vw,10.6vh);position:relative}
 .gd-lead{padding-top:clamp(88px,11vw,160px);padding-bottom:clamp(64px,7vw,104px);text-align:center}
 .gd-lead p{margin-top:16px;color:var(--muted);font-size:clamp(17px,1.5vw,21px)}
 .live .gd-long{height:430vh}
 .gd-stage{position:relative;min-height:calc(var(--u)*9.4);overflow:hidden;isolation:isolate}
 .live .gd-stage{position:sticky;top:0;height:100vh;height:100svh}
-.s1{background-image:url(../assets/room/day.webp)}
-.s2{background-color:var(--dusk);background-image:url(../assets/room/dusk.webp);opacity:0}
-.s3{background-color:#363537;background-image:url(../assets/room/night.webp);opacity:0}
-[data-act="2"] .s2,[data-act="3"] .s3{opacity:1}
-[data-act="3"] .s2{opacity:1}
 .gd-acts{position:absolute;z-index:1;left:calc(50% - var(--u)*6);bottom:calc(var(--u)*5.1);width:calc(var(--u)*4.7);margin:0;padding:0;list-style:none;color:var(--on-wall)}
 .gd-acts li+li{margin-top:40px}
 .live .gd-acts{display:grid;align-items:end}
@@ -19,15 +14,10 @@
 .gd-acts time{display:block;font-size:calc(var(--u)*1.18);font-weight:400;line-height:1;letter-spacing:-.05em}
 .gd-acts h3{margin-top:calc(var(--u)*.3);font-size:calc(var(--u)*.38);letter-spacing:-.03em}
 .gd-acts p{margin-top:12px;font-size:17px;line-height:1.7;color:var(--on-wall-2)}
-.gd-acts li:nth-child(3){color:#f3efe9}.gd-acts li:nth-child(3) p{color:#c9c2ba}
 .gd-day .gd-desk{position:absolute;left:50%;bottom:calc(var(--u)*2.32);width:0}
 .gd-day .gd-win{position:absolute;left:calc(var(--u)*-.4);bottom:0;width:calc(var(--u)*6.6);height:calc(var(--u)*6.08);transition:background .9s}
 .gd-day .ui{zoom:1.36}
 .gd-day .gd-guide{left:calc(var(--u)*-6.6)}
-/* 天黑以后界面也换成暗色，与 site.css 的暗色令牌一致 */
-.gd-day[data-act="3"] .gd-win{--panel:#1a1a1d;--panel-2:#28282c;--chrome:#0b0b0c;--ink:#ececee;--ink-soft:#cfcfd3;--muted:#9a9aa1;--faint:#6b6b72;--line:#2c2c31;--line-soft:rgba(255,255,255,.06);--line-strong:#3c3c42;--primary:#3b82f6;--row-active:rgba(59,130,246,.16);color-scheme:dark;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 calc(var(--u)*.3) calc(var(--u)*.9) calc(var(--u)*-.2) rgba(0,0,0,.6)}
-[data-act="3"] .gd-win::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 
 /* 没有脚本时：三段文字并排在上，窗口在下 */
 .gd-day:not(.live) .gd-stage{padding-bottom:calc(var(--u)*8.9)}
@@ -46,14 +36,6 @@
 .gd-set{--shadow-modal:0 0 0 1px rgba(16,24,40,.08),0 32px 72px -24px rgba(23,28,56,.34)}
 .gd-set .ui{height:auto;zoom:.9}
 
-.gd-local{padding-top:clamp(96px,12vw,168px)}
-.gd-local h2{text-align:center}
-/* 专业用法 */
-.gd-pro{padding-top:clamp(96px,12vw,168px)}
-.gd-pro img{display:block;width:100%;height:auto;border-radius:20px}
-.gd-pro div{display:grid;grid-template-columns:1fr auto;gap:8px 40px;align-items:end;margin-top:28px}
-.gd-pro p{grid-row:2;color:var(--muted);font-size:17px}
-.gd-pro h2{font-size:clamp(26px,3vw,38px)}
 
 .gd-news{padding-top:clamp(80px,9vw,128px)}
 .gd-news-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
@@ -66,14 +48,11 @@
 .gd-faq{padding-top:clamp(80px,9vw,128px)}
 
 @media (max-width:1080px){
-  .gd-hero .wide{zoom:.72}
   .gd-own .wrap{grid-template-columns:1fr}
   .gd-set{max-width:540px}
 }
 @media (max-width:760px){
-  .gd-local h2{text-align:left}
   .gd-news-list{grid-template-columns:1fr}
-  .gd-pro div{grid-template-columns:1fr}.gd-pro p{grid-row:auto}.gd-pro img{height:240px;object-fit:cover;border-radius:14px}
   .gd-set .ui{zoom:.86}
 }
 /* 竖屏：字在上，窗口在下 */
