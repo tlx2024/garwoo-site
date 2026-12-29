@@ -21,7 +21,7 @@ import Icon from '../components/Icon.astro';
 .pr p{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.7}
 .eg{width:100%;border-collapse:collapse;font-size:14px;min-width:1040px}
 .eg th,.eg td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
-.eg thead th{font-size:13px;font-weight:600;color:var(--ink);border-bottom-color:var(--line-strong);position:sticky;top:0;background:var(--bg)}
+.eg thead th{font-size:13px;font-weight:600;color:var(--ink);border-bottom-color:var(--line-strong);position:sticky;top:0;background:var(--bg-2)}
 .eg td{color:var(--ink-soft)}
 .eg td:first-child{min-width:150px;color:var(--ink)}
 .eg .s{margin-top:6px}
@@ -104,7 +104,7 @@ ul.plain{margin:14px 0 0;padding-left:18px;line-height:2;color:var(--ink-soft)}
     </section>
   </div>
 
-  <RoomEnd title="自己的模型直接接收你发送的请求。">
+  <RoomEnd title={['自己的模型直接', '接收你发送的请求。']}>
     <a class="btn btn-primary btn-lg" href={href('/desktop/')}>看桌面端</a><a class="btn btn-lg" href={href('/pricing/')}>查看价格</a>
   </RoomEnd>
 </main>

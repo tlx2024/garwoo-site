@@ -12,10 +12,10 @@ const android = await platformStatus('android');
 <Base title="手机伴侣" description="用手机连接格物桌面端，查看项目、发送资料。了解浏览器、Android、微信小程序和 iOS 的开放状态。" page="mobile">
 <style>
   .phone-row { display: flex; justify-content: center; gap: clamp(20px,4.4vw,64px); margin-top: clamp(48px,7vh,88px); text-align: left; }
-  .phone-row .phone { flex: none; width: clamp(214px,25vw,312px); min-height: 600px; height: auto; margin: 0; padding: 34px 22px 26px; border: 0; border-radius: 46px; background: var(--card); box-shadow: var(--card-shadow), inset 0 0 0 7px var(--panel-2); }
+  .phone-row .phone { flex: none; width: clamp(214px,25vw,312px); min-height: 580px; height: auto; margin: 0; padding: 34px 20px 24px; gap: 12px; border: 0; border-radius: 46px; background: var(--card); box-shadow: var(--card-shadow), inset 0 0 0 7px var(--panel-2); }
   .phone-row .mid { margin-top: 48px; }
   .phone-row .top { font-size: 22px; font-weight: 650; letter-spacing: -.03em; }
-  .phone-row .tile { border: 0; border-radius: 18px; background: var(--panel-2); }
+  .phone-row .tile { border: 0; border-radius: 20px; padding: 16px 18px; background: var(--panel-2); font-size: 14.5px; line-height: 1.6; } .phone-row .tile summary, .phone-row .tile b { font-size: 16px; font-weight: 600; } .phone-row .progress-demo .tile { flex: 1; } .phone-row .act button { font-size: 15px; }
   .phone-row .act button, .upload-demo .act button { border: 0; border-radius: 22px; }
   .phone-row .act button:not(:last-child) { background: var(--panel-2); }
   .relay-line { display: flex; align-items: center; gap: 20px; margin: clamp(36px,4vw,56px) 0 0; padding: 0; list-style: none; font-size: clamp(18px,2vw,24px); font-weight: 600; }
@@ -30,12 +30,12 @@ const android = await platformStatus('android');
   .progress-demo details p { color: var(--muted); margin-top: 6px; }
 @media (max-width: 760px) {
     .preview-picker:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 18px; }
-    .preview-picker select { border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 12px; height: 44px; color: var(--ink); background: var(--panel); font: inherit; }
+    .preview-picker { margin-top: 36px; } .preview-picker select { border: 0; border-radius: 22px; box-shadow: var(--card-shadow); padding: 0 16px; height: 44px; color: var(--ink); background: var(--panel); font: inherit; }
     .phone-row > .phone:not(.mid) { display: none; }
     .phone-row[data-view] > .phone { display: none; }
     .phone-row[data-view="progress"] .progress-demo, .phone-row[data-view="decision"] .decision, .phone-row[data-view="upload"] .upload-demo { display: flex; }
   }
-  .decision img { display: block; width: 92px; height: 92px; object-fit: contain; align-self: center; margin: 4px 0; }
+  .decision img { display: block; width: 148px; height: 148px; object-fit: contain; align-self: center; margin: 4px 0; }
   .decision .act[hidden] { display: none; }
   .decision .act button { min-height: 44px; border-radius: 6px; background: var(--panel); color: var(--ink); border: 1px solid var(--line-strong); font: inherit; cursor: pointer; }
   .decision .act button:last-child { background: var(--primary); color: white; border-color: transparent; }
@@ -82,7 +82,7 @@ const android = await platformStatus('android');
       </div>
       <div class="phone upload-demo">
         <div class="top">发到项目 <span class="tag">交互示例</span></div>
-        <div class="tile" style="height:140px;display:grid;place-items:center;background:var(--bg-2)"><span class="faint"><Icon name="file" size={30} /></span></div>
+        <div class="tile" style="flex:1;min-height:200px;display:grid;place-items:center"><span class="faint"><Icon name="file" size={30} /></span></div>
         <div class="tile"><b>水性涂料配方研发</b>B-1024 耐擦洗记录.jpg<div role="status" data-upload-status></div></div>
         <div class="act" style="grid-template-columns:1fr"><button type="button" data-upload hidden>模拟发送</button></div>
       </div>
@@ -124,7 +124,7 @@ const android = await platformStatus('android');
     <a class="link" href={href('/egress/#mobile_relay')}>查看配对与中继的数据去向</a>
   </div></section>
 
-  <RoomEnd title="先装桌面端，再配手机。"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a></RoomEnd>
+  <RoomEnd title={['先装桌面端，', '再配手机。']}><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a></RoomEnd>
 </main>
 <script>
   import '../scripts/topic.js';

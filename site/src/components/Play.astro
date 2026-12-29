@@ -1,0 +1,20 @@
+---
+// 每日单词的答题画面，按产品里的闯关小路和点气泡重画。at 是走到第几题，of 是一共几题。
+interface Props { q: string; a: string[]; yes: number; at?: number; of?: number; bubble?: boolean; topic?: string }
+const { q, a, yes, at = 3, of = 20, bubble, topic = '出行' } = Astro.props;
+const wave = (i: number) => 58 - Math.sin((i / (of - 1)) * Math.PI * 2.5) * 13;
+const x = (i: number) => 40 + (i / (of - 1)) * 920;
+const path = Array.from({ length: 93 }, (_, i) => { const t = (i / 92) * (of - 1); return `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${wave(t).toFixed(1)}`; }).join('');
+---
+<div class:list={['play', bubble && 'pops']} style={`--yes:${yes}`}>
+  {bubble
+    ? <p class="beans" aria-hidden="true">{Array.from({ length: of }, (_, i) => <i class:list={{ done: i < at }}></i>)}</p>
+    : <svg class="trail" viewBox="0 0 1000 96" aria-hidden="true">
+        <path d={path} />
+        {Array.from({ length: of }, (_, i) => <circle class:list={{ done: i < at - 1 }} cx={x(i)} cy={wave(i)} r="12" />)}
+        <g transform={`translate(${x(of - 1)} ${wave(of - 1) - 12})`}><path class="pole" d="M0 0V-42" /><path class="flag" d="M0-42 24-33 0-24Z" /></g>
+        <g class="ball" transform={`translate(${x(at - 1)} ${wave(at - 1) - 24})`}><g><circle r="21" /><path d="M-8-5v4M8-5v4M-9 5q9 9 18 0" /></g></g>
+      </svg>}
+  <div class="quiz"><small>第 {at} 题，共 {of} 题<span>{topic}</span></small><p><b lang="en">{q}</b> 是什么意思？</p></div>
+  <ul>{a.map((word, i) => <li class:list={{ yes: i === yes }} style={`--i:${i}`}>{word}</li>)}</ul>
+</div>

@@ -2,7 +2,9 @@
 import '../styles/site.css';
 // 房间样式先于各页面的样式加载，页面里才盖得过它
 import '../styles/room.css';
+import '../styles/room-world.css';
 import Header from '../components/Header.astro';
+import Room from '../components/Room.astro';
 import Footer from '../components/Footer.astro';
 import { BRAND } from '../data/site';
 import { href } from '../lib/url';
@@ -77,11 +79,12 @@ const breadcrumb = trail && {
     {chineseOnly && <link rel="alternate" type="application/rss+xml" title="格物 · 本体动态" href={href('/zh/insights/rss.xml')} />}
   </head>
   <body data-page={page} data-localize-site data-chinese-page={chineseOnly || undefined}>
-    <div id="wall" aria-hidden="true"><i></i></div>
+    <Room all={page === 'home'} />
     <Header page={page} />
     <slot />
     <Footer />
     <script>
+      import '../scripts/camera.js';
       import '../scripts/site.js';
     </script>
   </body>

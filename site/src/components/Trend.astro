@@ -1,0 +1,11 @@
+---
+// 二十八天的体重：没记的日子空着，圈出来，不补线。
+import { line, spots } from '../data/weight';
+const seen = spots.filter((d) => d.y !== null), last = seen[seen.length - 1];
+const gaps = spots.reduce<{ from: number; to: number }[]>((list, d) => { if (d.y !== null) return list; const open = list[list.length - 1]; if (open && d.day - open.to < 1.5) open.to = d.day; else list.push({ from: d.day, to: d.day }); return list; }, []);
+---
+<div class="trend">
+  <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">{[0, 1, 2, 3].map((i) => <line class="rule" x1="0" x2="1000" y1={20 + i * 120} y2={20 + i * 120} />)}<path d={line} pathLength="1" /></svg>
+  {gaps.map(({ from, to }) => <u style={`left:${(from / 28) * 100}%;width:${((to - from + 1) / 28) * 100}%`}>{to > from && <span>没记</span>}</u>)}
+  {seen.map((d) => <i class:list={{ last: d === last }} style={`left:${d.x}%;top:${d.y}%;--d:${d.day}`}></i>)}
+</div>

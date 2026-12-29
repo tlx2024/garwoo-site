@@ -2,14 +2,13 @@
 // 专业用法：选一个领域，跟着一项任务从目标走到结果。三个领域的内容都在页面里，由单选按钮换，不用脚本。
 import '../styles/story.css';
 import '../styles/home-story.css';
-import Bead from './Bead.astro';
 import RoomEnd from './RoomEnd.astro';
 import { homeCases } from '../data/home-cases';
 import { desktopCta } from '../data/status';
 import { href } from '../lib/url';
 
 const { label: downloadLabel } = await desktopCta();
-const nodes = [['资料', '12 份文件', 1, 104], ['对象关系', '24 个对象', 2, 128], ['目标', '本周计划', 0, 112], ['行动', '可执行', 0, 112], ['结果', '有出处', 1, 104]] as const;
+const nodes = [['资料', '12 份文件'], ['对象关系', '24 个对象'], ['目标', '本周计划'], ['行动', '可执行'], ['结果', '有出处']];
 const chapters = [
   { id: 'goal', label: '设定目标', title: 'goal' },
   { id: 'organize', label: '整理资料', title: 'evidence' },
@@ -25,7 +24,9 @@ const chapters = [
       <a class="btn btn-primary btn-lg" href="#domains">选择领域</a>
       <a class="btn btn-lg" href="#goal">看案例</a>
     </div>
-    <ol class="chain" data-float="5">{nodes.map(([title, note, t, size], i) => <li><span class="at" style={`--s:${size}px`}><Bead i={i} t={t} l={title} still /></span><b class="sr-only">{title}</b><small>{note}</small></li>)}</ol>
+    <div class="t-view"><img class="mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
+      <ol class="chain pane">{nodes.map(([title, note]) => <li><b>{title}</b><small>{note}</small></li>)}</ol>
+    </div>
   </div></section>
 
   <section class="choice-section wrap t-sec" id="domains" aria-labelledby="domains-heading">

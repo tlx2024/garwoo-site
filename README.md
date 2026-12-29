@@ -29,11 +29,12 @@ Node 22，进入 `site/` 后执行 `npm ci`、`npm test`、`npm run check`。Win
 
 - 页面以中文为源。英文写在 `site/src/data/copy-en.ts`（人工写，优先）和 `translations.ts`；英文页残留中文会让构建失败。
 - 本体动态是 `site/src/content/insights/<网址名>.md`，只有中文，发布在 `/zh/insights/`。`draft: true` 的不生成页面；网址名发布后不改。只在中文页出现的链接加 `data-zh-only`。
-- 整站是一面墙，上面只有三样东西：字、白卡片、珠子。墙的底色和窗光在 `site/src/styles/site.css`（`#wall`），窗光图 `light.webp` 由 `node scripts/make-light.mjs` 生成；页面不要另铺底色；
-- 白卡片、标题、清单和页尾在 `room.css`，首页、专题页和产品页的画面在 `story.css`，专业用法在 `home-story.css`；
-- 珠子贴图由 `node scripts/make-beads.mjs` 生成，和吉祥物同一种材质。`Bead.astro` 只标位置，`src/scripts/beads.js` 让同一编号的珠子在各屏之间飞；没有脚本或要求减少动态时，页面直接显示完整内容；
-- 界面画面按产品的实际功能重画（`Scene.astro`、`WordCard.astro`、`Sheet.astro`、`Records.astro`、`Box.astro`），数据虚构，页面上要写明是绘制的。只画已有的功能，没发布的标“即将开放”；画里的字和正文一样要有英文；
-- 能写哪些能力，以已公开的安装包为准。旧的原样取景（`AppUi.astro`、`data/app-ui/`、`public/ui/`、`pack-app-ui.mjs`、`pack-desk-ui.mjs`）和房间光影（`assets/room/`、`scripts/room/`）页面已不再使用。
+- 全站背景是影片里的同一间屋子（`Room.astro`，样式 `room-world.css`），固定在页面最底层，页面不要另铺底色。光影图在 `site/src/assets/room/`，由 `node scripts/room/render.mjs <工作目录>` 渲染，颜色和明暗在 `scripts/room/look.json`；
+- 镜头引擎是 `src/scripts/room.js`：`shoot()` 给出下一个镜头，带 `data-lock` 的界面会贴在屋里的屏幕或手机上。首页每一步的镜头在 `home.js`，其他页面在 `camera.js`；
+- 首页是一个长镜头：`.film` 里每个 `.cut` 是一幕，`data-steps` 是这一幕有几步，样式在 `film.css`。没有脚本、要求减少动态或屏幕太矮时，各幕依次排开，改样式时两种都要看；
+- 起草、答题、曲线、图谱和领域包的画面首页与专题页共用（`Draft`、`Play`、`Trend`、`FitnessGraph`、`Stack`，样式 `parts.css`），其余小场景在 `Scene.astro` 和 `story.css`，白卡片、标题和页尾在 `room.css`；
+- 界面画面按产品的实际功能重画，数据虚构，页面上要写明是绘制的。只画已有的功能，没发布的标“即将开放”；画里的字和正文一样要有英文；
+- 能写哪些能力，以已公开的安装包为准。旧的原样取景（`AppUi.astro`、`data/app-ui/`、`public/ui/`、`pack-app-ui.mjs`、`pack-desk-ui.mjs`）页面已不再使用。
 
 ## 与产品仓的关系
 

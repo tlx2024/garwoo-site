@@ -1,5 +1,5 @@
 // 首页和专题页共用：标题进场、随滚动换幕、放片。
-import { createBeads, moving } from './beads.js';
+import { moving } from './room.js';
 
 export { moving };
 export const $ = (selector, root = document) => root.querySelector(selector);
@@ -16,42 +16,23 @@ addEventListener('scroll', plan, { passive: true });
 addEventListener('resize', plan);
 
 if (moving) {
-  document.documentElement.classList.add('moving');
   const watch = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); watch.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   $$('[data-rise]').forEach((el) => watch.observe(el));
 }
 
-/** 各屏的珠子。state 里的词和 data-s 对得上的位置才算数。 */
-export function chapters(options = {}) {
-  if (!moving) return { refresh() {} };
-  const beads = createBeads(), list = $$('[data-ch]').map((el) => ({ el, name: el.dataset.ch, n: Number(el.dataset.n) || 0, at: 0, spots: $$('.b', el) }));
-  let key = '';
-  const update = () => {
-    let now = list[0];
+/** 钉住一屏、滚动换步的段落：data-at 是当前这一步，[data-view] 对得上的加 .on */
+export function chapters() {
+  if (!moving) return;
+  const list = $$('.pin').map((el) => ({ el, n: Number(el.dataset.n), at: 0, views: $$('[data-view]', el) }));
+  onScroll(() => {
     for (const ch of list) {
-      const box = ch.el.getBoundingClientRect();
-      if (box.top < innerHeight * 0.6) now = ch;
-      if (!ch.n) continue;
-      const p = clamp(-box.top / (box.height - innerHeight)), at = Math.min(ch.n, 1 + Math.floor(p * ch.n * 0.999));
-      if (at !== ch.at) {
-        const old = ch.at;
-        ch.at = at;
-        ch.el.dataset.at = at;
-        $$('[data-view]', ch.el).forEach((v) => v.classList.toggle('on', v.dataset.view === String(at)));
-        options[ch.name]?.step?.(at, old);
-      }
+      const box = ch.el.getBoundingClientRect(), at = Math.min(ch.n, 1 + Math.floor(clamp(-box.top / (box.height - innerHeight)) * ch.n * 0.999));
+      if (at === ch.at) continue;
+      ch.at = at;
+      ch.el.dataset.at = at;
+      ch.views.forEach((v) => v.classList.toggle('on', v.dataset.view === String(at)));
     }
-    if (now.el.getBoundingClientRect().bottom < innerHeight * 0.25) now = { name: '', spots: [] };
-    const state = [String(now.at ?? 0), ...(options[now.name]?.state?.() ?? [])], next = `${now.name}:${state.join()}`;
-    if (next === key) return;
-    const [was] = key.split(':'), before = key;
-    key = next;
-    const spots = [];
-    for (const el of now.spots) if (el.offsetParent !== null && (!el.dataset.s || el.dataset.s.split(' ').some((s) => state.includes(s)))) spots[Number(el.dataset.b)] = el;
-    beads.go(spots, options[now.name]?.move?.(before, next, was) ?? {});
-  };
-  onScroll(update);
-  return { refresh: update, beads };
+  });
 }
 
 // 放片：点了才加载，放在盖住全页的对话框里；Esc 和点外面都能关

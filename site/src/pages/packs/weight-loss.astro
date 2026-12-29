@@ -63,7 +63,7 @@ const faqs = [
   <section class="wrap faq s-faq"><h2>常见问题</h2>
     <div>{faqs.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
-  <RoomEnd title="从周一的第一句开始。"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href={href('/packs/')}>看其他模板</a></RoomEnd>
+  <RoomEnd title={['从周一的', '第一句开始。']}><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href={href('/packs/')}>看其他模板</a></RoomEnd>
 </main>
 <style>
 .t-view{margin-top:56px}figcaption{margin-top:16px;color:var(--faint);font-size:13px;text-align:center}figure{margin:0}.d-sub{margin-top:10px;color:var(--muted);font-size:16px}

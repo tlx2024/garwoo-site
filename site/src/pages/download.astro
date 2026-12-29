@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import RoomTop from '../components/RoomTop.astro';
+import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
 import { releaseAnchor, releaseNotes } from '../data/changelog';
 import { platformStatus } from '../data/status';
@@ -151,7 +152,7 @@ const releases = await releaseNotes();
       </ol>
     </section>
 
-    <section class="sec" style="padding-bottom:64px">
+    <section class="sec">
       <div class="sec-head split"><h2>更新日志</h2><a class="link" href={href('/changelog/')}>全部版本</a></div>
       <div class="grid g3">
         {releases.slice(0, 3).map((r) => (
@@ -160,5 +161,6 @@ const releases = await releaseNotes();
       </div>
     </section>
   </div>
+  <RoomEnd title={['装上格物，', '嘎呜开工。']}><a class="btn btn-primary btn-lg" href={href('/docs/quickstart/')}>看快速开始</a><a class="btn btn-lg" href={href('/egress/')}>完整出网清单</a></RoomEnd>
 </main>
 </Base>

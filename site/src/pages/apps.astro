@@ -23,13 +23,13 @@ const limits = [
 ---
 <Base fullTitle="说一句，做出每天顺手用的应用 - 格物" title="做自己的应用" description={description} page="apps" jsonLd={filmData('apps', description, new URL('/og/og-default.png', Astro.site).toString())}>
   <main id="main" class="gd">
-    <TopicTop title={['说一句，', '做出每天顺手用的应用']} lede="拿一个背单词的应用，从头走一遍。" film="apps" watch="52 秒，看它怎么做出来"><WordCard at={2} s="0" /></TopicTop>
+    <TopicTop title={['说一句，', '做出每天顺手用的应用']} lede="拿一个背单词的应用，从头走一遍。" film="apps" watch="52 秒，看它怎么做出来"><WordCard at={2} /></TopicTop>
     <section class="pin talk" data-ch="talk" data-n="5" aria-labelledby="talk-heading"><div class="scene">
       <div class="wrap lead"><h2 id="talk-heading" data-rise>一共说了五句话</h2><p class="sub">每说一句，它做一步。</p></div>
       <ol class="wrap five">{steps.map((s, i) => (
         <li data-view={i + 1}>
           <div><p class="q">{`“${s.said}”`}</p><h3>{s.title}</h3><p>{s.body}</p></div>
-          <div>{i < 2 ? <WordCard at={i as 0 | 1} s={String(i + 1)} /> : <Scene of={(['confirm', 'change', 'bubbles'] as const)[i - 2]} s={String(i + 1)} />}</div>
+          <div>{i < 2 ? <WordCard at={i as 0 | 1} /> : <Scene of={(['confirm', 'change', 'bubbles'] as const)[i - 2]} s={String(i + 1)} />}</div>
         </li>
       ))}</ol>
     </div></section>

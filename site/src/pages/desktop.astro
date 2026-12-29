@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Bead from '../components/Bead.astro';
 import Proof from '../components/Proof.astro';
 import '../styles/story.css';
+import Scene from '../components/Scene.astro';
 import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
 import { desktopCta } from '../data/status';
@@ -13,7 +13,6 @@ const places = [
   { id: 'secretary', scene: 'log', title: '开一个小秘书', line: '减重、备考、记账。每天记一句，它存好、画出来，每周整理成小结。', to: '/packs/#secretaries', link: '看六个模板' },
   { id: 'personal-assistant', scene: 'todo', title: '交给个人助理', line: '跨项目的事说一声。需要你确认的，集中放在一处。', to: '/how/', link: '看工作方式' },
 ] as const;
-const pile = [[-41, 46], [-35, 22], [-31, 60], [-25.5, 30], [-22, 18], [-18.5, 44], [18.5, 18], [22.5, 56], [27.5, 26], [31, 40], [35, 20], [39, 50], [43, 28], [-45, 24]];
 const steps = [
   ['选要用的资料', '关联电脑上的文件夹，在「文件」查看原件，把需要查证的条目收进「资料库」。'],
   ['提问并核对出处', '在项目对话里提问，从回答打开资料版本。也可以带着当前项目范围查看对象、知识百科、图谱，打开应用里的看板和现场。'],
@@ -39,10 +38,7 @@ const more = [
       <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a>
       <a class="btn btn-lg" href="#start">看它能做什么</a>
     </div>
-    <div class="ground" data-floor aria-hidden="true">
-      {pile.map(([x, size], i) => <Bead i={i} t={i % 6 === 2 ? 1 : i % 7 === 5 ? 3 : 0} still style={`left:${50 + x}%;--s:${size}px`} />)}
-      <img class="mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
-    </div>
+    <div class="t-view"><img class="mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" /><Scene of="week" /></div>
   </div></section>
 
   <section class="wrap t-sec" id="start" aria-labelledby="start-heading">

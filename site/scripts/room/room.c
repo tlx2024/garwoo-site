@@ -19,7 +19,7 @@ static inline float clampf(float x, float a, float b) { return x < a ? a : x > b
 typedef struct { uint64_t s; } R;
 static inline float rnd(R *r) { r->s ^= r->s << 13; r->s ^= r->s >> 7; r->s ^= r->s << 17; return (r->s >> 40) * (1.f / 16777216.f); }
 
-static int G; // 0 首屏构图 1 滚动场景构图 2 结尾 3 三台手机 4 夜班
+static int G; // 0 首屏构图 1 滚动场景构图 2 结尾 3 三台手机 4 夜班 5 和 0、3 同一机位，桌上没有屏幕
 static int W, H, SPP, MODE; // 0 环境 1 晨光A 2 晨光B 3 夕照 4 台灯
 static V SUN; static float SUNR;
 #define WALL -4.0f
@@ -80,7 +80,7 @@ static float stem(V p) { V q = sub(p, v(LX, 0, LZ)); float y = clampf(q.y, 0, LY
 static float mug(V p) { V q = sub(p, v(MUGX, .52f, 1.5f)); float o = cyl(q, .5f, .52f, .1f), in = cyl(sub(q, v(0, .16f, 0)), .42f, .52f, .08f); float c = fmaxf(o, -in); V h = sub(q, v(MUGX < 0 ? -.52f : .52f, .0f, .12f)); float a = sqrtf(h.x * h.x + h.y * h.y) - .27f; float t = sqrtf(a * a + h.z * h.z) - .07f; return fminf(c, fmaxf(t, -(sqrtf(q.x*q.x+q.z*q.z) - .46f))); }
 static float bookA(V p) { V q = sub(p, v(8.95f, .2f, .3f)); float c = cosf(.2f), s = sinf(.2f); return rbox(v(c * q.x + s * q.z, q.y, -s * q.x + c * q.z), v(1.25f, .2f, .9f), .05f); }
 static float bookB(V p) { V q = sub(p, v(9.0f, .56f, .25f)); float c = cosf(-.12f), s = sinf(-.12f); return rbox(v(c * q.x + s * q.z, q.y, -s * q.x + c * q.z), v(1.1f, .16f, .8f), .05f); }
-#define GX (G == 3 ? -7.1f : G == 2 ? 0.f : G ? -4.55f : 3.75f)
+#define GX (G == 5 ? 3.1f : G == 3 ? -7.1f : G == 2 ? 0.f : G ? -4.55f : 3.75f)
 #define GZ (G ? 1.6f : 0.f)
 #define GY (G ? 0.f : 7.2f)
 #define GS (G ? 1.f : .6f)
@@ -96,8 +96,8 @@ static int slab(V o, V d, V a, V b, float *t0, float *t1) {
   *t0 = lo; *t1 = hi; return 1;
 }
 // 立在桌上的窗口：左、右、高、圆角
-static const float SLAB[5][3][4] = {{{-5.6f, 5.6f, 7.2f, .13f}}, {{-.4f, 6.2f, 6.1f, .13f}}, {{0}}, {{-5.1f, -2.3f, 5.7f, .45f}, {-1.4f, 1.4f, 5.7f, .45f}, {2.3f, 5.1f, 5.7f, .45f}}, {{-1.f, 6.2f, 5.74f, .13f}}};
-static const int SLABS[5] = {1, 1, 0, 3, 1};
+static const float SLAB[6][3][4] = {{{-5.6f, 5.6f, 7.2f, .13f}}, {{-.4f, 6.2f, 6.1f, .13f}}, {{0}}, {{-5.1f, -2.3f, 5.7f, .45f}, {-1.4f, 1.4f, 5.7f, .45f}, {2.3f, 5.1f, 5.7f, .45f}}, {{-1.f, 6.2f, 5.74f, .13f}}, {{0}}};
+static const int SLABS[6] = {1, 1, 0, 3, 1, 0};
 static __thread int CAM;
 static int hit(V o, V d, float max, float *T, int *ID, V *N, int shadow) {
   float best = max; int id = 0; V n = {0, 0, 0}; float t0, t1;

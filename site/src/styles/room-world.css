@@ -1,0 +1,14 @@
+/* 屋子：镜头里的世界是 1920×1185，--u 是它在屏幕上的一个单位。 */
+#room{position:fixed;inset:0 0 auto;z-index:-1;height:100vh;height:100lvh;overflow:hidden;background:var(--bg);pointer-events:none}
+#room .world{--u:max(100vw/1920,100vh/1185);--u:max(100vw/1920,100lvh/1185);position:absolute;left:0;top:0;width:calc(var(--u)*1920);height:calc(var(--u)*1185);transform-origin:0 0;transform:translateX(calc(50vw - var(--u)*1240)) scale(1.55);will-change:transform}
+#room .world>i{position:absolute;inset:0;background-size:100% 100%}
+#room .world>i:not(.r-day,.r-noon),#room :is(.r-guide,.r-sky){opacity:0;visibility:hidden}
+.r-day{background-image:url(../assets/room/room-day.webp)}
+.r-noon{background-image:url(../assets/room/room-noon.webp)!important;opacity:0}
+.moving .r-noon{animation:leaves 9s ease-in-out infinite alternate}@keyframes leaves{from{opacity:0}to{opacity:.85}}
+.lit .r-board{background-image:url(../assets/room/hero-day.webp)}.lit .r-phones{background-image:url(../assets/room/phones-day.webp)}
+.lit .r-dusk{background-image:url(../assets/room/room-dusk.webp)}.lit .r-night{background-image:url(../assets/room/room-night.webp)}.lit .r-nboard{background-image:url(../assets/room/hero-night.webp)}
+.r-guide{position:absolute;left:calc(var(--u)*1084);top:calc(var(--u)*838);width:calc(var(--u)*216)}.r-guide img{display:block;width:100%;height:auto}.r-guide::before{content:"";position:absolute;left:14%;right:14%;bottom:8%;height:7%;border-radius:50%;background:rgba(24,30,66,.42);filter:blur(calc(var(--u)*6))}
+.r-sky{position:absolute;inset:0;background:radial-gradient(120% 100% at 62% 42%,rgba(19,38,80,.72),rgba(7,14,32,.94) 74%)}
+:root[data-theme="dark"] .r-day{background-image:url(../assets/room/room-day-dark.webp)}:root[data-theme="dark"] .r-noon{display:none}:root[data-theme="dark"].lit .r-board{background-image:url(../assets/room/hero-day-dark.webp)}:root[data-theme="dark"].lit .r-phones{background-image:url(../assets/room/phones-day-dark.webp)}:root[data-theme="dark"].lit .r-dusk{background-image:url(../assets/room/room-dusk-dark.webp)}:root[data-theme="dark"] .r-guide{filter:brightness(.82)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .r-day{background-image:url(../assets/room/room-day-dark.webp)}:root:not([data-theme="light"]) .r-noon{display:none}:root:not([data-theme="light"]).lit .r-board{background-image:url(../assets/room/hero-day-dark.webp)}:root:not([data-theme="light"]).lit .r-phones{background-image:url(../assets/room/phones-day-dark.webp)}:root:not([data-theme="light"]).lit .r-dusk{background-image:url(../assets/room/room-dusk-dark.webp)}:root:not([data-theme="light"]) .r-guide{filter:brightness(.82)}}

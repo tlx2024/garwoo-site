@@ -25,3 +25,23 @@
   .right-group:has(> [data-language-switch]) { display: flex; }
   .right-group > :not([data-language-switch]) { display: none; }
 }
+
+/* 文档内页和官网是同一间屋子：早晨的墙做底，正文放在白卡片里 */
+:root { --wall: url('../assets/room/room-day-dark.webp'); --wall-tint: rgb(18 18 20 / .55); --page-card: #1f1f23; --sl-color-bg-nav: transparent; --sl-color-bg-sidebar: transparent; --sl-color-hairline-shade: transparent; }
+:root[data-theme='light'] { --wall: url('../assets/room/room-day.webp'); --wall-tint: transparent; --page-card: #fff; --sl-color-bg-nav: transparent; --sl-color-bg-sidebar: transparent; }
+html { background: #d9d9e0; }
+body { background: transparent; }
+:root[data-theme='dark'], :root:not([data-theme='light']) { background: #121214; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(var(--wall-tint), var(--wall-tint)), var(--wall) 30% 20% / 150% auto no-repeat; }
+.page > .header { backdrop-filter: blur(22px); }
+.main-pane > main { margin: 1rem 1rem 3rem; padding: .5rem 0 1rem; border-radius: 28px; background: var(--page-card); box-shadow: 0 0 0 1px rgb(20 34 72 / .045), 0 12px 28px -12px rgb(20 34 72 / .14), 0 48px 90px -40px rgb(20 34 72 / .26); }
+.content-panel + .content-panel { border-top: 0; padding-top: 0; }
+.sl-markdown-content h2 { letter-spacing: -.03em; }
+.pagination-links a { border-radius: 20px; }
+starlight-menu-button button, site-search button { box-shadow: none; }
+.sidebar-content a { border-radius: 12px; }
+@media (width < 50rem) { .main-pane > main { margin: .5rem .5rem 2rem; border-radius: 22px; } .sidebar-pane { background: var(--sl-color-bg); } body::before { background-size: auto 130%; } }
+
+/* 手机上“本页内容”那条钉在顶部，要有底色，否则正文从字下面穿过 */
+@media (width < 72rem) { mobile-starlight-toc nav { background: rgb(217 217 224 / .86); backdrop-filter: blur(22px); } :root:not([data-theme='light']) mobile-starlight-toc nav { background: rgb(18 18 20 / .86); } }
+@media (width < 50rem) { .page > .header { background: rgb(217 217 224 / .86); } :root:not([data-theme='light']) .page > .header { background: rgb(18 18 20 / .86); } }

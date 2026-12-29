@@ -1,0 +1,15 @@
+---
+// 全站的背景：影片里的同一间屋子，固定在页面最底下。镜头和光由 scripts/room.js 控制；
+// 没有脚本或要求减少动态时，只露出早晨的那面墙。all 表示要用到傍晚、夜里、屏幕和手机这几层（首页）。
+import { href } from '../lib/url';
+interface Props { all?: boolean }
+const { all } = Astro.props;
+---
+<div id="room" aria-hidden="true">
+  <div class="world">
+    <i class="r-day"></i><i class="r-noon"></i>
+    {all && <><i class="r-board"></i><i class="r-phones"></i><i class="r-dusk"></i><i class="r-night"></i><i class="r-nboard"></i></>}
+    <span class="r-guide"><img src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" /></span>
+  </div>
+  {all && <b class="r-sky"></b>}
+</div>

@@ -1,8 +1,10 @@
 // 人工写的英文文案，优先于 translations.ts。键是页面上完整的一段中文。
+import { pagesEn } from './copy-en-pages.ts';
 import { topicsEn } from './copy-en-topics.ts';
 import { graphEn } from './fitness-graph.ts';
 
 export const copyEn: Record<string, string> = {
+  ...pagesEn,
   ...graphEn(),
   ...topicsEn,
   // 首页

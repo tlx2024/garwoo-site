@@ -1,0 +1,7 @@
+---
+// 领域包：四层叠成一个。颜色和影片一致，自下而上是类型、资料、智能体、应用。
+interface Props { copy?: boolean }
+const { copy } = Astro.props;
+const layers = [['类型', '#5b9bff'], ['资料', '#ffb938'], ['智能体', '#2fae87'], ['应用', '#0757e7']];
+---
+<div class:list={['stack3', copy && 'copy']} aria-hidden="true"><div class="iso">{layers.map(([name, color], i) => <div class="slab" style={`--c:${color};--n:${i}`}><i></i><i></i><i></i><b>{name}</b></div>)}</div></div>
