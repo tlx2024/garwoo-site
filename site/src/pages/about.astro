@@ -4,6 +4,8 @@ import RoomTop from '../components/RoomTop.astro';
 import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
 import { desktopCta } from '../data/status';
+import { LEGAL } from '../data/legal.mjs';
+import { ENDPOINTS } from '../lib/target';
 const cta = await desktopCta();
 ---
 <Base title="关于" description="格物名字的由来、吉祥物嘎呜，以及格物与 IAI 的关系。" page="about" room="theme">
@@ -71,7 +73,7 @@ const cta = await desktopCta();
               <tr><th scope="row">手机伴侣</th><td><a class="link" href={href('/mobile/#platforms')}>查看各平台状态</a></td></tr>
               <tr><th scope="row">macOS 桌面端</th><td>{cta.macos.label}</td></tr>
               <tr><th scope="row">企业版（IAI）</th><td>私有化交付</td></tr>
-              <tr><th scope="row">购买</th><td>未开放，价格是示例</td></tr>
+              <tr><th scope="row">购买</th><td>{ENDPOINTS.paymentsOpen ? '已开放（账号中心）' : '未开放，价格是示例'}</td></tr>
             </tbody>
           </table>
         </div>
@@ -81,7 +83,7 @@ const cta = await desktopCta();
     <section class="about">
       <h2>运营与联系</h2>
       <div class="tx">
-        <p>网站已完成 ICP 备案，备案号见页脚。企业版咨询请通过<a class="link" style="display:inline" href={href('/enterprise/#contact')}>企业部署与咨询</a>查看联系方式。</p>
+        <p>网站已完成 ICP 备案，备案号见页脚。个人版客服与售后请联系 <a class="link" style="display:inline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>。企业版咨询请通过<a class="link" style="display:inline" href={href('/enterprise/#contact')}>企业部署与咨询</a>查看联系方式。</p>
       </div>
     </section>
   </div>

@@ -1552,5 +1552,19 @@ export const translations: Record<string, string> = {
   "Word、Excel、文字版 PDF 的解析": "Analysis of Word, Excel, and text version PDF",
   "公开测试": "Public beta",
   "批次记录.csv": "Batch records.csv",
-  "出网清单 · 格物 Garwoo": "Data and network access · Garwoo"
+  "出网清单 · 格物 Garwoo": "Data and network access · Garwoo",
+  "支持哪些支付方式？": "Which payment methods are supported?",
+  "通过格物账号中心在线支付，支持支付宝等已开通渠道。所有会员均不自动续费。": "Payments are handled online through the Garwoo account center, supporting Alipay and other enabled channels. Memberships never auto-renew.",
+  "购买后可以退款吗？": "Can I get a refund after purchase?",
+  "未使用的整笔订单在有效期内可按原渠道申请退款。售后问题请联系": "Unused full orders can be refunded to the original payment method while valid. For billing support, contact ",
+  "网站已完成 ICP 备案，备案号见页脚。个人版客服与售后请联系": "This site is ICP registered; the number is in the footer. For personal edition support and billing inquiries, contact ",
+  "。企业版咨询请通过": ". For enterprise questions, see ",
+  "支持支付宝在线支付 · 不自动续费": "Alipay online checkout · No auto-renewal",
+  "前往账号中心开通": "Join in account center",
+  "选择积分数量": "Choose credit pack",
+  "前往账号中心购买": "Buy in account center",
+  "可以。点击上方按钮前往格物账号中心登录并选择支付宝完成下单。": "Yes. Use the buttons above to sign in to the Garwoo account center and complete checkout with Alipay.",
+  "已开放（账号中心）": "Open (account center)",
+  "官方 AI 额度与订单": "Official AI credits and orders",
+  "透明管理官方 AI 积分与会员订单。支持通过支付宝在线结算，不自动续费；离线与自带模型不消耗积分。": "Manage official AI credits and membership orders with clear usage tracking. Online checkout supports Alipay with no auto-renewal; working offline or with your own model uses no credits."
 };

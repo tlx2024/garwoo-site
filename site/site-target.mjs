@@ -26,6 +26,7 @@ export function siteTarget(env = process.env) {
     if (endpoint && new URL(endpoint).hostname.endsWith('github.io'))
       throw new Error('Official endpoints must not point to GitHub Pages');
   }
+  const paymentsOpen = Boolean(account) && env.SITE_PAYMENTS_OPEN === 'true';
   return { mode, site, base: mode === 'pages' ? '/garwoo-site' : '',
-    outDir: `./dist/${mode}`, account, download, preview: env.SITE_PREVIEW === 'true' };
+    outDir: `./dist/${mode}`, account, download, preview: env.SITE_PREVIEW === 'true', paymentsOpen };
 }

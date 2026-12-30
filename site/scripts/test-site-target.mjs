@@ -34,6 +34,12 @@ test('www artifact uses root paths and its own output directory', () => {
   const result = siteTarget({ SITE_MODE: 'www', WWW_ORIGIN: 'https://www.garwoo.example', SITE_PREVIEW: 'true' });
   assert.equal(result.base, '');
   assert.equal(result.outDir, './dist/www');
+  assert.equal(result.paymentsOpen, false);
+});
+test('paymentsOpen requires both ACCOUNT_ORIGIN and SITE_PAYMENTS_OPEN=true', () => {
+  assert.equal(siteTarget({ SITE_PAYMENTS_OPEN: 'true' }).paymentsOpen, false);
+  assert.equal(siteTarget({ ACCOUNT_ORIGIN: 'https://account.garwoo.com' }).paymentsOpen, false);
+  assert.equal(siteTarget({ ACCOUNT_ORIGIN: 'https://account.garwoo.com', SITE_PAYMENTS_OPEN: 'true' }).paymentsOpen, true);
 });
 test('production www origin is accepted without the preview switch', () => {
   assert.equal(siteTarget({ SITE_MODE: 'www', WWW_ORIGIN: 'https://garwoo.com' }).site, 'https://garwoo.com');
