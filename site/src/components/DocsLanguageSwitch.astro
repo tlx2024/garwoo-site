@@ -1,14 +1,14 @@
 ---
 import { href } from '../lib/url';
 
-const chinese = Astro.locals.starlightRoute.lang === 'zh-CN';
+const english = Astro.locals.starlightRoute.lang === 'en';
 const base = href('/').slice(0, -1);
 const pathname = Astro.url.pathname.slice(base.length);
-const other = chinese ? pathname.slice('/zh'.length) : `/zh${pathname}`;
+const other = english ? pathname.slice('/en'.length) || '/' : `/en${pathname}`;
 ---
-<a href={href(other)} data-language-switch hreflang={chinese ? 'en' : 'zh-CN'}
-  lang={chinese ? 'en' : 'zh-CN'} aria-label={chinese ? 'Switch to English' : '切换到中文'}>
-  {chinese ? 'English' : '中文'}
+<a href={href(other)} data-language-switch hreflang={english ? 'zh-CN' : 'en'}
+  lang={english ? 'zh-CN' : 'en'} aria-label={english ? '切换到中文' : 'Switch to English'}>
+  {english ? '中文' : 'English'}
 </a>
 <style>
   a { color: var(--sl-color-gray-2); white-space: nowrap; }

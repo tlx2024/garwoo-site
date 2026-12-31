@@ -1,13 +1,13 @@
 import type { APIRoute } from 'astro';
-import { publishedInsights } from '../../../lib/insights';
-import { ENDPOINTS } from '../../../lib/target';
-import { href } from '../../../lib/url';
+import { publishedInsights } from '../../lib/insights';
+import { ENDPOINTS } from '../../lib/target';
+import { href } from '../../lib/url';
 
 const esc = (text: string) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 export const GET: APIRoute = async () => {
   const origin = new URL(ENDPOINTS.site).origin;
-  const list = origin + href('/zh/insights/');
+  const list = origin + href('/insights/');
   const items = (await publishedInsights()).map(({ id, data }) => {
     const url = `${list}${id}/`;
     return `<item><title>${esc(data.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${data.date.toUTCString()}</pubDate><description>${esc(data.description)}</description></item>`;

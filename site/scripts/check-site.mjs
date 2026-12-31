@@ -33,13 +33,13 @@ const knownMistranslations = [
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(dist, file), 'utf8');
   const copy = visibleText(html);
-  const sourcePath = file.replace(/^zh\//, '');
-  const chinese = file.startsWith('zh/');
+  const sourcePath = file.replace(/^en\//, '');
+  const chinese = !file.startsWith('en/');
   // 本体动态没有英文对应页，语言切换回英文首页。文章正文只查过期数字，不查口吻和排版。
   const chineseOnly = /^insights\//.test(sourcePath);
   const article = /^insights\/[^/]+\//.test(sourcePath);
   if (chineseOnly && !chinese) problems.push(`${file}: insights are Chinese only`);
-  const alternate = chineseOnly ? 'index.html' : chinese ? sourcePath : `zh/${file}`;
+  const alternate = chineseOnly ? 'en/index.html' : chinese ? `en/${file}` : sourcePath;
   const language = chinese ? 'zh-CN' : 'en';
   if (!html.includes(`<html lang="${language}"`)) problems.push(`${file}: wrong document language`);
   if (!fs.existsSync(path.join(dist, alternate))) problems.push(`${file}: missing alternate language page`);
@@ -109,7 +109,7 @@ else {
 // Windows release exists nothing may still say the beta is invitation-only, and an unsigned build must say so.
 const releasesDir = path.join(dist, 'releases');
 const published = fs.existsSync(releasesDir) ? fs.readdirSync(releasesDir).filter((f) => f.endsWith('.json')) : [];
-const downloadPage = fs.readFileSync(path.join(dist, 'zh', 'download', 'index.html'), 'utf8');
+const downloadPage = fs.readFileSync(path.join(dist, 'download', 'index.html'), 'utf8');
 const changelogPage = fs.readFileSync(path.join(dist, 'changelog', 'index.html'), 'utf8');
 const manifests = {};
 for (const file of published) {
@@ -129,7 +129,7 @@ if (manifests.windows) {
   }
   if (!downloadPage.includes(manifests.windows.sha256)) problems.push('download: the Windows SHA-256 is not shown');
   if (manifests.windows.signature.status === 'NotSigned' && !visibleText(downloadPage).includes('没有代码签名')) problems.push('download: an unsigned build must say it has no code signature');
-} else if (!downloadPage.includes(`href="${target.base}/zh/docs/trial/"`)) {
+} else if (!downloadPage.includes(`href="${target.base}/docs/trial/"`)) {
   problems.push('download: the invitation fallback must link to the trial instructions');
 }
 if (manifests.macos) {
@@ -140,19 +140,19 @@ if (manifests.macos) {
   }
   if (manifests.macos.signature.status === 'NotSigned' && !visibleText(downloadPage).includes('没有经过 Apple 公证')) problems.push('download: an unsigned macOS build must say it is not signed or notarized');
   for (const page of ['about', 'desktop', 'download'])
-    if (/(?:Mac|macOS)(?: 桌面端)?[\s：]*规划中/.test(visibleText(fs.readFileSync(path.join(dist, 'zh', page, 'index.html'), 'utf8')))) problems.push(`zh/${page}: still says macOS is planned although a public release is published`);
+    if (/(?:Mac|macOS)(?: 桌面端)?[\s：]*规划中/.test(visibleText(fs.readFileSync(path.join(dist, page, 'index.html'), 'utf8')))) problems.push(`${page}: still says macOS is planned although a public release is published`);
 }
 if (manifests.android && !downloadPage.includes(manifests.android.cert_sha256))
   problems.push('download: the Android signing certificate fingerprint is not shown');
 const sitemapXml = fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8');
-if (sitemapXml.includes(`${target.site}${target.base}/insights/`)) problems.push('sitemap: insights must only be listed under /zh/');
-for (const file of htmlFiles.filter((name) => /^zh\/insights\/[^/]+\//.test(name))) {
+if (sitemapXml.includes(`${target.site}${target.base}/en/insights/`)) problems.push('sitemap: insights must not be listed under /en/');
+for (const file of htmlFiles.filter((name) => /^insights\/[^/]+\//.test(name))) {
   const url = `${target.site}${target.base}/${file.replace(/index\.html$/, '')}`;
   if (!sitemapXml.includes(`<loc>${url}</loc><lastmod>`)) problems.push(`${file}: missing from the sitemap or has no lastmod`);
 }
 const packCatalog = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'pack-catalog.json'), 'utf8'));
 for (const [slug, { version }] of Object.entries(packCatalog.packs)) {
-  const page = path.join(dist, 'zh', 'packs', slug, 'index.html');
+  const page = path.join(dist, 'packs', slug, 'index.html');
   if (!fs.existsSync(page) || !visibleText(fs.readFileSync(page, 'utf8')).includes(`官方精选 · ${version}`))
     problems.push(`packs/${slug}: the page does not show catalog version ${version}`);
 }

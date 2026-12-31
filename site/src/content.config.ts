@@ -7,7 +7,7 @@ import { docsSchema } from '@astrojs/starlight/schema';
 export const collections = {
   // Starlight 文档：src/content/docs/docs/** → /docs/**
   docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
-  // 本体动态：src/content/insights/<网址名>.md → /zh/insights/<网址名>/，只有中文。
+  // 本体动态：src/content/insights/<网址名>.md → /insights/<网址名>/，只有中文。
   insights: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/insights' }),
     schema: z.object({

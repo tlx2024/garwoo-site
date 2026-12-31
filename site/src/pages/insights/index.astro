@@ -6,7 +6,7 @@ const posts = await publishedInsights();
 ---
 <Base title="本体动态" description="本体、知识图谱和语义层的概念、实践与新消息，每篇都写清出处，以及和格物有什么关系。" page="insights" chineseOnly>
 <main id="main" class="wrap ins">
-  <header><h1>本体动态</h1><p>讲清楚本体是什么、怎么用，也跟进这个领域的新消息。</p><a class="link" href={href('/zh/insights/rss.xml')}>订阅 RSS</a></header>
+  <header><h1>本体动态</h1><p>讲清楚本体是什么、怎么用，也跟进这个领域的新消息。</p><a class="link" href={href('/insights/rss.xml')}>订阅 RSS</a></header>
   <ol>
     {posts.map(({ id, data }) => (
       <li><div class="meta"><time datetime={day(data.date)}>{day(data.date)}</time><span>{data.section}</span></div>

@@ -74,7 +74,7 @@ const breadcrumb = trail && {
     </script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
-    {chineseOnly && <link rel="alternate" type="application/rss+xml" title="格物 · 本体动态" href={href('/zh/insights/rss.xml')} />}
+    {chineseOnly && <link rel="alternate" type="application/rss+xml" title="格物 · 本体动态" href={href('/insights/rss.xml')} />}
   </head>
   <body data-page={page} data-room={room} data-localize-site data-chinese-page={chineseOnly || undefined}>
     <Header page={page} night={room === 'night'} />

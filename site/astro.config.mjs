@@ -64,7 +64,7 @@ export default defineConfig({
       },
       favicon: '/favicon-32.png?v=2',
       defaultLocale: 'root',
-      locales: { root: { label: 'English', lang: 'en' }, zh: { label: '简体中文', lang: 'zh-CN' } },
+      locales: { root: { label: '简体中文', lang: 'zh-CN' }, en: { label: 'English', lang: 'en' } },
       components: { LanguageSelect: './src/components/DocsLanguageSwitch.astro' },
       customCss: ['./src/styles/docs.css'],
       head: [
@@ -78,16 +78,16 @@ export default defineConfig({
       lastUpdated: false,
       sidebar: [
         {
-          label: 'Documentation', translations: { 'zh-CN': '文档' },
-          items: [{ label: 'Docs home', translations: { 'zh-CN': '文档首页' }, link: '/docs/' }, 'docs/quickstart', 'docs/concepts', 'docs/first-project', 'docs/models', 'docs/trial', 'docs/troubleshooting', 'docs/faq', 'docs/glossary'],
+          label: '文档', translations: { en: 'Documentation' },
+          items: [{ label: '文档首页', translations: { en: 'Docs home' }, link: '/docs/' }, 'docs/quickstart', 'docs/concepts', 'docs/first-project', 'docs/models', 'docs/trial', 'docs/troubleshooting', 'docs/faq', 'docs/glossary'],
         },
         {
-          label: 'Website', translations: { 'zh-CN': '官网' },
+          label: '官网', translations: { en: 'Website' },
           items: [
-            { label: 'Back to homepage', translations: { 'zh-CN': '返回首页' }, link: '/' },
-            { label: 'How it works', translations: { 'zh-CN': '工作方式' }, link: '/how/' },
-            { label: 'Data and network access', translations: { 'zh-CN': '出网清单' }, link: '/egress/' },
-            { label: 'Changelog', translations: { 'zh-CN': '更新日志' }, link: '/changelog/' },
+            { label: '返回首页', translations: { en: 'Back to homepage' }, link: '/' },
+            { label: '工作方式', translations: { en: 'How it works' }, link: '/how/' },
+            { label: '出网清单', translations: { en: 'Data and network access' }, link: '/egress/' },
+            { label: '更新日志', translations: { en: 'Changelog' }, link: '/changelog/' },
           ],
         },
       ],

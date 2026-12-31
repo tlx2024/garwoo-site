@@ -56,63 +56,55 @@ const documents = files.map(file => {
   const body = html.childNodes.find(node => node.tagName === 'body');
   const route = '/' + file.replace(/index\.html$/, '');
   return { file, source, route, marketing: body.attrs.some(attr => attr.name === 'data-localize-site'),
-    // 本体动态只有中文：只写 /zh/ 下的页面，英文页里指向它的链接一并去掉。
+    // 本体动态只有中文：只写根路径 /insights/ 下的页面，英文页里指向它的链接一并去掉。
     chineseOnly: body.attrs.some(attr => attr.name === 'data-chinese-page') };
 });
 const routes = new Set(documents.map(({ route }) => route));
 for (const { marketing, route, chineseOnly } of documents) {
-  if (marketing) routes.add(`/zh${route}`);
-  if (chineseOnly) routes.delete(route);
+  if (marketing && !chineseOnly) routes.add(`/en${route}`);
 }
 
 for (const page of documents) {
   if (page.marketing) {
     writePage(page, 'zh');
-    if (page.chineseOnly) fs.rmSync(path.join(dist, page.file));
-    else writePage(page, 'en');
+    if (!page.chineseOnly) writePage(page, 'en');
   } else {
-    writePage(page, page.route.startsWith('/zh/') ? 'zh' : 'en');
+    writePage(page, page.route.startsWith('/en/') ? 'en' : 'zh');
   }
-}
-
-// 删掉英文页后留下的空目录，由深到浅。
-for (const { file } of documents.filter(page => page.chineseOnly).sort((a, b) => b.file.length - a.file.length)) {
-  const dir = path.dirname(path.join(dist, file));
-  if (!fs.readdirSync(dir).length) fs.rmdirSync(dir);
 }
 
 const sitemap = path.join(dist, 'sitemap-0.xml');
 if (fs.existsSync(sitemap)) {
   let xml = fs.readFileSync(sitemap, 'utf8');
-  const chineseEntries = [];
+  const englishEntries = [];
   for (const { marketing, route, source, chineseOnly } of documents) {
     const url = absoluteUrl(route);
     const original = `<url><loc>${url}</loc></url>`;
     if (!marketing || !xml.includes(original)) continue;
-    const chineseUrl = absoluteUrl(`/zh${route}`);
+    const englishUrl = absoluteUrl(`/en${route}`);
     const modified = source.match(/<meta (?:property="article:modified_time"|name="last-modified") content="(\d{4}-\d{2}-\d{2})"/)?.[1];
     const lastmod = modified ? `<lastmod>${modified}</lastmod>` : '';
     if (chineseOnly) {
-      xml = xml.replace(original, `<url><loc>${chineseUrl}</loc>${lastmod}</url>`);
+      xml = xml.replace(original, `<url><loc>${url}</loc>${lastmod}</url>`);
       continue;
     }
-    const alternates = `<xhtml:link rel="alternate" hreflang="en" href="${url}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${chineseUrl}"/>`;
+    const alternates = `<xhtml:link rel="alternate" hreflang="zh-CN" href="${url}"/><xhtml:link rel="alternate" hreflang="en" href="${englishUrl}"/>`;
     xml = xml.replace(original, `<url><loc>${url}</loc>${lastmod}${alternates}</url>`);
-    chineseEntries.push(`<url><loc>${chineseUrl}</loc>${lastmod}${alternates}</url>`);
+    englishEntries.push(`<url><loc>${englishUrl}</loc>${lastmod}${alternates}</url>`);
   }
-  fs.writeFileSync(sitemap, xml.replace('</urlset>', `${chineseEntries.join('')}</urlset>`));
+  fs.writeFileSync(sitemap, xml.replace('</urlset>', `${englishEntries.join('')}</urlset>`));
 }
 
 function writePage({ file, source, route, marketing, chineseOnly }, locale) {
   const document = parse(source);
   const html = document.childNodes.find(node => node.tagName === 'html');
   const chinese = locale === 'zh';
-  const localizedRoute = marketing && chinese ? `/zh${route}` : route;
-  const output = marketing && chinese ? `zh/${file}` : file;
+  const localizedRoute = marketing && !chinese ? `/en${route}` : route;
+  const output = marketing && !chinese ? `en/${file}` : file;
   const head = html.childNodes.find(node => node.tagName === 'head');
   const language = chinese ? 'zh-CN' : 'en';
-  const rootRoute = localizedRoute.replace(/^\/zh\//, '/');
-  const alternate = chineseOnly ? '/' : chinese ? rootRoute : `/zh${rootRoute}`;
+  const rootRoute = localizedRoute.replace(/^\/en\//, '/');
+  const alternate = chineseOnly ? '/en/' : chinese ? `/en${rootRoute}` : rootRoute;
   if (marketing && !chinese) removeChineseOnly(html);
   const canonical = absoluteUrl(localizedRoute);
 
@@ -147,18 +139,18 @@ function writePage({ file, source, route, marketing, chineseOnly }, locale) {
       attributes.lang.value = attributes.hreflang.value = chinese ? 'en' : 'zh-CN';
       attributes['aria-label'].value = chinese ? 'Switch to English' : '切换到中文';
       node.childNodes.find(child => child.nodeName === '#text').value = chinese ? 'English' : '中文';
-    } else if (chinese && node.tagName === 'a' && attributes.href) {
+    } else if (!chinese && node.tagName === 'a' && attributes.href) {
       const link = new URL(attributes.href.value, canonical);
       const pathname = link.pathname.slice(target.base.length);
-      if (link.origin === target.site && link.pathname.startsWith(`${target.base}/`) && routes.has(`/zh${pathname}`)) {
-        attributes.href.value = `${target.base}/zh${pathname}${link.search}${link.hash}`;
+      if (link.origin === target.site && link.pathname.startsWith(`${target.base}/`) && routes.has(`/en${pathname}`)) {
+        attributes.href.value = `${target.base}/en${pathname}${link.search}${link.hash}`;
       }
     }
   });
 
   const extra = parseFragment([
     !chineseOnly && routes.has(alternate) && !head.childNodes.some(node => node.attrs?.some(attr => attr.name === 'hreflang'))
-      ? `<link rel="alternate" hreflang="en" href="${absoluteUrl(rootRoute)}"><link rel="alternate" hreflang="zh-CN" href="${absoluteUrl(`/zh${rootRoute}`)}"><link rel="alternate" hreflang="x-default" href="${absoluteUrl(rootRoute)}">`
+      ? `<link rel="alternate" hreflang="zh-CN" href="${absoluteUrl(rootRoute)}"><link rel="alternate" hreflang="en" href="${absoluteUrl(`/en${rootRoute}`)}"><link rel="alternate" hreflang="x-default" href="${absoluteUrl(rootRoute)}">`
       : '',
     `<script defer src="${target.base}/language.js?v=${languageScriptVersion}"></script>`,
   ].join(''));
@@ -174,16 +166,18 @@ function removeChineseOnly(node) {
   node.childNodes.forEach(removeChineseOnly);
 }
 
-/** 结构化数据按页面语言输出：英文页译文字，中文页把站内地址换成 /zh/。 */
+/** 结构化数据按页面语言输出：中文页保留根路径，英文页译文字并把站内地址换成 /en/。 */
 function localizeData(value, chinese) {
   if (Array.isArray(value)) return value.map(item => localizeData(item, chinese));
   if (value && typeof value === 'object')
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, localizeData(item, chinese)]));
   if (typeof value !== 'string') return value;
-  if (!chinese) return translate(value);
+  if (chinese) return value;
   const prefix = `${target.site}${target.base}`;
-  return value.startsWith(`${prefix}/`) && routes.has(`/zh${value.slice(prefix.length)}`)
-    ? `${prefix}/zh${value.slice(prefix.length)}` : value;
+  if (value.startsWith(`${prefix}/`) && routes.has(`/en${value.slice(prefix.length)}`)) {
+    return `${prefix}/en${value.slice(prefix.length)}`;
+  }
+  return translate(value);
 }
 
 function visit(node, callback) {
