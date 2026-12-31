@@ -1,4 +1,5 @@
 ---
+import { LEGAL } from '../data/legal.mjs';
 import { href } from '../lib/url';
 import { accountHref } from '../lib/target';
 import NextStep from './NextStep.astro';
@@ -25,6 +26,8 @@ const groups = [
           <img class="for-dark" src={href('/brand/logo-dark.webp')} alt="格物 Garwoo" />
         </a>
         <p class="slogan">{copy.slogan}</p>
+        <a href={`mailto:${LEGAL.email}?subject=Garwoo%20Support`}>个人版支持</a>
+        <a href={`mailto:${LEGAL.email}?subject=IAI%20Enterprise`}>企业版咨询</a>
         <div class="footer-wechat">
           <img src={href('/brand/wechat-qrcode.jpg')} alt="微信公众号" width="108" height="108" loading="lazy" />
           <span>微信公众号</span>

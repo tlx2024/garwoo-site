@@ -1,4 +1,5 @@
 ---
+import { LEGAL } from '../data/legal.mjs';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import '../styles/room.css';
@@ -99,7 +100,7 @@ const layers = [
 
   <RoomEnd id="contact" title="企业部署与咨询">
     <p slot="note">访问 IAI 企业站，查看现场接入、部署形态和咨询信息。</p>
-    <a class="btn btn-primary btn-lg" href="https://www.iai.xianjian.ltd/enterprise/contact/">查看咨询方式</a>
+    <a class="btn btn-primary btn-lg" href={`mailto:${LEGAL.email}?subject=IAI%20Enterprise`}>{LEGAL.email}</a>
     <a class="btn btn-lg" href="https://www.iai.xianjian.ltd/enterprise/deployment/">查看部署方案</a>
   </RoomEnd>
 </main>

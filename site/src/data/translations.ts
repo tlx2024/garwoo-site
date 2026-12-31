@@ -1,5 +1,7 @@
 // Generated from the rendered site. Chinese remains the source locale.
 export const translations: Record<string, string> = {
+  "个人版支持": "Personal support",
+  "企业版咨询": "Enterprise inquiries",
   "更新内容": "What's new",
   "，结果应与上面一致。": ". The result should match the value above.",
   "在 PowerShell 里执行": "In PowerShell, run",
