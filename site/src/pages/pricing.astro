@@ -74,7 +74,7 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
           <li><span><Icon name="check" size={15} /></span>不自动续费</li>
         </ul>
         {paymentsOpen
-          ? <a class="btn btn-primary" href={accountHref('account', '?plan=membership')}>前往账号中心开通</a>
+          ? <a class="btn btn-primary" href={accountHref('account', '?plan=membership#membership')}>前往账号中心开通</a>
           : <button class="btn btn-primary" disabled style="opacity:.5;cursor:not-allowed">开通会员 · 未开放</button>}
       </div>
       <div class="plan">
@@ -98,7 +98,7 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
         <div style="display:flex;align-items:center;gap:20px">
           <div style="text-align:right"><div class="faint" style="font-size:13px">合计</div><div class="total" id="total">¥20</div></div>
           {paymentsOpen
-            ? <a id="buy-credits" class="btn btn-primary btn-lg" data-base-href={creditsBaseHref} href={`${creditsBaseHref}1`}>前往账号中心购买</a>
+            ? <a id="buy-credits" class="btn btn-primary btn-lg" data-base-href={creditsBaseHref} href={`${creditsBaseHref}1#membership`}>前往账号中心购买</a>
             : <button class="btn btn-primary btn-lg" disabled style="opacity:.5;cursor:not-allowed">购买 · 未开放</button>}
         </div>
       </div>
@@ -192,7 +192,7 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
   function show() {
     qty.textContent = (n * 800).toLocaleString(language) + (language === 'en' ? ' credits' : ' 积分');
     total.textContent = '¥' + n * 20;
-    if (buy && buy.dataset.baseHref) buy.setAttribute('href', buy.dataset.baseHref + n);
+    if (buy && buy.dataset.baseHref) buy.setAttribute('href', buy.dataset.baseHref + n + '#membership');
   }
   document.getElementById('minus').onclick = function () { if (n > 1) { n--; show(); } };
   document.getElementById('plus').onclick = function () { if (n < 50) { n++; show(); } };
