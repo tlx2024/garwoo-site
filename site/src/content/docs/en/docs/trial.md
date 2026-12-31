@@ -1,5 +1,5 @@
 ---
-title: Beta access
+title: Desktop public beta
 description: Release status, local data, accounts, credits, and network access during the beta.
 ---
 
@@ -17,8 +17,8 @@ Check [downloads](/download/) for access instructions and the [changelog](/chang
 
 ## Getting started
 
-1. If you have an invitation, follow the installation instructions you received, sign in with the approved account, and use [Quickstart](/docs/quickstart/) to create a project.
-2. If you have yet to receive an invitation, there is currently no public application form. Walk through [your first project](/docs/first-project/) and check downloads for availability.
+1. Choose the Windows or macOS installer on the [downloads page](/download/) and verify its SHA-256 before installing.
+2. Follow [Quickstart](/docs/quickstart/) to create your first project.
 
 ## Local data
 

@@ -21,7 +21,6 @@ const unsigned = wm?.signature?.status === 'NotSigned';
 const desc = wm || mm
   ? '下载格物桌面端，查看各平台的版本、系统要求、签名状态与 SHA-256。'
   : '查看格物桌面端和手机伴侣的获取方式、系统要求、签名与校验信息。';
-const inviteVersion = '0.2.1';
 const releases = await releaseNotes();
 ---
 <Base title="下载" description={desc} page="download" room="theme">
@@ -64,12 +63,7 @@ const releases = await releaseNotes();
             </div>
           </>
         ) : (
-          <>
-            <p class="muted">{inviteVersion} · <span>{win.label}</span></p>
-            <div class="cta">
-              <a class="btn btn-primary btn-lg" href={href('/docs/trial/')}><span><Icon name="download" size={17} /></span>了解内测</a>
-            </div>
-          </>
+          <p class="muted">{win.label}</p>
         )}
         <img class="big mascot" src={href('/brand/mascot.webp')} alt="" width="512" height="512" />
       </div>

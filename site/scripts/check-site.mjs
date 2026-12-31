@@ -33,6 +33,8 @@ const knownMistranslations = [
 for (const file of htmlFiles) {
   const html = fs.readFileSync(path.join(dist, file), 'utf8');
   const copy = visibleText(html);
+  if (/了解内测|邀请内测|申请内测|invite-only beta|closed beta/i.test(copy))
+    problems.push(`${file}: obsolete invitation-only desktop access`);
   const sourcePath = file.replace(/^en\//, '');
   const chinese = !file.startsWith('en/');
   // 本体动态没有英文对应页，语言切换回英文首页。文章正文只查过期数字，不查口吻和排版。
@@ -122,15 +124,25 @@ for (const file of published) {
   if (!changelogPage.includes(`id="${anchor}${manifest.version}"`))
     problems.push(`releases/${file}: published version is missing from the changelog`);
 }
-if (manifests.windows) {
-  const stale = /邀请内测|申请内测|尚未公开发布/;
-  for (const file of htmlFiles) {
-    if (stale.test(visibleText(fs.readFileSync(path.join(dist, file), 'utf8')))) problems.push(`${file}: still says the Windows beta is closed although a public release is published`);
+for (const [prefix, label, beta] of [['', '下载页面', '公测'], ['en/', 'Downloads', 'Public beta']]) {
+  const home = fs.readFileSync(path.join(dist, prefix, 'index.html'), 'utf8');
+  const page = fs.readFileSync(path.join(dist, prefix, 'download/index.html'), 'utf8');
+  if (!home.includes(`href="${target.base}/${prefix}download/">${label}</a>`))
+    problems.push(`${prefix}home: missing desktop download link`);
+  for (const release of [manifests.windows, manifests.macos].filter(Boolean)) {
+    if (release.channel === 'beta' && !visibleText(page).includes(beta))
+      problems.push(`${prefix}download: missing public beta label`);
+    for (const item of [release, ...(release.alternates ?? [])]) {
+      if (!page.includes(`href="${item.urls[0]}"`) || !page.includes(item.sha256))
+        problems.push(`${prefix}download: missing link or checksum for ${item.file}`);
+    }
   }
+}
+if (manifests.windows) {
   if (!downloadPage.includes(manifests.windows.sha256)) problems.push('download: the Windows SHA-256 is not shown');
   if (manifests.windows.signature.status === 'NotSigned' && !visibleText(downloadPage).includes('没有代码签名')) problems.push('download: an unsigned build must say it has no code signature');
 } else if (!downloadPage.includes(`href="${target.base}/docs/trial/"`)) {
-  problems.push('download: the invitation fallback must link to the trial instructions');
+  problems.push('download: link to platform availability instructions is missing');
 }
 if (manifests.macos) {
   for (const { sha256, urls, min_os } of [manifests.macos, ...(manifests.macos.alternates ?? [])]) {
