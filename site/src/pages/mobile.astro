@@ -91,7 +91,7 @@ const android = await platformStatus('android');
     <p class="sub">先安装个人版桌面端，用获准账号登录手机，再在电脑上确认配对。</p>
     <dl class="gd-list">
       <div><dt>手机浏览器</dt><dd>获准账号可试用。账号暂未开放时，联系邀请方确认资格。{ENDPOINTS.account && <a class="link" href={`${ENDPOINTS.account}/m/`}>打开手机伴侣</a>}</dd></div>
-      <div><dt>Android</dt><dd><span>{android.label}</span><a class="link" href={href('/download/')}>查看获取方式</a></dd></div>
+      <div><dt>Android</dt><dd><span>{android.label}</span><a class="link" href={href('/download/#android')}>{android.manifest ? '下载 APK' : '查看获取方式'}</a></dd></div>
       <div id="weapp"><dt>微信小程序</dt><dd>规划中。正式开放时间以发布公告为准。</dd></div>
       <div><dt>iOS</dt><dd>原生版本规划中。获准账号可以先试用手机浏览器入口。</dd></div>
     </dl>
@@ -103,7 +103,7 @@ const android = await platformStatus('android');
     <p class="sub">实际可见功能取决于桌面版本、项目权限与手机端开放档。</p>
     <dl class="gd-list">
       <div><dt>问答</dt><dd>对项目提问。可以从设备、测点或 Wiki 带入引用，再自行确认发送。</dd></div>
-      <div><dt>发现</dt><dd>查看项目的越限读数和待确认资料。在 Wiki 里打开它引用的文档版本。新版浏览器与 Android 候选版支持三维预览，无法渲染时显示平面。</dd></div>
+      <div><dt>发现</dt><dd>查看项目的越限读数和待确认资料。在 Wiki 里打开它引用的文档版本。新版浏览器与 Android 版支持三维预览，无法渲染时显示平面。</dd></div>
       <div><dt>收件箱</dt><dd>查收项目事项与电脑回执。可确认的操作由账号开放档决定。</dd></div>
       <div><dt>我的</dt><dd>查看配对状态，管理本机缓存和离线待发内容。</dd></div>
     </dl>

@@ -84,8 +84,8 @@ const releases = await releaseNotes();
       ) : null}
       <div class="side-col">
         {mm ? null : <div class="card plat"><div class="ic"><Icon name="apple" size={18} /></div><div><b>macOS</b><span class="faint">{mac.label}</span></div></div>}
-        <div class="card plat"><div class="ic"><Icon name="android" size={18} /></div><div><b>Android</b><span class="faint">{am && `${am.version} · `}<span>{and.label}</span></span></div>
-          {am ? <a class="btn btn-sm r" href={am.urls[0]}>下载</a> : <a class="btn btn-sm r" href={href('/mobile/')}>了解</a>}</div>
+        <div class="card plat" id="android"><div class="ic"><Icon name="android" size={18} /></div><div><b>Android</b><span class="faint">{am && `${am.version} · `}<span>{and.label}</span></span></div>
+          {am ? <a class="btn btn-sm r" href={am.urls[0]}>下载 APK</a> : <a class="btn btn-sm r" href={href('/mobile/')}>了解</a>}</div>
         <div class="card plat"><div class="ic"><Icon name="phone" size={18} /></div><div><b>手机浏览器</b><span class="faint">获准账号可试用</span></div><a class="btn btn-sm r" href={href('/mobile/#platforms')}>了解</a></div>
         <div class="card plat" id="weapp"><div class="ic"><Icon name="wechat" size={18} /></div><div><b>微信小程序</b><span class="faint">规划中</span></div><a class="btn btn-sm r" href={href('/mobile/#weapp')}>了解</a></div>
       </div>
@@ -116,7 +116,7 @@ const releases = await releaseNotes();
               <>
                 <tr><td>Android SHA-256</td><td><code>{am.sha256}</code></td></tr>
                 <tr><td>签名证书指纹</td><td><code>{am.cert_sha256}</code></td></tr>
-                <tr><td>安装</td><td>用浏览器下载后，按系统提示允许该浏览器安装应用。系统要求 API 级别 {am.min_os_sdk} 以上。更新时证书指纹必须与已装版本一致，否则系统会拒绝安装。</td></tr>
+                <tr><td>安装</td><td><span>用浏览器下载 APK，按系统提示安装。</span> <span>最低 Android API 级别</span> {am.min_os_sdk} · <span>更新时签名证书必须与已安装版本一致。</span></td></tr>
               </>
             ) : null}
           </table>

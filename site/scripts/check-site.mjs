@@ -129,7 +129,7 @@ for (const [prefix, label, beta] of [['', '下载页面', '公测'], ['en/', 'Do
   const page = fs.readFileSync(path.join(dist, prefix, 'download/index.html'), 'utf8');
   if (!home.includes(`href="${target.base}/${prefix}download/">${label}</a>`))
     problems.push(`${prefix}home: missing desktop download link`);
-  for (const release of [manifests.windows, manifests.macos].filter(Boolean)) {
+  for (const release of [manifests.windows, manifests.macos, manifests.android].filter(Boolean)) {
     if (release.channel === 'beta' && !visibleText(page).includes(beta))
       problems.push(`${prefix}download: missing public beta label`);
     for (const item of [release, ...(release.alternates ?? [])]) {
