@@ -49,7 +49,7 @@ Node 22，进入 `site/` 后执行 `npm ci`、`npm test`、`npm run check`。Win
 
 官网主域名为 `https://garwoo.com`。`www.garwoo.com`、`garwoo.cn` 和 `www.garwoo.cn` 跳转到同一主站，保留路径及查询参数。部署时确认 TLS 证书覆盖这四个主机名。
 
-安装包放在下载域 `https://download.garwoo.com`：`/<平台>/<版本>/<文件>` 是安装包，`/releases/<平台>.json` 是当前清单。站点配置是 `deploy/download.conf`，首次或修改后执行 `deploy/setup-download.ps1`（证书沿用 `garwoo-cloud`）。安装包与清单由产品仓的 `release_tool.py publish-server` 上传，清单里下载域地址在前、GitHub Release 在后。构建时先读下载域的清单，404 再查 GitHub Releases，所以发布新版本后要重新构建并部署官网。
+安装包放在下载域 `https://download.garwoo.com`：`/<平台>/<版本>/<文件>` 是安装包，`/releases/<平台>.json` 是当前清单。站点配置是 `deploy/download.conf`，首次或修改后执行 `deploy/setup-download.ps1`（证书沿用 `garwoo-cloud`）。安装包与清单由产品仓的 `release_tool.py publish-server` 上传，清单里下载域地址在前、GitHub Release 在后。构建时先读下载域的清单，404 再查 GitHub Releases，所以发布新版本后要重新构建并部署官网。部署之前，下载页会在打开时读取 `/releases/<平台>.json`（nginx 直接指向下载站目录），把版本、日期、大小、地址和 SHA-256 换成当前的；文件种类、架构、系统要求、渠道或签名状态有变化时不替换，等下次构建。桌面端的在线更新读 `/releases/desktop/<系统>-<架构>.json`，由同一条 `publish-server` 命令发布；发布后用产品仓的 `release_tool.py check-live` 核对三处版本是否一致。
 
 ## 上线前必须完成
 
