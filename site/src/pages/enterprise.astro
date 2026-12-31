@@ -7,101 +7,101 @@ import RoomEnd from '../components/RoomEnd.astro';
 import { href } from '../lib/url';
 import runCenter from '../assets/shots/run-center.webp';
 const night = [
-  ['02:15', '压片机 A03 主电机温升报警，唤起“温升异常排查”智能体', '已唤起'],
-  ['02:15', '调用只读技能：设备对象、当日运行数据、报警归纳', '只读'],
-  ['02:16', '列出候选根因，逐条找支持与反驳的证据', '已完成'],
-  ['02:16', '根因候选与证据写入运行中心', '等待早班确认'],
-  ['07:00', '早班工程师确认结论；改动设备的处置走审批', '执行账本留痕'],
+  ['02:15', '压片机 A03 主电机温升报警，自动唤起“温升异常排查”智能体', '已唤起'],
+  ['02:15', '依次执行只读技能：拉取设备对象、当日运行数据与历史报警', '只读'],
+  ['02:16', '按排查策略列出候选根因，逐条比对支持与反驳证据', '已完成'],
+  ['02:16', '候选结论与证据链写入运行中心，待早班接手', '等待早班确认'],
+  ['07:00', '早班工程师复核证据并定论，涉及设备调整的操作走审批流', '执行账本留痕'],
 ];
 const layers = [
-  ['入口', ['网页', '企业客户端', '钉钉', '企业微信']],
-  ['智能体', ['智能体中心', '审批', '执行账本']],
-  ['本体与知识', ['权威本体', '五层知识库', '数据孪生']],
-  ['接入', ['MES', 'SCADA', 'ERP', '文件库']],
-  ['治理', ['权限', '审计', '备份', '本机模型']],
+  ['交互入口', ['Web 工作台', '企业客户端', '钉钉', '企业微信']],
+  ['受控执行', ['智能体中心', '写操作审批', '执行账本']],
+  ['权威本体', ['统一对象身份', '知识库与百科', '数据孪生']],
+  ['系统接入', ['MES', 'SCADA', 'ERP', '企业文件库']],
+  ['安全治理', ['分级权限', '全程审计', '灾备备份', '内网模型']],
 ] as const;
 ---
-<Base title="格物企业版" description="格物企业版：同一套本体放大到一座工厂，由 IAI 智能工厂中枢提供，私有化交付。" page="enterprise" room="night">
+<Base title="IAI 智能工厂中枢" description="IAI 智能工厂中枢（企业版）：同一套本体架构部署至企业内网，连接现有工业系统，私有化交付。" page="enterprise" room="night">
 <main class="gd">
   <section class="gd-hero shift" aria-labelledby="headline">
     <div class="gd-room" aria-hidden="true"><i class="a"></i></div>
     <div class="gd-head">
-      <h1 id="headline">格物企业版 <span>工厂的知识，在工厂里运转</span></h1>
-      <p>部署在工厂内网的智能体与知识系统，由 IAI 智能工厂中枢提供，私有化交付。</p>
-      <div class="gd-cta"><a class="btn btn-primary btn-lg" href="#contact">查看咨询方式</a><a class="btn btn-lg" href="#arch">看架构</a></div>
+      <h1 id="headline">IAI 智能工厂中枢 <span>先立规矩，再让 AI 干活</span></h1>
+      <p>基于格物本体框架构建的企业级智能体与知识中枢。私有化部署于工厂内网，接入现有系统，有据可查、有人把关。</p>
+      <div class="gd-cta"><a class="btn btn-primary btn-lg" href="#contact">联系企业团队</a><a class="btn btn-lg" href="#arch">查看架构</a></div>
     </div>
     <div class="gd-desk">
       <div class="gd-win"><Image src={runCenter} alt="IAI 运行中心：A03 温升异常夜间排查已完成，等待早班确认" widths={[720, 1104]} sizes="(max-width:760px) 100vw, 720px" loading="eager" /></div>
     </div>
     <img class="gd-guide mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
-    <p class="gd-made">画面是 IAI 运行中心，演示数据。智能体中心还在工程验证中。</p>
+    <p class="gd-made">IAI 运行中心演示画面 · 智能体中心处于工程验证阶段</p>
   </section>
 
   <section class="wrap gd-part" aria-labelledby="night-heading">
-    <h2 id="night-heading">夜里报警，智能体先去查</h2>
-    <p class="sub">它只跑只读技能，查完把根因候选和证据交给早班确认。以下为演示数据。</p>
+    <h2 id="night-heading">夜间报警，先由智能体完成初查</h2>
+    <p class="sub">深夜触发异常时，智能体按只读权限收集证据并形成候选结论，早班到岗即可复核拍板。以下为演示场景。</p>
     <ol class="en-night">{night.map(([at, what, state]) => <li><time>{at}</time><p>{what}</p><span>{state}</span></li>)}</ol>
   </section>
 
   <section class="wrap gd-part" aria-labelledby="use-heading">
-    <h2 id="use-heading">一个入口，三种用法</h2>
+    <h2 id="use-heading">一个入口，三种协同形态</h2>
     <div class="gd-steps">
-      <div><h3>对话</h3><p>用现场的说法查运行、报警、质量和文档，需要时调用技能。</p></div>
-      <div><h3>工作台</h3><p>知识空间、本体对象、运行与待办、报告按岗位组织。</p></div>
-      <div><h3>智能体中心</h3><p>把固定流程配置成可审批、可审计的智能体。</p></div>
+      <div><h3>自然对话</h3><p>用现场术语查询运行、报警、质量与 SOP 文档，按需调用已登记技能。</p></div>
+      <div><h3>岗位工作台</h3><p>知识空间、本体对象、运行待办与分析报告按岗位权限集中呈现。</p></div>
+      <div><h3>智能体中心</h3><p>将固定分析与处置流程沉淀为可审批、可审计的智能体工作流。</p></div>
     </div>
   </section>
 
   <section class="gd-part gd-band" id="arch" aria-labelledby="arch-heading"><div class="wrap">
-    <h2 id="arch-heading">向下接系统，向上给岗位</h2>
-    <p class="sub">与个人版共用本体框架，按岗位、系统和审批要求独立配置。个人版成果进入企业前，需要核对本体包与目标权限，由企业管理员采纳。现场接入与写操作按项目验收开放。</p>
+    <h2 id="arch-heading">向下接入工业系统，向上服务一线岗位</h2>
+    <p class="sub">与个人版共用本体架构，按企业岗位、权限与审批规程独立部署。个人成果引入企业前，须经管理员核对本体与权限后采纳；现场写操作按项目验收范围受控开放。</p>
     <dl class="en-arch">{layers.map(([name, items], i) => <div class:list={{ core: i === 2 }}><dt>{name}</dt>{items.map((item) => <dd>{item}</dd>)}</div>)}</dl>
   </div></section>
 
   <section class="wrap gd-part" aria-labelledby="safe-heading">
-    <h2 id="safe-heading">安全与数据</h2>
+    <h2 id="safe-heading">企业级安全与治理</h2>
     <dl class="gd-list">
-      <div><dt>数据留在厂内</dt><dd>部署在企业内网，模型也可以完全运行在本机。</dd></div>
-      <div><dt>身份与授权</dt><dd>谁能看、谁能调、谁能改，分层设防。</dd></div>
-      <div><dt>人在回路</dt><dd>只读直接执行，写操作先生成审批卡。</dd></div>
-      <div><dt>全程留痕</dt><dd>执行账本记录每一步技能调用、参数与返回。</dd></div>
-      <div><dt>配方与敏感字段</dt><dd>配方敏感字段在送往模型前掩码。</dd></div>
-      <div><dt>安装包与发布</dt><dd>公开制品经人工把关，镜像不提供公开直链。</dd></div>
+      <div><dt>数据留在厂内</dt><dd>部署于企业内网，全面支持 vLLM 与 Ollama 本机模型，生产数据不出厂。</dd></div>
+      <div><dt>分层权限管控</dt><dd>覆盖工厂、车间、产线与核心对象，明确谁可见、谁可调、谁可改。</dd></div>
+      <div><dt>写操作人在回路</dt><dd>只读查询即时返回，会改变现场状态的操作先生成审批单，经人批准后执行。</dd></div>
+      <div><dt>执行账本留痕</dt><dd>完整记录每次技能调用、入参、返回结果与审批签名，随时回溯审计。</dd></div>
+      <div><dt>敏感配方脱敏</dt><dd>涉及核心配方与工艺参数的敏感字段，在送往模型前自动掩码处理。</dd></div>
+      <div><dt>受控制品交付</dt><dd>企业镜像按项目签发，不提供公开直链，确保供应链与运行环境可控。</dd></div>
     </dl>
   </section>
 
   <section class="wrap gd-part en-deploy" aria-labelledby="deploy-heading">
     <div>
-      <h2 id="deploy-heading">部署与交付</h2>
+      <h2 id="deploy-heading">私有化部署与交付</h2>
       <dl>
-        <div><dt>部署套件</dt><dd>docker-compose 编排、安装脚本与部署文档</dd></div>
-        <div><dt>镜像包</dt><dd>离线介质或按客户签发的限时链接</dd></div>
-        <div><dt>模型</dt><dd>不随产品分发，提供导入说明</dd></div>
+        <div><dt>部署套件</dt><dd>提供 Docker Compose 编排、自动化脚本与完整运维文档</dd></div>
+        <div><dt>镜像介质</dt><dd>通过离线介质或项目专属限时链接交付</dd></div>
+        <div><dt>推理模型</dt><dd>支持接入企业既有算力与开源权重，随附导入指引</dd></div>
       </dl>
     </div>
     <table class="req">
-      <tr><td>Web 工作台</td><td>浏览器访问，对内网开放一个端口</td></tr>
-      <tr><td>中枢服务</td><td>对话、技能、知识库、本体、智能体、审批、审计</td></tr>
+      <tr><td>Web 工作台</td><td>浏览器访问，仅需对内网开放单一入口端口</td></tr>
+      <tr><td>中枢服务</td><td>对话、技能网关、知识库、本体、智能体、审批与审计</td></tr>
       <tr><td>数据库</td><td>PostgreSQL 16 + pgvector</td></tr>
-      <tr><td>任务</td><td>Redis · Celery</td></tr>
-      <tr><td>文件</td><td>MinIO</td></tr>
-      <tr><td>模型服务</td><td>本机 vLLM / Ollama，或企业已有的 OpenAI 兼容服务</td></tr>
+      <tr><td>任务调度</td><td>Redis · Celery</td></tr>
+      <tr><td>对象存储</td><td>MinIO</td></tr>
+      <tr><td>模型服务</td><td>内网 vLLM / Ollama，或企业现有 OpenAI 兼容服务</td></tr>
     </table>
   </section>
 
   <section class="wrap gd-part" aria-labelledby="field-heading">
-    <h2 id="field-heading">行业场景</h2>
+    <h2 id="field-heading">适用行业</h2>
     <div class="gd-steps">
-      <div><h3>通用制造</h3><p>私有化交付</p></div>
-      <div><h3>医药 GMP</h3><p>部分能力验证中</p></div>
-      <div><h3>研发配方</h3><p>验证中</p></div>
+      <div><h3>通用离散制造</h3><p>私有化交付</p></div>
+      <div><h3>医药 GMP</h3><p>部分合规能力验证中</p></div>
+      <div><h3>研发与配方实验</h3><p>工程验证中</p></div>
     </div>
   </section>
 
-  <RoomEnd id="contact" title="企业部署与咨询">
-    <p slot="note">访问 IAI 企业站，查看现场接入、部署形态和咨询信息。</p>
+  <RoomEnd id="contact" title="开启企业私有化评估">
+    <p slot="note">访问 IAI 企业官网了解接入清单与部署形态，或直接致信团队预约场景演示。</p>
     <a class="btn btn-primary btn-lg" href={`mailto:${LEGAL.email}?subject=IAI%20Enterprise`}>{LEGAL.email}</a>
-    <a class="btn btn-lg" href="https://www.iai.xianjian.ltd/enterprise/deployment/">查看部署方案</a>
+    <a class="btn btn-lg" href="https://www.iai.xianjian.ltd/enterprise/deployment/">查看企业部署方案</a>
   </RoomEnd>
 </main>
 <style>

@@ -124,7 +124,7 @@ for (const file of published) {
   if (!changelogPage.includes(`id="${anchor}${manifest.version}"`))
     problems.push(`releases/${file}: published version is missing from the changelog`);
 }
-for (const [prefix, label, beta] of [['', '下载页面', '公测'], ['en/', 'Downloads', 'Public beta']]) {
+for (const [prefix, label, beta] of [['', '免费下载', '公测'], ['en/', 'Download', 'Public beta']]) {
   const home = fs.readFileSync(path.join(dist, prefix, 'index.html'), 'utf8');
   const page = fs.readFileSync(path.join(dist, prefix, 'download/index.html'), 'utf8');
   if (!home.includes(`href="${target.base}/${prefix}download/">${label}</a>`))

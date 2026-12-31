@@ -36,7 +36,7 @@ body[data-room] .site-header:not(.scrolled,.menu-open){background:transparent;ba
 :is(.gd-head,.gd-top) h1>span{display:inline-block}
 html[lang="en"] :is(.gd-head,.gd-top) h1>span{display:inline}
 html[lang="en"] .gd-hero.phones h1>span{display:block}
-.gd-head p{max-width:34em;margin:20px auto 0;color:var(--on-wall-2);font-size:clamp(16px,1.35vw,19px);line-height:1.65;text-wrap:balance}
+.gd-head > p:not(.gd-eyebrow):not(.gd-meta){max-width:36em;margin:20px auto 0;color:var(--on-wall-2);font-size:clamp(16px,1.35vw,19px);line-height:1.68;text-wrap:balance}
 .gd-head .gd-cta{justify-content:center;margin-top:28px}
 .gd-hero .gd-desk{position:relative;width:var(--w);margin:clamp(36px,5.4vh,60px) auto 0;padding-bottom:calc(var(--u)*2.32)}
 .gd-hero .gd-win{height:calc(var(--u)*7.18)}
@@ -104,7 +104,9 @@ html[lang="en"] .gd-head h1{letter-spacing:-.03em;text-wrap:balance}
 .gd-top{position:relative;isolation:isolate;overflow:hidden;margin-top:-61px;padding:calc(61px + clamp(64px,8vw,120px)) 0 clamp(56px,6vw,88px);text-align:center}
 .gd-top .gd-sky{inset:0;width:auto;height:auto;transform:none;background:var(--wall) url(../assets/room/end-day.webp) 50% 8%/max(100%,1500px) auto no-repeat;mask-image:linear-gradient(#000 30%,transparent)}
 .gd-top h1{font-size:clamp(38px,5vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
-.gd-top .lede{max-width:36em;margin:20px auto 0;color:var(--on-wall-2);font-size:clamp(16px,1.35vw,19px);line-height:1.7;text-wrap:balance}
+.gd-top .lede{max-width:40em;margin:20px auto 0;color:var(--on-wall-2);font-size:clamp(16px,1.35vw,19px);line-height:1.7;text-wrap:balance}
+.gd-top .lede>span{display:inline-block}
+html[lang="en"] .gd-top .lede>span{display:inline}
 .gd-top .gd-cta{justify-content:center;margin-top:28px}
 .gd-top .tag{background:var(--panel)}
 html[lang="en"] .gd-top h1{letter-spacing:-.03em}
@@ -134,7 +136,7 @@ html[lang="en"] .gd-top h1{letter-spacing:-.03em}
 .gd-end .gd-sky{background-image:url(../assets/room/end-day.webp)}
 .gd-end .gd-guide{left:calc(50% - var(--u)*1.82);bottom:calc(var(--u)*1.42)}
 .gd-end .wrap{padding-top:clamp(72px,8vw,120px);text-align:center}
-.gd-end h1{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.035em;line-height:1.15}
+.gd-end :is(h1,h2){font-size:clamp(32px,4.4vw,56px);letter-spacing:-.035em;line-height:1.15}
 .gd-end p{margin-top:14px;color:var(--on-wall-2);font-size:17px}
 .gd-end .gd-cta{justify-content:center;margin-top:28px}
 

@@ -19,17 +19,17 @@ const mb = (n: number) => `${(n / 1048576).toFixed(1)} MB`;
 const day = (iso: string) => iso.slice(0, 10);
 const unsigned = wm?.signature?.status === 'NotSigned';
 const desc = wm || mm
-  ? '下载格物桌面端，查看各平台的版本、系统要求、签名状态与 SHA-256。'
-  : '查看格物桌面端和手机伴侣的获取方式、系统要求、签名与校验信息。';
+  ? '下载格物桌面端与 Android 伴侣端，查看各平台版本、系统要求、签名说明与 SHA-256 校验值。'
+  : '查看格物桌面端与手机伴侣的获取方式、系统要求、签名与校验信息。';
 const releases = await releaseNotes();
 ---
 <Base title="下载" description={desc} page="download" room="theme">
 <style is:global>
 .dl{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
-.dl .main{display:flex;flex-direction:column;min-height:380px;padding:36px;position:relative;overflow:hidden}
-.dl .main h2{font-size:clamp(30px,3.6vw,40px);margin-top:20px}
-.dl .main .cta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
-.dl .main .big{position:absolute;right:32px;bottom:28px;width:150px;height:150px}
+.dl .main{display:flex;flex-direction:column;min-height:360px;padding:34px;position:relative;overflow:hidden}
+.dl .main h2{font-size:clamp(28px,3.4vw,38px);margin-top:18px}
+.dl .main .cta{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:12px}
+.dl .main .big{position:absolute;right:32px;bottom:28px;width:140px;height:140px}
 .dl .side-col{display:grid;gap:16px}
 .dl.both{grid-template-columns:1fr 1fr}.dl.both .side-col{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
 .dl.both .main .big{display:none}.dl.both .main .facts,.dl.both .main .notice{max-width:100%}
@@ -37,13 +37,13 @@ const releases = await releaseNotes();
 .plat .ic{margin:0}
 .plat b{font-size:16px;display:block;line-height:1.3}
 .plat .r{margin-left:auto}
-@media (max-width:900px){.dl,.dl.both,.dl.both .side-col{grid-template-columns:1fr}.dl .main{padding:24px;min-height:320px}.dl .main .big{width:90px;height:90px;right:20px;bottom:auto;top:20px}}
-.dl .main .facts{margin:14px 0 22px;display:grid;gap:4px;max-width:calc(100% - 180px)}
-.dl .notice{margin:0 0 18px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;font-size:14px;max-width:calc(100% - 180px)}
+@media (max-width:900px){.dl,.dl.both,.dl.both .side-col{grid-template-columns:1fr}.dl .main{padding:24px;min-height:300px}.dl .main .big{width:88px;height:88px;right:20px;bottom:auto;top:20px}}
+.dl .main .facts{margin:12px 0 18px;display:grid;gap:4px;max-width:calc(100% - 170px)}
+.dl .notice{margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);background:var(--bg-2);border-radius:10px;font-size:13px;line-height:1.6;color:var(--muted);max-width:calc(100% - 170px)}
 @media (max-width:900px){.dl .main .facts,.dl .notice{max-width:100%}}
 </style>
 <main>
-  <RoomTop><h1>下载格物</h1><p class="lede">资料和记录放在本机，可以接你自己的 AI。</p></RoomTop>
+  <RoomTop><h1>下载格物</h1><p class="lede">支持 macOS、Windows 与 Android 伴侣端。数据留在你的电脑上，免费安装即可开始。</p></RoomTop>
   <div class="wrap">
 
     <div class:list={['dl', { both: mm }]}>
@@ -54,16 +54,19 @@ const releases = await releaseNotes();
           <>
             <div class="facts">
               <p class="muted">{wm.version} · <span>{win.label}</span> · {day(wm.published_at)} · {mb(wm.size)}</p>
-              <p class="faint" style="font-size:14px">Windows 10 / 11，64 位</p>
+              <p class="faint" style="font-size:13px">Windows 10 / 11，64 位</p>
             </div>
-            {unsigned ? <p class="notice">这个安装包没有代码签名。Windows 安装时会提示“未知发布者”，请先在下方核对 SHA-256，再选择“更多信息 → 仍要运行”。</p> : null}
+            {unsigned ? <p class="notice">当前公测安装包没有代码签名。安装前请核对下方 SHA-256，系统提示未知发布者时选择“更多信息 → 仍要运行”。</p> : null}
             <div class="cta">
               <a class="btn btn-primary btn-lg" href={wm.urls[0]}><span><Icon name="download" size={17} /></span>下载 Windows 版</a>
               {wm.alternates?.map((a) => <a class="btn btn-lg" href={a.urls[0]}>{a.file.endsWith('.msi') ? 'MSI 安装包' : a.file}</a>)}
             </div>
           </>
         ) : (
-          <p class="muted">{win.label}</p>
+          <>
+            <p class="muted">{win.label}</p>
+            <div class="cta"><a class="btn btn-lg" href={href('/docs/trial/')}>查看获取与使用说明</a></div>
+          </>
         )}
         <img class="big mascot" src={href('/brand/mascot.webp')} alt="" width="512" height="512" />
       </div>
@@ -73,10 +76,10 @@ const releases = await releaseNotes();
           <h2>macOS</h2>
           <div class="facts">
             <p class="muted">{mm.version} · <span>{mac.label}</span> · {day(mm.published_at)}</p>
-            {macFiles.map((f) => <p class="faint" style="font-size:14px"><span>{macName(f.arch)}</span> · <span>{f.min_os}</span> <span>及以上</span></p>)}
-            <p class="faint" style="font-size:14px">芯片类型见“苹果菜单 → 关于本机”。</p>
+            {macFiles.map((f) => <p class="faint" style="font-size:13px"><span>{macName(f.arch)}</span> · <span>{f.min_os}</span> <span>及以上</span></p>)}
+            <p class="faint" style="font-size:13px">芯片类型见“苹果菜单 → 关于本机”。</p>
           </div>
-          {macUnsigned ? <p class="notice">这个安装包没有代码签名，也没有经过 Apple 公证，首次打开会被 macOS 拦下。请先在下方核对 SHA-256，再按“首次打开”的步骤操作。</p> : null}
+          {macUnsigned ? <p class="notice">当前公测安装包没有代码签名，也没有经过 Apple 公证。核对下方 SHA-256 后，按“首次打开”步骤放行。</p> : null}
           <div class="cta">
             {macFiles.map((f, i) => <a class:list={['btn', 'btn-lg', { 'btn-primary': i === 0 }]} href={f.urls[0]}><span><Icon name="download" size={17} /></span><span>{macName(f.arch)}</span><span>{mb(f.size)}</span></a>)}
           </div>
@@ -86,7 +89,7 @@ const releases = await releaseNotes();
         {mm ? null : <div class="card plat"><div class="ic"><Icon name="apple" size={18} /></div><div><b>macOS</b><span class="faint">{mac.label}</span></div></div>}
         <div class="card plat" id="android"><div class="ic"><Icon name="android" size={18} /></div><div><b>Android</b><span class="faint">{am && `${am.version} · `}<span>{and.label}</span></span></div>
           {am ? <a class="btn btn-sm r" href={am.urls[0]}>下载 APK</a> : <a class="btn btn-sm r" href={href('/mobile/')}>了解</a>}</div>
-        <div class="card plat"><div class="ic"><Icon name="phone" size={18} /></div><div><b>手机浏览器</b><span class="faint">获准账号可试用</span></div><a class="btn btn-sm r" href={href('/mobile/#platforms')}>了解</a></div>
+        <div class="card plat"><div class="ic"><Icon name="phone" size={18} /></div><div><b>手机浏览器</b><span class="faint">已开通账号可用</span></div><a class="btn btn-sm r" href={href('/mobile/#platforms')}>了解</a></div>
         <div class="card plat" id="weapp"><div class="ic"><Icon name="wechat" size={18} /></div><div><b>微信小程序</b><span class="faint">规划中</span></div><a class="btn btn-sm r" href={href('/mobile/#weapp')}>了解</a></div>
       </div>
     </div>
@@ -94,7 +97,10 @@ const releases = await releaseNotes();
     {(wm || mm || am) ? (
       <section class="sec" id="verify">
         <div class="grid duo even" style="align-items:start">
-          <h2 style="font-size:clamp(26px,3.2vw,36px)">安装与核对</h2>
+          <div>
+            <h2 style="font-size:clamp(26px,3.2vw,36px)">安装与完整性校验</h2>
+            <p class="muted" style="margin-top:12px;font-size:15px;line-height:1.68">建议在安装公测包前核对下方 SHA-256 指纹，确保文件未被篡改。</p>
+          </div>
           <table class="req">
             {wm ? (
               <>
@@ -128,20 +134,20 @@ const releases = await releaseNotes();
       <div class="grid duo even" style="align-items:start">
         <h2 style="font-size:clamp(26px,3.2vw,36px)">系统要求</h2>
         <table class="req">
-          <tr><td>系统</td><td>Windows 10 / 11，64 位</td></tr>
-          {mm ? <tr><td>Mac</td><td>{macFiles.map((f) => <div><span>{macName(f.arch)}</span> · <span>{f.min_os}</span> <span>及以上</span></div>)}</td></tr> : null}
-          <tr><td>网络</td><td>官方 AI 与登录需联网，其余可离线</td></tr>
+          <tr><td>Windows</td><td>Windows 10 / 11，64 位</td></tr>
+          {mm ? <tr><td>macOS</td><td>{macFiles.map((f) => <div><span>{macName(f.arch)}</span> · <span>{f.min_os}</span> <span>及以上</span></div>)}</td></tr> : null}
+          <tr><td>网络</td><td>官方 AI 与账号登录需联网，本机功能支持离线</td></tr>
           <tr><td>模型</td><td>官方 AI，或 OpenAI 兼容接口、本机 Ollama</td></tr>
         </table>
       </div>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><h2 style="font-size:clamp(26px,3.2vw,36px)">安装之后</h2></div>
+      <div class="sec-head"><h2 style="font-size:clamp(26px,3.2vw,36px)">安装之后的三步</h2></div>
       <ol class="gd-steps">
-        <li><h3>建一个项目</h3><p>关联电脑上的资料文件夹，再从文件页选要收进资料库的文件。</p></li>
-        <li><h3>选模型，定领域</h3><p>用官方 AI 或自带模型；装一个起步包，或让 AI 起草本体。</p></li>
-        <li><h3>提问，委派</h3><p>回答带出处。会改动文件的操作先等你确认。</p><a class="link" href={href('/docs/quickstart/')}>看快速开始</a></li>
+        <li><h3>启用应用或建项目</h3><p>直接启用内置个人应用，或关联本地资料文件夹创建你的第一个专业项目。</p></li>
+        <li><h3>选择模型</h3><p>登录使用官方 AI 积分，或配置自有 API 与本机 Ollama 模型。</p></li>
+        <li><h3>对话与委派</h3><p>用自然语言起草修改应用，或在项目里提问查证，关键写入经你确认后生效。</p><a class="link" href={href('/docs/quickstart/')}>阅读快速开始指南</a></li>
       </ol>
     </section>
 

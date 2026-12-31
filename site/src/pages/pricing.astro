@@ -11,10 +11,10 @@ const cta = await desktopCta();
 const paymentsOpen = ENDPOINTS.paymentsOpen;
 const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
 ---
-<Base title="价格" description="格物价格：客户端免费，官方 AI 按积分；接自己的模型不扣积分。页面金额为示例。" page="pricing" room="theme">
+<Base title="价格" description="简单透明的定价：桌面客户端、本机功能与自有模型免费使用，官方 AI 与消息通道按会员或积分计费。" page="pricing" room="theme">
 <style is:global>
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px;display:flex;flex-direction:column}
 .plan.hl{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
 .plan .nm{font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center}
 .plan .amt{font-size:44px;font-weight:600;letter-spacing:-.03em;margin:18px 0 0;line-height:1}
@@ -28,17 +28,15 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
 .stepper button{width:40px;height:100%;border:0;background:var(--panel-2);cursor:pointer;font-size:18px;color:var(--ink-soft)}
 .stepper output{min-width:120px;text-align:center;font-weight:500}
 .total{font-size:32px;font-weight:600;letter-spacing:-.02em}
-.cost .num{font-size:28px;font-weight:600;margin-top:4px;letter-spacing:-.02em}
-.cost .num small{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
 </style>
 <main>
   <RoomTop>
-    <h1>价格</h1>
-    <p class="lede">记录、曲线、提醒和小结在本机完成，不花模型费用。</p>
+    <h1>简单透明的定价</h1>
+    <p class="lede"><span>客户端、本机功能与自有模型免费使用。</span><span>需要官方 AI 与消息通道时，按需开通会员或积分。</span></p>
     <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap">
       <div class="seg" data-tabs role="tablist">
-        <button aria-selected="true" data-target="tab-personal">个人</button>
-        <button aria-selected="false" data-target="tab-ent">企业</button>
+        <button aria-selected="true" data-target="tab-personal">个人版</button>
+        <button aria-selected="false" data-target="tab-ent">企业版</button>
       </div>
       {paymentsOpen
         ? <span class="tag">支持支付宝在线支付 · 不自动续费</span>
@@ -46,19 +44,18 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
     </div>
   </RoomTop>
 
-  
   <div class="wrap" id="tab-personal">
     <div class="plans">
       <div class="plan">
         <div class="nm">免费版</div>
         <div class="amt">¥0</div>
         <ul>
-          <li><span><Icon name="check" size={15} /></span>项目、文件、本体与五层知识库</li>
-          <li><span><Icon name="check" size={15} /></span>六个小秘书模板</li>
-          <li><span><Icon name="check" size={15} /></span>三个官方起步包</li>
+          <li><span><Icon name="check" size={15} /></span>内置个人应用与自定义起草能力</li>
+          <li><span><Icon name="check" size={15} /></span>项目、文件、本体与知识库</li>
+          <li><span><Icon name="check" size={15} /></span>三套官方专业起步包</li>
           <li><span><Icon name="check" size={15} /></span>本机解析、检索、备份与导出</li>
-          <li><span><Icon name="check" size={15} /></span>接自己的模型</li>
-          <li><span><Icon name="check" size={15} /></span>用自己的模型跑智能体与日程</li>
+          <li><span><Icon name="check" size={15} /></span>免费接入自有或本机模型</li>
+          <li><span><Icon name="check" size={15} /></span>使用自有模型运行智能体与日程</li>
         </ul>
         <a class="btn" href={href('/download/')}>{cta.label}</a>
       </div>
@@ -66,12 +63,12 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
         <div class="nm">个人会员{!paymentsOpen && <span class="tag">示例</span>}</div>
         <div class="amt">¥39<small> / 月</small></div>
         <ul>
-          <li><span><Icon name="check" size={15} /></span>每月 2,000 积分</li>
+          <li><span><Icon name="check" size={15} /></span>每月 2,000 官方 AI 积分</li>
           <li><span><Icon name="check" size={15} /></span>官方 AI 问答、起草与 Wiki 整理</li>
-          <li><span><Icon name="check" size={15} /></span>扫描页云端识别</li>
-          <li><span><Icon name="check" size={15} /></span>用官方 AI 跑智能体与日程</li>
-          <li><span><Icon name="check" size={15} /></span>微信、飞书、钉钉通道</li>
-          <li><span><Icon name="check" size={15} /></span>不自动续费</li>
+          <li><span><Icon name="check" size={15} /></span>扫描页云端文字识别</li>
+          <li><span><Icon name="check" size={15} /></span>使用官方 AI 运行智能体与日程</li>
+          <li><span><Icon name="check" size={15} /></span>微信、飞书与钉钉消息通道</li>
+          <li><span><Icon name="check" size={15} /></span>单次购买，不自动续费</li>
         </ul>
         {paymentsOpen
           ? <a class="btn btn-primary" href={accountHref('account', '?plan=membership#membership')}>前往账号中心开通</a>
@@ -81,9 +78,9 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
         <div class="nm">积分加量包{!paymentsOpen && <span class="tag">示例</span>}</div>
         <div class="amt">¥20<small> / 800 积分</small></div>
         <ul>
-          <li><span><Icon name="check" size={15} /></span>与会员积分分批记账</li>
-          <li><span><Icon name="check" size={15} /></span>先用快到期的批次</li>
-          <li><span><Icon name="check" size={15} /></span>可用、预留、消费随时可查</li>
+          <li><span><Icon name="check" size={15} /></span>与会员积分分批独立记账</li>
+          <li><span><Icon name="check" size={15} /></span>自动优先消耗临近到期批次</li>
+          <li><span><Icon name="check" size={15} /></span>可用、预留与消耗明细随时可查</li>
         </ul>
         <a class="btn" href="#credits">{paymentsOpen ? '选择积分数量' : '查看积分示例'}</a>
       </div>
@@ -92,7 +89,7 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
     <section class="sec-sm" id="credits">
       <div class="card calc" style="padding:32px">
         <div>
-          <h3 style="font-size:20px">积分加量包 {!paymentsOpen && <span class="tag">示例</span>}</h3>
+          <h3 style="font-size:20px">按需加购积分 {!paymentsOpen && <span class="tag">示例</span>}</h3>
           <div class="stepper" style="margin-top:16px"><button id="minus" aria-label="减少">−</button><output id="qty">800 积分</output><button id="plus" aria-label="增加">+</button></div>
         </div>
         <div style="display:flex;align-items:center;gap:20px">
@@ -105,47 +102,47 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
     </section>
 
     <section class="sec">
-      <div class="sec-head"><h2>每次花多少</h2></div>
+      <div class="sec-head"><h2>积分消耗说明</h2></div>
       <div class="table-scroll">
         <table class="cmp">
-          <thead><tr><th>操作</th><th>计费</th></tr></thead>
+          <thead><tr><th>操作</th><th>计费方式</th></tr></thead>
           <tbody>
-            <tr><td>智能问答</td><td>按实际 Token</td></tr>
+            <tr><td>官方 AI 对话与问答</td><td>按实际 Token</td></tr>
             <tr><td>AI 引导起草本体</td><td>约 3–8 积分 / 次</td></tr>
-            <tr><td>Wiki 专题整理、本体演化建议、体检出题</td><td>按实际 Token</td></tr>
-            <tr><td>云端扫描页识别</td><td>约 0.5 积分 / 页，逐份报价</td></tr>
-            <tr><td>本机解析、检索、编辑、备份、导出</td><td>0</td></tr>
-            <tr><td>接自己的模型</td><td>0</td></tr>
+            <tr><td>Wiki 整理、本体演化建议与体检出题</td><td>按实际 Token</td></tr>
+            <tr><td>云端扫描页识别</td><td>约 0.5 积分 / 页，逐份确认报价</td></tr>
+            <tr><td>本机解析、检索、编辑、备份与导出</td><td>0</td></tr>
+            <tr><td>接入自有或本机模型</td><td>0</td></tr>
           </tbody>
         </table>
       </div>
       <dl class="gd-list">
-        <div><dt>先确认额度</dt><dd>第一次用官方 AI 时确认一次额度，默认 30 积分；期间问答与起草共用，按实际扣减。空闲 15 分钟或手动结束后，退回没用完的部分。</dd></div>
-        <div><dt>自带模型</dt><dd>接 OpenAI 兼容地址或本机 Ollama 后，请求直接发到你配置的地址，不经格物网关，不扣积分。</dd></div>
+        <div><dt>先确认，再扣减</dt><dd>首次调用官方 AI 时确认单次会话额度（默认 30 积分），按实际用量扣减；空闲 15 分钟或手动结束后，未使用部分自动退回。</dd></div>
+        <div><dt>自有模型直连</dt><dd>配置 OpenAI 兼容接口或本机 Ollama 后，请求直接发往你的目标地址，不经格物网关，不消耗积分。</dd></div>
       </dl>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><h2>功能对比</h2></div>
+      <div class="sec-head"><h2>版本能力对比</h2></div>
       <div class="table-scroll">
         <table class="cmp">
           <thead><tr><th></th><th>免费版</th><th>个人会员</th><th>企业版</th></tr></thead>
           <tbody>
-            <tr class="grp"><td colspan="4">小秘书</td></tr>
-            <tr><td>记录、曲线、提醒与小结</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+            <tr class="grp"><td colspan="4">个人应用</td></tr>
+            <tr><td>日常记录、趋势曲线、提醒与复盘</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
             <tr class="grp"><td colspan="4">项目与知识</td></tr>
-            <tr><td>项目、文件、对象</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>项目、文件与对象管理</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>本体与起步包</td><td class="yes">✓</td><td class="yes">✓</td><td>全厂统一本体</td></tr>
-            <tr><td>五层知识库</td><td class="yes">✓</td><td class="yes">✓</td><td>全企业共享</td></tr>
-            <tr class="grp"><td colspan="4">AI</td></tr>
-            <tr><td>官方 AI</td><td class="no">—</td><td>按积分</td><td>私有部署模型</td></tr>
-            <tr><td>自带模型</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>智能体与日程</td><td>自带模型</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>聊天通道</td><td class="no">—</td><td>微信、飞书、钉钉</td><td>钉钉、企业微信</td></tr>
-            <tr class="grp"><td colspan="4">协作与治理</td></tr>
-            <tr><td>手机伴侣</td><td colspan="3"><a class="link" href={href('/mobile/#platforms')}>查看各平台状态与试用资格</a></td></tr>
-            <tr><td>系统接入（MES / SCADA / ERP）</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
-            <tr><td>权限、审批、审计</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>知识库与溯源检索</td><td class="yes">✓</td><td class="yes">✓</td><td>全企业共享</td></tr>
+            <tr class="grp"><td colspan="4">模型与智能体</td></tr>
+            <tr><td>官方 AI 服务</td><td class="no">—</td><td>按积分</td><td>私有部署模型</td></tr>
+            <tr><td>自有与本机模型</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>智能体与日程</td><td>自有模型</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>消息通道</td><td class="no">—</td><td>微信、飞书、钉钉</td><td>钉钉、企业微信</td></tr>
+            <tr class="grp"><td colspan="4">协同与治理</td></tr>
+            <tr><td>手机伴侣</td><td colspan="3"><a class="link" href={href('/mobile/#platforms')}>查看各平台支持状态</a></td></tr>
+            <tr><td>工业系统接入（MES / SCADA / ERP）</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>多级权限、审批与审计</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
           </tbody>
         </table>
       </div>
@@ -154,17 +151,17 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
 
   <div class="wrap" id="tab-ent" hidden>
     <div class="plan hl" style="max-width:760px;margin:0 auto;padding:40px">
-      <div class="nm">格物企业版</div>
-      <div class="amt" style="font-size:36px">按项目报价</div>
+      <div class="nm">IAI 智能工厂中枢（企业版）</div>
+      <div class="amt" style="font-size:36px">按项目定制</div>
       <ul style="display:grid;grid-template-columns:1fr 1fr;gap:10px 24px">
-        <li><span><Icon name="check" size={15} /></span>内网私有化部署</li>
-        <li><span><Icon name="check" size={15} /></span>MES / SCADA / ERP 接入</li>
-        <li><span><Icon name="check" size={15} /></span>全厂统一本体</li>
-        <li><span><Icon name="check" size={15} /></span>钉钉、企业微信</li>
-        <li><span><Icon name="check" size={15} /></span>权限、审批、审计</li>
-        <li><span><Icon name="check" size={15} /></span>本机模型（vLLM / Ollama）</li>
+        <li><span><Icon name="check" size={15} /></span>企业内网私有化部署</li>
+        <li><span><Icon name="check" size={15} /></span>MES / SCADA / ERP 系统接入</li>
+        <li><span><Icon name="check" size={15} /></span>全厂统一权威本体</li>
+        <li><span><Icon name="check" size={15} /></span>钉钉与企业微信集成</li>
+        <li><span><Icon name="check" size={15} /></span>分级权限、审批与执行审计</li>
+        <li><span><Icon name="check" size={15} /></span>纯内网模型（vLLM / Ollama）</li>
       </ul>
-      <p class="muted" style="font-size:14px">报价随接入范围、部署形态与交付清单确定。</p>
+      <p class="muted" style="font-size:14px">依据接入系统范围、部署规模与交付清单评估报价。</p>
       <a class="btn btn-primary" style="width:fit-content;margin-top:20px" href={href('/enterprise/#contact')}>查看企业咨询方式</a>
     </div>
   </div>
@@ -173,17 +170,15 @@ const creditsBaseHref = accountHref('account', '?plan=credits&packs=');
     <div class="wrap faq">
       <h2>常见问题</h2>
       <div>
-        <details open><summary>不买会员还能用吗？</summary><p>能。本机的浏览、编辑、检索、备份和导出都不依赖会员，也可以接自己的模型，用它跑智能体与日程。</p></details>
-        <details><summary>小秘书每天记录要花钱吗？</summary><p>不花。记录、曲线、提醒和小结都在本机算。和 AI 聊天时才用到模型：用官方 AI 扣积分，用自己的模型不扣。</p></details>
-        <details><summary>积分怎么扣？</summary><p>第一次用官方 AI 时确认一次额度，默认 30 积分，按实际用量扣减；空闲 15 分钟或手动结束后退回没用完的部分。</p></details>
-        <details><summary>会员到期后资料会怎样？</summary><p>资料都在你的电脑上，不受影响。</p></details>
-        <details><summary>支持哪些支付方式？</summary><p>通过格物账号中心在线支付，支持支付宝等已开通渠道。所有会员均不自动续费。</p></details>
-        <details><summary>购买后可以退款吗？</summary><p>未使用的整笔订单在有效期内可按原渠道申请退款。售后问题请联系 <a class="link" style="display:inline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>。</p></details>
-        <details><summary>现在能购买吗？</summary><p>{paymentsOpen ? '可以。点击上方按钮前往格物账号中心登录并选择支付宝完成下单。' : '还不能。页面上的金额和积分是示例，注册与购买开放时以正式价格为准。'}</p></details>
+        <details open><summary>不开通会员也能完整使用吗？</summary><p>可以。本地记录、项目管理、检索、备份、导出以及接入自有或本机模型均免费开放。</p></details>
+        <details><summary>积分会超额自动扣费吗？</summary><p>不会。首次调用官方 AI 时确认额度（默认 30 积分），按实际用量扣减，未用完部分在会话结束后自动退回。</p></details>
+        <details><summary>会员到期后，本地数据会受影响吗？</summary><p>不会。你的文件、记录与本体均保存在本地电脑中，随时可浏览或导出。</p></details>
+        <details><summary>支持哪些支付方式？能否退款？</summary><p>通过格物账号中心支持支付宝在线支付，所有方案均不自动续费。未使用的整笔订单在有效期内可原渠道申请退款，售后请联系 <a class="link" style="display:inline" href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>。</p></details>
+        <details><summary>现在可以直接购买吗？</summary><p>{paymentsOpen ? '可以。点击页面上方按钮前往格物账号中心完成下单。' : '当前页面金额与积分为示例，正式开放购买时以账号中心价格为准。'}</p></details>
       </div>
     </div>
   </section>
-  <RoomEnd title="先免费用起来。"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a><a class="btn btn-lg" href={href('/egress/')}>完整出网清单</a></RoomEnd>
+  <RoomEnd title="先装上免费版，随时按需升级"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a><a class="btn btn-lg" href={href('/egress/')}>查看出网清单</a></RoomEnd>
 </main>
 <script is:inline>
 (function () {

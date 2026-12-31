@@ -8,51 +8,51 @@ import ProjectExplorer from '../components/ProjectExplorer.astro';
 import { desktopCta } from '../data/status';
 const cta = await desktopCta();
 ---
-<Base title="工作方式" description="从目标与专业包开始，组织知识、配置智能体，把决策交给具体任务，再将结果带回项目。" page="how" room="theme">
+<Base title="工作方式" description="先定目标与领域结构，再引入资料与智能体分工；让每一次分析都有出处，每一轮成果沉淀回项目。" page="how" room="theme">
 <main>
   <RoomTop>
-    <h1><span>从一个目标，</span><span>到一套能开展工作的体系</span></h1>
-    <p class="lede">用专业包确定领域结构，加入自己的资料，配置智能体分工。每次任务围绕目标展开，结果再回到项目里。</p>
+    <h1><span>先定目标与结构，</span><span>再让 AI 围绕证据工作</span></h1>
+    <p class="lede">以起步包厘清领域对象，接入你的本地资料，为智能体划清职责与边界。每轮任务交付可追溯的结果，并持续沉淀回项目。</p>
   </RoomTop>
   <section class="wrap setup">
-    <div class="sec-head"><h2>先搭起你的领域，再开展具体任务。</h2></div>
+    <div class="sec-head"><h2>三步建立可持续运转的项目</h2></div>
     <ol class="gd-steps">
-      <li><h3>明确目标，选专业包</h3><p>你要经营公司、开展研发，还是管理设备？选择合适的起步包，检查领域对象与规则。</p></li>
-      <li><h3>加入资料，安排分工</h3><p>把记录、规范和数据放进项目。检查每个智能体的职责、可用资料与技能，再启用。</p></li>
-      <li><h3>开展任务，带回结果</h3><p>让智能体按职责开展工作。确认需要你判断的事项，记录任务结果，供下一次使用。</p></li>
+      <li><h3>确定目标与本体</h3><p>围绕经营、研发或现场运维选择起步包，明确核心对象、属性与业务规则。</p></li>
+      <li><h3>接入资料与分工</h3><p>关联本地文件与数据，检查每位智能体的职责范围、可读资料与技能权限。</p></li>
+      <li><h3>推进任务与沉淀</h3><p>由智能体汇总证据并起草方案，关键决策与写入由你确认，成果自动归档复用。</p></li>
     </ol>
   </section>
   <DecisionStory />
   <ProjectExplorer />
   <section class="wrap duties" id="boundaries">
-    <div class="sec-head"><h2>智能体做哪些，哪些要等你定。</h2><p class="sub">每个智能体有明确的职责、可用资料和技能。边界写在前面，用起来才放心。</p></div>
+    <div class="sec-head"><h2>清晰的权责边界</h2><p class="sub">先划定智能体能做什么、必须征求什么、严禁越界什么，长期协作才可控。</p></div>
     <div class="gd-cols three">
-      <div><h3>直接做</h3><ul><li>按职责读取项目里的资料</li><li>对照规范与目标，核对记录</li><li>整理成带出处的草稿与清单</li><li>汇总待办，列出待确认事项</li></ul></div>
-      <div><h3>先等你确认</h3><ul><li>会改动文件或对象的操作</li><li>AI 起草的本体条目，逐条采纳后才生效</li><li>需要判断的事项，例如缺测、冲突和日期</li></ul></div>
-      <div><h3>不做</h3><ul><li>没查到的内容不写成事实，也不把缺测写成达标</li><li>不替你发送、提交或批准</li><li>出网内容以清单为准，不在清单之外发送</li></ul></div>
+      <div><h3>自动执行</h3><ul><li>按职责读取项目授权资料</li><li>对照规范与目标核查记录</li><li>生成带原文出处的草稿与清单</li><li>汇总进展并标出待确认项</li></ul></div>
+      <div><h3>须经你确认</h3><ul><li>修改本地文件或核心对象</li><li>采纳 AI 起草的新增本体条目</li><li>处理缺测、数值冲突与排期变更</li></ul></div>
+      <div><h3>严格禁止</h3><ul><li>编造未查到的事实或隐瞒缺测项</li><li>未经确认对外发送、提交或批准</li><li>越过出网清单向外部发送数据</li></ul></div>
     </div>
   </section>
   <section class="wrap contrast" id="before-after">
-    <div class="sec-head"><h2>同一件事，做法有什么不同。</h2></div>
+    <div class="sec-head"><h2>同样的工作，交付方式的差别</h2></div>
     <div class="table-scroll">
       <table class="ba">
-        <thead><tr><th scope="col">事情</th><th scope="col">手工做</th><th scope="col">在格物项目里</th></tr></thead>
+        <thead><tr><th scope="col">任务</th><th scope="col">传统手工处理</th><th scope="col">在格物项目中</th></tr></thead>
         <tbody>
-          <tr><th scope="row">写周报</th><td>翻任务表和会议纪要，自己对日期</td><td>按周报要求整理进展，注明出处，冲突和未确认事项单列</td></tr>
-          <tr><th scope="row">检查实验数据</th><td>逐批比对记录与目标</td><td>把配方与批次对应起来，缺测指标单独列出，由研发人员定下一轮</td></tr>
-          <tr><th scope="row">审查专利参数</th><td>在方案和规范之间来回翻页</td><td>逐条对照参数与规范，列出一致、冲突和缺少依据的内容，审阅人定稿</td></tr>
-          <tr><th scope="row">安排泵站检查</th><td>查维护记录和巡检表</td><td>结合保养周期汇总到期项目与待复查异常，站长安排派工</td></tr>
+          <tr><th scope="row">撰写周报</th><td>翻找任务表与会议纪要，手工核对日期</td><td>按规范自动汇总进展并附出处，冲突与待确认项单独列出</td></tr>
+          <tr><th scope="row">核查实验数据</th><td>逐批人工比对检测记录与目标指标</td><td>自动关联配方与实验批次，标出缺测项供研发决策</td></tr>
+          <tr><th scope="row">审查专利参数</th><td>在技术方案与标准规范间反复翻查</td><td>逐条比对参数与规范，区分一致、冲突与缺据项由审阅人定稿</td></tr>
+          <tr><th scope="row">安排泵站维护</th><td>逐份查阅保养周期与历史巡检记录</td><td>按周期自动汇总到期任务与待复查异常，由负责人确认派工</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="example-foot">示例资料是合成的，说明任务的开展方式，不是实时运行结果。</p>
+    <p class="example-foot">以上案例采用合成示例数据，用于展示项目协作流程。</p>
   </section>
   <section class="wrap working-notes">
-    <div><h2>这次查清的，下次接着用。</h2><p>资料可整理成有出处的 Wiki，已确认的方法可以复用。新问题暴露出的缺口，由 AI 提议，你决定是否采纳。</p></div>
-    <div><h3>资料与本体留在本机</h3><p>使用官方 AI、云端识别或聊天通道时，按出网清单说明发送内容。</p><a class="link" href={href('/egress/')}>查看完整出网清单</a></div>
+    <div><h2>每一次查证，都在为下一次提速</h2><p>已确认的结论沉淀为带出处的知识百科，跑通的方法可打包复用。新任务暴露出的结构缺口，由 AI 提议补充，经你采纳后生效。</p></div>
+    <div><h3>数据留在本机</h3><p>原件与本体保存在你的电脑上；调用官方 AI、云端识别或外部通道时，严格按出网清单传输。</p><a class="link" href={href('/egress/')}>查看完整出网清单</a></div>
   </section>
-  <RoomEnd title="从你眼前的一件事开始。">
-    <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a><a class="btn btn-lg" href={href('/packs/')}>看看起步包</a>
+  <RoomEnd title="从你手头最重要的一件事开始">
+    <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a><a class="btn btn-lg" href={href('/packs/')}>浏览领域工坊</a>
   </RoomEnd>
 </main>
 <style>

@@ -1,9 +1,33 @@
-/* 首页独有的部分：一天三幕、换小秘书、设置窗口。共用的房间在 room.css。 */
-/* 一天三幕 */
+/* 首页独有的部分：核心支柱、一天三幕、应用切换、专业项目与本地可控。共用的房间在 room.css。 */
+.gd-kicker{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--primary);margin-bottom:10px}
+.gd-eyebrow{display:inline-flex;align-items:center;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--panel) 72%,transparent);border:1px solid color-mix(in srgb,var(--line-strong) 75%,transparent);font-size:13px;font-weight:500;color:var(--on-wall-2);margin-bottom:20px;backdrop-filter:blur(8px)}
+.gd-head .gd-sub{max-width:40em;margin:20px auto 0;color:var(--on-wall-2);font-size:clamp(16px,1.35vw,19px);line-height:1.68;text-wrap:balance}
+.gd-head .gd-sub>span{display:inline-block}
+html[lang="en"] .gd-head .gd-sub>span{display:inline}
+.gd-meta{margin-top:16px;font-size:13px;color:var(--on-wall-2);opacity:.78}
+
+.gd-sec-hd{max-width:860px}
+.gd-sec-hd.center{margin:0 auto;text-align:center}
+.gd-sec-hd p:not(.gd-kicker){max-width:42em;margin-top:14px;color:var(--muted);font-size:clamp(16px,1.35vw,18px);line-height:1.68}
+.gd-sec-hd.center p:not(.gd-kicker){margin-left:auto;margin-right:auto}
+
+/* 核心支柱：2×2 架构卡片 */
+.gd-pillars{padding-top:clamp(88px,10vw,144px)}
+.gd-pillar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(32px,4vw,48px)}
+.gd-pillar{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 32px;transition:border-color .2s,box-shadow .2s}
+.gd-pillar:hover{border-color:var(--line-strong);box-shadow:0 8px 28px -14px rgba(16,24,40,.12)}
+.gd-pillar-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.gd-pillar-top .ic{margin-bottom:0}
+.gd-pillar-tag{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.gd-pillar h3{font-size:21px;letter-spacing:-.02em}
+.gd-pillar p{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.72}
+.gd-pillar-note{margin-top:14px;align-self:flex-start;display:inline-flex;padding:3px 10px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+/* 一天三幕（紧凑节奏：270vh） */
 .gd-day{--u:min(100px,7.6vw,10.6vh);position:relative}
-.gd-lead{padding-top:clamp(88px,11vw,160px);padding-bottom:clamp(64px,7vw,104px);text-align:center}
-.gd-lead p{margin-top:16px;color:var(--muted);font-size:clamp(17px,1.5vw,21px)}
-.live .gd-long{height:430vh}
+.gd-lead{padding-top:clamp(88px,10vw,148px);padding-bottom:clamp(48px,6vw,84px);text-align:center}
+.gd-lead p:not(.gd-kicker){margin-top:14px;color:var(--muted);font-size:clamp(16px,1.4vw,19px)}
+.live .gd-long{height:270vh}
 .gd-stage{position:relative;min-height:calc(var(--u)*9.4);overflow:hidden;isolation:isolate}
 .live .gd-stage{position:sticky;top:0;height:100vh;height:100svh}
 .s1{background-image:url(../assets/room/day.webp)}
@@ -15,55 +39,60 @@
 .gd-acts li+li{margin-top:40px}
 .live .gd-acts{display:grid;align-items:end}
 .live .gd-acts li{grid-area:1/1;margin:0;opacity:0;transform:translateY(20px);transition:opacity .35s,transform .35s}
-.live .gd-acts li.on{opacity:1;transform:none;transition:opacity .7s .35s,transform .9s .35s cubic-bezier(.2,.7,.2,1)}
-.gd-acts time{display:block;font-size:calc(var(--u)*1.18);font-weight:400;line-height:1;letter-spacing:-.05em}
-.gd-acts h3{margin-top:calc(var(--u)*.3);font-size:calc(var(--u)*.38);letter-spacing:-.03em}
-.gd-acts p{margin-top:12px;font-size:17px;line-height:1.7;color:var(--on-wall-2)}
+.live .gd-acts li.on{opacity:1;transform:none;transition:opacity .7s .25s,transform .85s .25s cubic-bezier(.2,.7,.2,1)}
+.gd-acts time{display:block;font-size:calc(var(--u)*1.12);font-weight:400;line-height:1;letter-spacing:-.05em}
+.gd-acts h3{margin-top:calc(var(--u)*.28);font-size:calc(var(--u)*.36);letter-spacing:-.03em}
+.gd-acts p{margin-top:12px;font-size:16px;line-height:1.7;color:var(--on-wall-2)}
 .gd-acts li:nth-child(3){color:#f3efe9}.gd-acts li:nth-child(3) p{color:#c9c2ba}
 .gd-day .gd-desk{position:absolute;left:50%;bottom:calc(var(--u)*2.32);width:0}
 .gd-day .gd-win{position:absolute;left:calc(var(--u)*-.4);bottom:0;width:calc(var(--u)*6.6);height:calc(var(--u)*6.08);transition:background .9s}
 .gd-day .ui{zoom:1.36}
 .gd-day .gd-guide{left:calc(var(--u)*-6.6)}
-/* 天黑以后界面也换成暗色，与 site.css 的暗色令牌一致 */
 .gd-day[data-act="3"] .gd-win{--panel:#1a1a1d;--panel-2:#28282c;--chrome:#0b0b0c;--ink:#ececee;--ink-soft:#cfcfd3;--muted:#9a9aa1;--faint:#6b6b72;--line:#2c2c31;--line-soft:rgba(255,255,255,.06);--line-strong:#3c3c42;--primary:#3b82f6;--row-active:rgba(59,130,246,.16);color-scheme:dark;
   box-shadow:0 0 0 1px rgba(255,255,255,.08),0 calc(var(--u)*.3) calc(var(--u)*.9) calc(var(--u)*-.2) rgba(0,0,0,.6)}
 [data-act="3"] .gd-win::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 
-/* 没有脚本时：三段文字并排在上，窗口在下 */
 .gd-day:not(.live) .gd-stage{padding-bottom:calc(var(--u)*8.9)}
 .gd-day:not(.live) .gd-acts{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;width:auto;max-width:1136px;margin:0 auto;padding:64px 16px 56px}
 .gd-day:not(.live) .gd-acts li{margin:0;color:var(--on-wall)}
 .gd-day:not(.live) .gd-acts p{margin:12px 0 0;color:var(--on-wall)}
 
-/* 你说了算 */
-.gd-own{margin-top:clamp(96px,12vw,168px);background:var(--bg-2)}
-.gd-own .wrap{display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:clamp(40px,7vw,104px);align-items:center;padding-top:clamp(72px,8vw,112px);padding-bottom:clamp(72px,8vw,112px)}
-.gd-words>p{margin-top:16px;color:var(--muted);font-size:17px}
-.gd-own dl{margin:40px 0 0}
-.gd-own dl div{padding:22px 0;border-top:1px solid var(--line-strong)}
-.gd-own dt{font-size:19px;font-weight:600;letter-spacing:-.01em}
-.gd-own dd{margin:6px 0 0;color:var(--muted);font-size:16px}
+/* 应用切换脚部 */
+.gd-more-foot{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px;text-align:center}
+.gd-more-foot .gd-note{margin-top:0;font-size:13px;color:var(--faint)}
+
+/* 专业项目 */
+.gd-pro{padding-top:clamp(96px,11vw,156px)}
+.gd-pro-visual{margin-top:clamp(28px,4vw,44px);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-win)}
+.gd-pro-visual img{display:block;width:100%;height:auto}
+.gd-pro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:clamp(28px,4vw,44px)}
+.gd-pro-item{padding-top:20px;border-top:1px solid var(--line-strong)}
+.gd-pro-item h3{font-size:18px;letter-spacing:-.015em}
+.gd-pro-item p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.68}
+.gd-pro-links{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+
+/* 本地优先与边界 */
+.gd-own{margin-top:clamp(96px,11vw,156px);background:var(--bg-2)}
+.gd-own .wrap{display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:clamp(40px,7vw,96px);align-items:center;padding-top:clamp(72px,8vw,112px);padding-bottom:clamp(72px,8vw,112px)}
+.gd-words>p:not(.gd-kicker){margin-top:14px;color:var(--muted);font-size:17px;line-height:1.68}
+.gd-own dl{margin:32px 0 0}
+.gd-own dl div{padding:20px 0;border-top:1px solid var(--line-strong)}
+.gd-own dt{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.gd-own dd{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.68}
+.gd-own-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
 .gd-set{--shadow-modal:0 0 0 1px rgba(16,24,40,.08),0 32px 72px -24px rgba(23,28,56,.34)}
 .gd-set .ui{height:auto;zoom:.9}
 
-.gd-local{padding-top:clamp(96px,12vw,168px)}
-.gd-local h2{text-align:center}
-/* 专业用法 */
-.gd-pro{padding-top:clamp(96px,12vw,168px)}
-.gd-pro img{display:block;width:100%;height:auto;border-radius:20px}
-.gd-pro div{display:grid;grid-template-columns:1fr auto;gap:8px 40px;align-items:end;margin-top:28px}
-.gd-pro p{grid-row:2;color:var(--muted);font-size:17px}
-.gd-pro h2{font-size:clamp(26px,3vw,38px)}
-
-.gd-news{padding-top:clamp(80px,9vw,128px)}
-.gd-news-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+/* 本体动态与 FAQ */
+.gd-news{padding-top:clamp(84px,9vw,132px)}
+.gd-news-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .gd-news h2,.gd-faq h2{font-size:clamp(26px,3vw,38px)}
 .gd-news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px}
 .gd-news-list a{padding-top:20px;border-top:1px solid var(--line-strong)}
 .gd-news-list h3{font-size:18px;line-height:1.5;transition:color .2s}
 .gd-news-list a:hover h3{color:var(--primary)}
-.gd-news-list p{margin-top:8px;color:var(--muted);font-size:15px}
-.gd-faq{padding-top:clamp(80px,9vw,128px)}
+.gd-news-list p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.65}
+.gd-faq{padding-top:clamp(84px,9vw,132px)}
 
 @media (max-width:1080px){
   .gd-hero .wide{zoom:.72}
@@ -71,12 +100,12 @@
   .gd-set{max-width:540px}
 }
 @media (max-width:760px){
-  .gd-local h2{text-align:left}
-  .gd-news-list{grid-template-columns:1fr}
-  .gd-pro div{grid-template-columns:1fr}.gd-pro p{grid-row:auto}.gd-pro img{height:240px;object-fit:cover;border-radius:14px}
+  .gd-pillar-grid,.gd-pro-grid,.gd-news-list{grid-template-columns:1fr}
+  .gd-sec-hd.center{text-align:left}
+  .gd-more-foot{align-items:flex-start;text-align:left}
+  .gd-pro-visual img{height:240px;object-fit:cover}
   .gd-set .ui{zoom:.86}
 }
-/* 竖屏：字在上，窗口在下 */
 @media (max-width:760px),(orientation:portrait) and (max-width:1100px){
   .gd-day{--u:min(calc((100vw - 32px)/6.6),8.2svh)}
   .gd-acts{left:16px;right:16px;bottom:auto;top:76px;width:auto}

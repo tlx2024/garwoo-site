@@ -8,80 +8,80 @@ import { ENDPOINTS, accountHref } from '../lib/target';
 const features = [
   {
     icon: 'users',
-    title: '账号与安全',
-    desc: '桌面端通过浏览器授权。网页端可用的登录方式以格物账号中心为准。',
+    title: '账号与登录授权',
+    desc: '桌面客户端通过浏览器安全授权登录，网页端支持的登录方式以格物账号中心为准。',
   },
   {
     icon: 'desktop',
     title: '设备授权管理',
-    desc: '查看已绑定的电脑，支持解绑单个设备或吊销其他会话。手机与小程序设备随各自版本开放后加入。',
+    desc: '集中查看已绑定设备，随时解除单台设备授权或吊销其他登录会话。',
   },
   {
     icon: 'cpu',
-    title: '官方 AI 额度与订单',
-    desc: '透明管理官方 AI 积分与会员订单。支持通过支付宝在线结算，不自动续费；离线与自带模型不消耗积分。',
+    title: '会员、积分与订单',
+    desc: '清晰查看官方 AI 积分余额与历史订单，支持支付宝在线购买，不自动续费。',
   },
   {
     icon: 'shield',
-    title: '隐私权与数据导出',
-    desc: '资料与知识库留在本机。支持随时申请一键打包导出全部云端账号数据或提交注销。',
+    title: '隐私与账号数据导出',
+    desc: '项目资料与知识库留在本机；云端账号信息支持随时申请打包导出或注销。',
   },
 ];
 ---
 
 <Base
   title="账号中心"
-  description="格物个人账号管理：登录、设备授权、官方 AI 积分与隐私数据导出。"
+  description="格物个人账号管理：设备授权、官方 AI 积分订单与云端账号数据导出。"
   page="account"
 >
   <main class="page-body">
-    <div class="wrap" style="padding-top:48px;padding-bottom:64px;max-width:960px">
+    <div class="wrap" style="padding-top:56px;padding-bottom:72px;max-width:960px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
         <div>
-          <span class="pill" style="margin-bottom:12px">格物个人账号</span>
-          <h1 style="font-size:36px;font-weight:700;letter-spacing:-0.02em;margin-top:8px">账号管理与设备中心</h1>
-          <p class="muted" style="font-size:16px;line-height:1.6;margin-top:12px;max-width:640px">
-            一个账号，管理你的桌面客户端、手机伴侣与官方 AI 积分。资料与知识库留在你的电脑。账号身份、设备授权和积分流水由云端服务管理。
+          <span class="tag blue">格物账号</span>
+          <h1 style="font-size:clamp(30px,3.6vw,40px);font-weight:700;letter-spacing:-0.025em;margin-top:12px">账号与设备管理</h1>
+          <p class="muted" style="font-size:16px;line-height:1.68;margin-top:12px;max-width:600px">
+            统一管理桌面端授权、手机伴侣配对与官方 AI 积分。你的文件与知识库始终保存在本地电脑。
           </p>
         </div>
-        <div style="width:96px;height:96px">
-          <Mascot size={96} />
+        <div style="width:88px;height:88px">
+          <Mascot size={88} />
         </div>
       </div>
 
-      <div class="card" style="margin-top:36px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div class="card" style="margin-top:36px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
         <div>
-          <h2 style="font-size:20px;font-weight:600">快速进入账号中心</h2>
+          <h2 style="font-size:20px;font-weight:600">前往格物账号中心</h2>
           <p class="muted" style="margin-top:6px;font-size:14px">
-            {ENDPOINTS.account ? '云端账号服务已连通，点击前往格物账号中心完成登录或管理设备。' : '支持在个人版客户端中直接授权登录，或前往网页端管理你的个人账号。'}
+            {ENDPOINTS.account ? '前往网页端完成登录、管理已授权设备或开通官方 AI 会员。' : '可在桌面客户端中授权登录，或在网页端管理个人账号与设备。'}
           </p>
         </div>
         {ENDPOINTS.account && <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn btn-primary" href={accountHref('login')}>前往登录</a>
-          <a class="btn" href={accountHref('account')}>管理我的设备与积分</a>
+          <a class="btn btn-primary" href={accountHref('login')}>登录账号</a>
+          <a class="btn" href={accountHref('account')}>管理设备与积分</a>
         </div>}
       </div>
 
-      <div class="grid g2" style="margin-top:32px">
+      <div class="grid g2" style="margin-top:28px">
         {features.map((f) => (
-          <div class="card" style="padding:24px">
+          <div class="card" style="padding:26px">
             <div class="ic" style="margin-bottom:14px"><Icon name={f.icon} size={20} /></div>
             <h3 style="font-size:17px;font-weight:600">{f.title}</h3>
-            <p class="muted" style="margin-top:8px;font-size:14px;line-height:1.6">{f.desc}</p>
+            <p class="muted" style="margin-top:8px;font-size:14px;line-height:1.65">{f.desc}</p>
           </div>
         ))}
       </div>
 
-      <div class="card" style="margin-top:32px;padding:24px;background:var(--panel-2)">
+      <div class="card" style="margin-top:28px;padding:24px;background:var(--panel-2)">
         <h3 style="font-size:15px;font-weight:600">多端登录说明</h3>
-        <ul style="margin-top:12px;padding-left:20px;font-size:14px;line-height:1.8;color:var(--ink-soft)">
-          <li><strong>桌面端</strong>：在应用设置中点击“登录官网账号”，将自动唤起浏览器完成设备授权并回传凭据。</li>
-          <li><strong>手机伴侣</strong>：浏览器入口面向获准账号，其他平台的状态见<a href={href('/mobile/#platforms')}>手机伴侣</a>。</li>
+        <ul style="margin-top:10px;padding-left:20px;font-size:14px;line-height:1.8;color:var(--ink-soft)">
+          <li><strong>桌面端</strong>：在应用设置中点击登录，自动唤起浏览器完成设备授权。</li>
+          <li><strong>手机伴侣</strong>：支持 Android 安装包与浏览器入口，各端状态见<a class="link" style="display:inline" href={href('/mobile/#platforms')}>手机伴侣</a>。</li>
         </ul>
       </div>
 
       <div style="margin-top:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
-        <a class="muted" href={href('/download/')}>← 返回下载页面</a>
+        <a class="muted" href={href('/download/')}>← 返回下载页</a>
         <a class="muted" href={href('/egress/')}>查看出网清单 →</a>
       </div>
     </div>

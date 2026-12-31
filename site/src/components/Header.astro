@@ -15,14 +15,13 @@ const copy = t('zh');
 const cta = await desktopCta();
 const cur = (p: string) => (page === p ? 'page' : undefined);
 const products = [
-  { icon: 'desktop', label: copy.desktop, to: '/desktop/' },
-  { icon: 'phone', label: copy.mobile, to: '/mobile/' },
-  { icon: 'wechat', label: copy.wechat, to: '/mobile/#weapp' },
-  { icon: 'grid', label: copy.packs, to: '/packs/' },
+  { icon: 'desktop', label: copy.desktop, desc: '沉淀、调度与应用一体运行', to: '/desktop/' },
+  { icon: 'graph', label: copy.pro, desc: '本体知识图谱与智能体协作', to: '/pro/' },
+  { icon: 'phone', label: copy.mobile, desc: '随时查看进展与确认写入', to: '/mobile/' },
+  { icon: 'boxes', label: copy.how, desc: '从目标到可追溯的结果', to: '/how/' },
 ];
 const links = [
   { page: 'packs', label: copy.packs, to: '/packs/' },
-  { page: 'pro', label: copy.pro, to: '/pro/' },
   { page: 'pricing', label: copy.pricing, to: '/pricing/' },
   { page: 'enterprise', label: copy.enterprise, to: '/enterprise/' },
   { page: 'insights', label: copy.insights, to: '/insights/', zhOnly: true },
@@ -40,7 +39,10 @@ const links = [
         <button aria-expanded="false" aria-controls="product-links">{copy.products}<svg class="caret" viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></button>
         <div class="mega" id="product-links">
           {products.map((p) => (
-            <a href={href(p.to)}><span class="mi"><Icon name={p.icon} /></span><b>{p.label}</b></a>
+            <a href={href(p.to)}>
+              <span class="mi"><Icon name={p.icon} size={17} /></span>
+              <span class="mt"><b>{p.label}</b><small>{p.desc}</small></span>
+            </a>
           ))}
         </div>
       </li>
@@ -65,11 +67,17 @@ const links = [
 <style>
   #product-links[hidden] { display: none; }
   .compact-action { display: none; }
+  .mega { width: 520px; padding: 8px; gap: 4px; }
+  .mega a { align-items: flex-start; padding: 12px; border-radius: 8px; }
+  .mega .mt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mega b { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .mega small { font-size: 12px; color: var(--muted); line-height: 1.45; }
   @media (min-width: 1101px) {
     .has-mega.open::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
   }
   @media (max-width: 1100px) {
     #site-menu { max-height: calc(100dvh - 100px); overflow-y: auto; }
+    .mega { width: auto; }
   }
   .lang-switch, .menu > li > a, .menu > li > button { white-space: nowrap; }
   @media (max-width: 1200px) { .nav { gap: 14px; } .menu > li > a, .menu > li > button { padding: 0 8px; } }

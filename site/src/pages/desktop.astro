@@ -8,48 +8,49 @@ import { desktopCta } from '../data/status';
 const cta = await desktopCta();
 const mac = cta.macos.manifest;
 const places = [
-  { id: 'project-workflow', ui: 'desk-contract', title: '开一个项目', line: '选一个文件夹。查资料、核对出处、委派智能体都在里面。', to: '/docs/first-project/', link: '按步骤走一遍' },
-  { id: 'secretary', ui: 'desk-market', title: '开一个小秘书', line: '减重、备考、记账。每天记一句，它存好、画出来，每周整理成小结。', to: '/packs/#secretaries', link: '看六个模板' },
-  { id: 'personal-assistant', ui: 'desk-assistant', title: '交给个人助理', line: '跨项目的事说一声。需要你确认的，集中放在一处。', to: '/how/', link: '看工作方式' },
+  { id: 'project-workflow', ui: 'desk-contract', title: '专业项目', line: '关联本地文件夹，把资料沉成本体与图谱，查证与出处核对在同一处完成。', to: '/docs/first-project/', link: '阅读快速开始' },
+  { id: 'personal-assistant', ui: 'desk-assistant', title: '个人助理', line: '统一调度项目智能体与本机外部 AI，跨项目统筹日程与写入审批。', to: '/how/', link: '了解工作方式' },
+  { id: 'secretary', ui: 'desk-market', title: '专属应用', line: '结合个人本体起草或改版专属界面，日常记录自动生成曲线与复盘。', to: '/packs/#secretaries', link: '进入领域工坊' },
 ];
 const steps = [
-  ['选要用的资料', '关联电脑上的文件夹，在「文件」查看原件，把需要查证的条目收进「资料库」。'],
-  ['提问并核对出处', '在项目对话里提问，从回答打开资料版本。也可以带着当前项目范围查看对象、知识百科、图谱，打开应用里的看板和现场。'],
-  ['委派后回看结果', '把补测清单交给项目智能体。需要写入时先确认，完成后从项目历史查看回写和对话纪要。'],
+  ['关联本地资料', '接入电脑上的原始文件夹，挑选需要沉淀的条目收进项目资料库。'],
+  ['查证并核对出处', '在当前项目范围内提问，回答直链原文与版本，并可展开对象、知识百科、图谱与看板。'],
+  ['委派并审阅回写', '把整理或核查清单交给项目智能体。涉及写入先经你确认，完成后保留完整纪要。'],
 ];
 const more = [
-  ['装好还能接着改', '用着不合适，在应用里或对话里说一句，它先列出会改什么，确认后才换版，历史记录不断。'],
-  ['从现场开始', '不必先配复杂结构：摆好设备、标定底图或导入三维页面，把现场和点检放进同一个应用。'],
-  ['从资料找到依据', '把要用的文件收进项目资料库。打开回答的引用，核对原文和版本。'],
-  ['从资料里长出本体', 'AI 从字段表提出类型和关系，你点采纳才生效。'],
-  ['一句话建智能体', '说清楚它负责什么、什么时候交、哪些事不能替你定。'],
-  ['到点就办，结果回到对话', '成功、失败或跳过，都写回约定它的那条对话。'],
-  ['在现场里看见对象', '产线、工位和设备按本体摆开，智能体挂在对应工位上。'],
-  ['官方 AI，或你自己的模型', '用积分即开即用，也能接局域网或本机模型。设置里按月、按小秘书查看用量。'],
+  ['对话式持续改版', '应用装好后随时按需调整，改动逐项预览、确认生效，历史记录连续保留。'],
+  ['从现场平面开始', '按实际布局摆好设备、标定底图或导入三维视图，把现场状态与点检放进同一应用。'],
+  ['知识自动溯源', '收进资料库的文档按版本管理，打开任意引用即可对照原始段落。'],
+  ['从表格起草本体', '由 AI 从现有字段表提议对象类型与关系，逐条采纳后生效。'],
+  ['自然语言建智能体', '明确职责、交付时间与操作边界，即可配置专属项目智能体。'],
+  ['日程回写对话', '按约定时间自动执行，成功、跳过或异常均回写至原对话。'],
+  ['接入外部 AI 协作者', '新对话可直接选用本机已安装的外部 AI，私密资料按需授权，调用全程留痕。'],
+  ['灵活切换模型', '支持官方 AI 积分即开即用，也支持免费直连局域网或本机模型，用量按月清晰可查。'],
+  ['离线照常工作', '本地浏览、编辑、检索、统计与导出均不依赖网络连接。'],
 ];
 ---
-<Base title="桌面端" description="格物是装在你电脑上的个人秘书：开小秘书记一件事，在项目里整理资料、委派智能体，也能接你自己的 AI。" page="desktop" room="theme">
+<Base title="桌面端" description="个人系统的桌面中枢：本体图谱沉淀、个人助理调度、专属应用呈现与领域包复用，全部在你的电脑上协同运行。" page="desktop" room="theme">
 <main class="gd">
   <section class="gd-hero dusk" aria-labelledby="headline">
     <div class="gd-room" aria-hidden="true"><i class="a"></i></div>
     <div class="wrap gd-head">
-      <h1 id="headline">装在你电脑上的秘书</h1>
-      <p>资料和记录放在本机，可以接你自己的 AI。</p>
+      <h1 id="headline">个人系统的桌面中枢</h1>
+      <p>本体沉淀、助理调度、专属应用与领域包，全部在你的电脑上协同运行。</p>
       <div class="gd-cta">
         <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a>
-        <a class="btn btn-lg" href="#start">看它能做什么</a>
+        <a class="btn btn-lg" href="#start">了解核心能力</a>
       </div>
     </div>
     <div class="gd-desk">
       <img class="gd-guide mascot" src={href('/home/guide-brand-docked.webp')} width="768" height="768" alt="" />
       <div class="gd-win"><AppUi name="desk-files" /></div>
     </div>
-    <p class="gd-made">画面是格物个人版的真实界面，数据为虚构。</p>
+    <p class="gd-made">真实产品界面 · 演示数据</p>
   </section>
 
   <section class="wrap gd-more" id="start" aria-labelledby="start-heading">
-    <h2 id="start-heading">从哪里开始都行</h2>
-    <div class="gd-pick" role="tablist" aria-label="从哪里开始">
+    <h2 id="start-heading">三种方式，按场景切换</h2>
+    <div class="gd-pick" role="tablist" aria-label="切换桌面端使用方式">
       {places.map((p, i) => <button role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={p.id} id={`tab-${p.id}`} tabindex={i === 0 ? undefined : -1}>{p.title}</button>)}
     </div>
     {places.map((p, i) => (
@@ -61,38 +62,36 @@ const more = [
   </section>
 
   <section class="wrap gd-part" aria-labelledby="steps-heading">
-    <h2 id="steps-heading">在项目里把一件事做完</h2>
+    <h2 id="steps-heading">在项目里，把复杂工作做扎实</h2>
     <ol class="gd-steps">{steps.map(([title, body]) => <li><h3>{title}</h3><p>{body}</p></li>)}</ol>
   </section>
 
   <section class="wrap gd-part" aria-labelledby="more-heading">
-    <h2 id="more-heading">用久了，还能做这些</h2>
+    <h2 id="more-heading">为长期使用准备的底层能力</h2>
     <dl class="gd-list">
-      {more.map(([title, body]) => <div><dt>{title}</dt><dd>{body}</dd></div>)}
-      <div id="external-ai"><dt>请外部 AI 来项目里帮忙</dt><dd>新对话可以选用本机已安装的外部 AI，用你自己的账号。私密资料由你决定借不借，每次调用留有记录。</dd></div>
-      <div><dt>断了网也能用</dt><dd>浏览、编辑、检索和导出都在本机完成。</dd></div>
+      {more.map(([title, body], idx) => (
+        <div id={idx === 6 ? 'external-ai' : undefined}><dt>{title}</dt><dd>{body}</dd></div>
+      ))}
     </dl>
-    <p class="gd-note">可获取的版本和资格以下载页为准。</p>
   </section>
 
   <section class="gd-part gd-band" id="privacy" aria-labelledby="privacy-heading"><div class="wrap">
-    <h2 id="privacy-heading">什么会发出去，什么不会</h2>
+    <h2 id="privacy-heading">清晰的数据边界</h2>
     <div class="gd-cols three">
-      <div><h3>留在本机</h3><ul><li>知识库原件、本体与向量索引</li><li>Word、Excel、文字版 PDF 的解析</li><li>接本机模型时的全部请求</li></ul></div>
-      <div><h3>用官方 AI 时</h3><ul><li>提问与命中的原文片段，转发后不落盘、不训练</li><li>额度确认，不含正文</li><li>扫描页图，报价确认后逐页发送</li><li>版本心跳，可在账号页关闭</li></ul></div>
-      <div><h3>你接入后才发生</h3><ul><li>微信、飞书、钉钉通道里的提问与回复</li><li>手机伴侣的端到端加密中继</li><li>你点击确认后上传的诊断包</li></ul></div>
+      <div><h3>留在本机</h3><ul><li>知识库原件、本体与向量索引</li><li>Word、Excel 与文字版 PDF 解析</li><li>接入本机模型时的全部请求</li></ul></div>
+      <div><h3>使用官方 AI 时</h3><ul><li>提问与命中片段，转发后不落盘、不训练</li><li>额度核验请求，不含正文内容</li><li>扫描页云端识别，报价确认后逐页发送</li><li>版本心跳检查，可在设置中关闭</li></ul></div>
+      <div><h3>主动接入后发生</h3><ul><li>微信、飞书与钉钉通道的问答消息</li><li>手机伴侣的端到端加密中继</li><li>由你手动确认上传的诊断包</li></ul></div>
     </div>
-    <a class="link" href={href('/egress/')}>完整出网清单</a>
+    <a class="link" href={href('/egress/')}>查看完整出网清单</a>
   </div></section>
 
-  <RoomEnd title="装上格物，嘎呜开工。">
-    <p slot="note"><span>Windows 10 / 11</span>　<span>{!mac ? 'Mac 规划中' : mac.alternates?.length ? 'Apple 芯片和 Intel Mac' : mac.arch === 'arm64' ? 'Apple 芯片 Mac' : 'Intel Mac'}</span></p>
+  <RoomEnd title="在你的电脑上，开始第一个项目">
+    <p slot="note"><span>Windows 10 / 11</span> · <span>{!mac ? 'macOS 规划中' : mac.alternates?.length ? 'Apple 芯片与 Intel Mac' : mac.arch === 'arm64' ? 'Apple 芯片 Mac' : 'Intel Mac'}</span></p>
     <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a>
   </RoomEnd>
 </main>
 <script>
   import '../scripts/room.js';
-  // 从别处带着锚点进来时，先换到那一页签
   const open = () => { const tab = location.hash.length > 1 && document.getElementById(`tab-${location.hash.slice(1)}`); if (tab) { tab.click(); document.getElementById('start')!.scrollIntoView(); } };
   addEventListener('hashchange', open); open();
 </script>

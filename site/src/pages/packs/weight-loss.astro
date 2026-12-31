@@ -13,42 +13,41 @@ const phrases = [
   ['饮食', ['中午吃了牛肉面', '早餐：燕麦和牛奶']],
 ] as const;
 const days = [
-  ['周一', '装好格物，选减重模板，填目标，打开两个提醒，记第一次体重。', '曲线上出现第一个点'],
-  ['周二至周六', '每天记一句。忘了就空着。', '晚上有当天的整理'],
-  ['周三', '打开“应用设置”，收回一项资料，再允许。', '使用记录还在'],
-  ['周日', '晚上看小结，核对数字，点确认。', '一份定稿的周小结'],
+  ['周一', '启用减重记录应用，设定目标与提醒，记下第一次体重。', '曲线出现首个数据点'],
+  ['周二至周六', '随手记下当日体重、运动或饮食，未记的日子自动留白。', '生成当日与阶段趋势'],
+  ['周三', '在应用设置中调整可读取的数据项，权限即刻生效。', '访问记录清晰可查'],
+  ['周日', '查看自动起草的周复盘，核对数字后确认归档。', '沉淀一份完整周报'],
 ] as const;
 const faqs = [
-  ['只能照着例句说吗？', '不用一字不差。常见说法认得出；认不出时可以教它一次，以后就按你的说法记。'],
-  ['记错了怎么办？', '点“撤销”取消最近一次记录，也可以更正。'],
-  ['会算热量吗？', '不会。饮食只存你写的原话。'],
-  ['为什么从周一开始？', '周小结按自然周整理。周三才开始的话，第一个周日只会看到五天。'],
-  ['手机上能记吗？', '首选在电脑上记。手机端各平台的状态见手机伴侣页。'],
+  ['必须按固定格式输入吗？', '不需要。日常口语表达均可识别；遇到个性化习惯说法，纠正一次即可记住。'],
+  ['记错了能修改吗？', '支持一键撤销最近一条记录，也可以直接更正日期或数值。'],
+  ['会自动计算食物热量吗？', '不会。饮食仅保留你的原始文字记录，方便回顾结构与习惯。'],
+  ['能在手机上同步记录吗？', '桌面端为主工作台；手机各端开放进度见手机伴侣页面。'],
 ] as const;
 ---
-<Base title="减重小秘书" description="每天记一句体重、运动和吃了什么，看曲线怎么变，周日收到一份小结。只做记录和趋势，不做医疗诊断。" page="packs" trail={[['领域工坊', '/packs/']]}>
+<Base title="减重记录" description="每日一句话记录体重、运动与饮食，自动绘制变化曲线并生成周复盘。仅作记录与趋势整理，不提供医疗诊断。" page="packs" trail={[['领域工坊', '/packs/']]}>
 <main id="main" class="sec-detail">
   <section class="s-hero wrap">
     <div>
-      <h1>只管减重的小秘书</h1>
-      <p class="lede">每天记一句称了多少、动了多久、吃了什么。它画出曲线，周日起草小结。</p>
-      <div class="cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href="#seven">先看 7 天怎么用</a></div>
+      <h1>减重记录</h1>
+      <p class="lede">每日一句话记下体重、运动与饮食。自动生成趋势曲线，周日起草阶段复盘。</p>
+      <div class="cta"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href="#seven">查看 7 天节奏</a></div>
     </div>
     <figure class="s-shot">
       <div class="s-frame"><AppUi name="trend" /></div>
-      <figcaption>产品里的真实卡片，数据为虚构。没记的日子断开，不补数。</figcaption>
+      <figcaption>真实产品界面 · 演示数据</figcaption>
     </figure>
   </section>
 
   <section class="wrap d-part">
-    <h2>这样说，它就能记</h2>
+    <h2>自然语言录入</h2>
     <dl class="d-say">{phrases.map(([kind, lines]) => <div><dt>{kind}</dt>{lines.map((line) => <dd>{line}</dd>)}</div>)}</dl>
-    <p class="d-note">“晚上加班没运动”“跑步怎么不伤膝盖？”这类话不会被当成记录。</p>
+    <p class="d-note">普通闲聊与咨询类提问不会被误记为结构化数据。</p>
   </section>
 
   <section class="wrap d-part" id="seven">
-    <h2>用 7 天试一试</h2>
-    <p class="d-sub">从周一开始，到周日收到第一份完整的小结。</p>
+    <h2>7 天使用节奏</h2>
+    <p class="d-sub">从周一录入第一条开始，到周日收到一份完整的周期复盘。</p>
     <div class="d-seven">
       <ol>{days.map(([when, task, see]) => <li><b>{when}</b><div><p>{task}</p><span>{see}</span></div></li>)}</ol>
       <figure class="s-shot"><div class="s-frame tall"><AppUi name="summary" /></div></figure>
@@ -56,15 +55,15 @@ const faqs = [
   </section>
 
   <section class="wrap d-part">
-    <h2>开始前要知道</h2>
-    <p class="d-health">本应用只做记录和趋势展示，不提供医疗诊断。有基础疾病或感到不适，请先咨询医生。</p>
-    <p class="d-note">提醒默认关闭，由你打开；电脑和格物要开着才会运行。它不承诺减重效果。</p>
+    <h2>使用说明</h2>
+    <p class="d-health">本应用仅用于个人记录与趋势整理，不提供医疗或营养诊断，也不承诺减重效果。如有基础疾病或身体不适，请先咨询专业医生。</p>
+    <p class="d-note">提醒功能默认关闭，按需开启；桌面端处于运行状态时按时触发。</p>
   </section>
 
   <section class="wrap faq s-faq"><h2>常见问题</h2>
     <div>{faqs.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
-  <RoomEnd title="从周一的第一句开始。"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href={href('/packs/')}>看其他模板</a></RoomEnd>
+  <RoomEnd title="从今天的第一条记录开始"><a class="btn btn-primary btn-lg" href={href('/download/')}>{cta}</a><a class="btn btn-lg" href={href('/packs/')}>浏览其他应用</a></RoomEnd>
 </main>
 <style>
 .d-part{padding-top:72px}.d-sub{margin-top:10px;color:var(--muted);font-size:16px}
@@ -75,7 +74,7 @@ const faqs = [
 .d-seven ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .d-seven li{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .d-seven li span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
-.d-health{margin-top:20px;padding:18px 20px;border:1px solid var(--line-strong);border-radius:12px;font-size:16px}
+.d-health{margin-top:20px;padding:18px 20px;border:1px solid var(--line-strong);border-radius:12px;font-size:15px;color:var(--ink-soft)}
 @media(max-width:800px){.d-say,.d-seven{grid-template-columns:minmax(0,1fr)}.d-say{gap:20px}.d-seven li{grid-template-columns:84px 1fr}}
 </style>
 </Base>

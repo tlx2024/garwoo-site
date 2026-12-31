@@ -21,19 +21,19 @@ const featured = PACKS.find(p => p.slug === 'personal-opc')!;
 const formulation = PACKS.find(p => p.slug === 'formulation-team')!;
 const domains = ['组织经营', '研发实验', '离散制造'] as const;
 ---
-<Base og="og-packs" title="领域工坊" description="六个小秘书模板，三个专业起步包，七种项目任务示例。选一个装进格物，再按自己的情况改。" page="packs">
+<Base og="og-packs" title="领域工坊" description="开箱即用的个人应用与专业起步包，安装后按你的习惯改版；跑通的方法可打包复用，创作者市场即将开放。" page="packs">
 <style is:global>
-.mk-wrap{max-width:980px;margin:0 auto;padding:48px 32px 64px}
-@media (max-width:640px){.mk-wrap{padding:32px 16px 48px}}
-.mk-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.mk-top h1{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em}
-.mk-top .sub{margin-top:6px;font-size:15px;color:var(--muted);max-width:560px}
+.mk-wrap{max-width:1040px;margin:0 auto;padding:56px 32px 72px}
+@media (max-width:640px){.mk-wrap{padding:36px 16px 56px}}
+.mk-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.mk-top h1{font-size:clamp(30px,3.8vw,44px);letter-spacing:-.03em}
+.mk-top .sub{margin-top:8px;font-size:16px;color:var(--muted);max-width:580px;line-height:1.65}
 .mk-pills{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
-.mk-pills button{flex:none;height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.mk-pills button{flex:none;height:32px;padding:0 15px;border:0;border-radius:999px;background:none;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .mk-pills button[aria-selected="true"]{background:var(--panel);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(16,24,40,.08)}
 
 .mk-toolbar{margin-top:20px;display:flex;flex-direction:column;gap:12px}
-.mk-search{display:flex;align-items:center;gap:10px;width:100%;height:42px;padding:0 16px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);color:var(--faint);transition:border-color .15s,background .15s}
+.mk-search{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 16px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);color:var(--faint);transition:border-color .15s,background .15s}
 .mk-search:focus-within{border-color:var(--primary);background:var(--panel)}
 .mk-search input{flex:1;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);outline:none;min-width:0}
 .mk-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -41,7 +41,7 @@ const domains = ['组织经营', '研发实验', '离散制造'] as const;
 .mk-chips button:hover{color:var(--ink)}
 .mk-chips button[aria-selected="true"]{background:var(--ink);color:var(--panel);font-weight:500}
 
-.mk-hero{margin-top:24px;display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 1px 3px rgba(16,24,40,.04)}
+.mk-hero{margin-top:28px;display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 1px 3px rgba(16,24,40,.04)}
 .mk-hero .art{min-height:240px;background:linear-gradient(135deg,var(--primary-soft),var(--bg-2) 55%,var(--primary-soft));border-right:1px solid var(--line);display:grid;place-items:center;padding:28px;position:relative;overflow:hidden}
 .mk-hero .art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
 .mk-hero .tile-grid{position:relative;display:grid;grid-template-columns:repeat(3,56px);gap:14px}
@@ -52,23 +52,24 @@ const domains = ['组织经营', '研发实验', '离散制造'] as const;
 .mk-hero .tile.t4{transform:rotate(3deg);color:#d97706}
 .mk-hero .tile.t5{transform:translateY(-4px);color:var(--primary)}
 .mk-hero .tile.t6{transform:rotate(-4deg);color:#0891b2}
-.mk-hero .txt{padding:28px 32px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mk-hero .txt{padding:32px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .mk-hero .eyebrow{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);display:inline-flex;align-items:center;gap:6px}
 .mk-hero h2{font-size:24px}
-.mk-hero p{font-size:14px;color:var(--muted);line-height:1.6}
+.mk-hero p{font-size:14px;color:var(--muted);line-height:1.65}
 .mk-hero .meta{font-size:12px;color:var(--faint)}
 .mk-hero .cta{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
-@media (max-width:860px){.mk-hero{grid-template-columns:1fr}.mk-hero .art{border-right:0;border-bottom:1px solid var(--line);min-height:190px}.mk-hero .txt{padding:22px}}
+@media (max-width:860px){.mk-hero{grid-template-columns:1fr}.mk-hero .art{border-right:0;border-bottom:1px solid var(--line);min-height:190px}.mk-hero .txt{padding:24px}}
 
-.mk-shelf{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.mk-shelf{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
 .mk-shelf:first-of-type{border-top:0;padding-top:0}
-.mk-shelf-hd{margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.mk-shelf-hd h2{font-size:17px;display:inline-flex;align-items:center;gap:6px}
-.mk-shelf-hd p{font-size:13px;color:var(--muted);margin-top:3px}
+.mk-shelf-hd{margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mk-shelf-hd h2{font-size:18px;display:inline-flex;align-items:center;gap:6px}
+.mk-shelf-hd p{font-size:13px;color:var(--muted);margin-top:4px}
+.mk-shelf-note{margin-top:12px;font-size:12px;color:var(--faint)}
 .mk-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:720px){.mk-rows{grid-template-columns:1fr}}
 
-.mk-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .15s,background .15s;min-width:0}
+.mk-row{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .15s,background .15s;min-width:0}
 a.mk-row:hover,.mk-row.hover:hover{border-color:var(--line-strong);background:var(--bg-2)}
 .mk-ic{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary)}
 .mk-ic.blue{background:rgba(37,99,235,.1);color:#2563eb;border-color:rgba(37,99,235,.2)}
@@ -78,8 +79,8 @@ a.mk-row:hover,.mk-row.hover:hover{border-color:var(--line-strong);background:va
 .mk-info{flex:1;min-width:0}
 .mk-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mk-title h3{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-desc{margin-top:3px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk-meta{margin-top:4px;font-size:11px;color:var(--faint);display:flex;gap:6px;flex-wrap:wrap}
+.mk-desc{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-meta{margin-top:6px;font-size:11px;color:var(--faint);display:flex;gap:6px;flex-wrap:wrap}
 .mk-act{flex:none;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
 a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);color:#fff}
 .mk-row.s .mk-desc{white-space:normal}
@@ -91,11 +92,11 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
     <div class="mk-top">
       <div>
         <h1>领域工坊</h1>
-        <p class="sub">想管好一件事，选小秘书模板。要搭一个专业领域，选起步包。装好以后都能改。</p>
+        <p class="sub">开箱即用的个人应用与专业起步包，安装后可按需改版；跑通的方法支持整包复用，创作者市场即将开放。</p>
       </div>
       <div class="mk-pills" id="view-tabs" role="tablist" aria-label="市场分类视图">
         <button type="button" role="tab" aria-selected="true" data-view="all">全部</button>
-        <button type="button" role="tab" aria-selected="false" data-view="secretary">小秘书模板</button>
+        <button type="button" role="tab" aria-selected="false" data-view="secretary">个人应用</button>
         <button type="button" role="tab" aria-selected="false" data-view="starter">专业起步包</button>
         <button type="button" role="tab" aria-selected="false" data-view="example">任务示例</button>
       </div>
@@ -104,11 +105,11 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
     <div class="mk-toolbar">
       <label class="mk-search">
         <span><Icon name="search" size={16} /></span>
-        <input id="q" placeholder="搜索模板、行业或对象" aria-label="搜索本体包" />
+        <input id="q" placeholder="搜索个人应用、专业领域或对象类型" aria-label="搜索本体包" />
       </label>
       <div class="mk-chips" id="chips" role="tablist" aria-label="领域筛选">
         <button type="button" role="tab" aria-selected="true" data-k="">全部领域</button>
-        <button type="button" role="tab" aria-selected="false" data-k="小秘书">小秘书</button>
+        <button type="button" role="tab" aria-selected="false" data-k="个人应用">个人应用</button>
         <button type="button" role="tab" aria-selected="false" data-k="组织经营">组织经营</button>
         <button type="button" role="tab" aria-selected="false" data-k="研发实验">研发实验</button>
         <button type="button" role="tab" aria-selected="false" data-k="离散制造">离散制造</button>
@@ -120,54 +121,51 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
       <section class="mk-shelf" data-shelf="secretary" id="secretaries">
         <div class="mk-shelf-hd">
           <div>
-            <h2>小秘书模板</h2>
-            <p>一件事一个。随格物提供，装好后在“市场”里选“个人应用”。</p>
+            <h2>个人应用</h2>
+            <p>覆盖健康、学习、财务与日常事务。随客户端内置，安装后可用自然语言继续改版。</p>
           </div>
         </div>
         <div class="mk-rows">
           {[...SECRETARIES, ...DAILY_APPS].map((item) => {
             const Row = item.page ? 'a' : 'article';
-            const isDaily = DAILY_APPS.some((d) => d.slug === item.slug);
             return (
               <Row class="mk-row s pack hover" data-kind="secretary" data-k={item.keywords} href={item.page && href(item.page)}>
                 <span class="mk-ic"><Icon name={item.icon} size={20} /></span>
                 <div class="mk-info">
                   <div class="mk-title"><h3>{item.title}</h3></div>
                   <p class="mk-desc">{item.line}</p>
-                  <div class="mk-meta">
-                    <span>记什么</span><span>·</span><span>{item.records}</span>
-                    {isDaily && <><span>·</span><span>内容由 AI 起草，未经专业人员核对</span></>}
-                  </div>
+                  <div class="mk-meta"><span>{item.records}</span></div>
                 </div>
-                {item.page && <span class="mk-act">看怎么用</span>}
+                {item.page && <span class="mk-act">查看详情</span>}
               </Row>
             );
           })}
         </div>
+        <p class="mk-shelf-note">部分每日活动应用内容由 AI 起草，未经专业人员核对；健康类应用仅作记录，不提供医疗诊断。</p>
       </section>
 
-    <div class="mk-hero" id="featured-hero">
-      <div class="art" aria-hidden="true">
-        <div class="tile-grid">
-          <div class="tile t1"><Icon name="users" size={24} /></div>
-          <div class="tile t2"><Icon name="flask" size={24} /></div>
-          <div class="tile t3"><Icon name="building" size={24} /></div>
-          <div class="tile t4"><Icon name="boxes" size={22} /></div>
-          <div class="tile t5"><Icon name="bot" size={24} /></div>
-          <div class="tile t6"><Icon name="graph" size={22} /></div>
+      <div class="mk-hero" id="featured-hero">
+        <div class="art" aria-hidden="true">
+          <div class="tile-grid">
+            <div class="tile t1"><Icon name="users" size={24} /></div>
+            <div class="tile t2"><Icon name="flask" size={24} /></div>
+            <div class="tile t3"><Icon name="building" size={24} /></div>
+            <div class="tile t4"><Icon name="boxes" size={22} /></div>
+            <div class="tile t5"><Icon name="bot" size={24} /></div>
+            <div class="tile t6"><Icon name="graph" size={22} /></div>
+          </div>
+        </div>
+        <div class="txt">
+          <span class="eyebrow"><Icon name="spark" size={13} /> 官方精选 · {featured.version}</span>
+          <h2>一人公司起步包</h2>
+          <p>覆盖创始人、虚拟部门、委托契约、流程与交付成果，装入后即可由一人与多位智能体协同经营。</p>
+          <p class="meta">{featured.counts.types} 个类型 · {featured.counts.examples} 个示例对象 · {featured.counts.sources} 篇出处 · {featured.counts.agents} 位智能体</p>
+          <div class="cta">
+            <a class="btn btn-primary btn-sm" style="border-radius:999px;padding:0 16px" href={href('/docs/quickstart/#setup-domain')}>查看安装步骤</a>
+            <a class="btn btn-sm" style="border-radius:999px;padding:0 16px" href={href('/packs/personal-opc/')}>查看包内容</a>
+          </div>
         </div>
       </div>
-      <div class="txt">
-        <span class="eyebrow"><Icon name="spark" size={13} /> 官方精选 · {featured.version}</span>
-        <h2>一人公司起步包</h2>
-        <p>创始人、虚拟部门、委托契约、流程与交付成果，装入后即可由一人与 AI 代理协同经营。</p>
-        <p class="meta">{featured.counts.types} 个类型 · {featured.counts.examples} 个示例对象 · {featured.counts.sources} 篇出处 · {featured.counts.agents} 位智能体</p>
-        <div class="cta">
-          <a class="btn btn-primary btn-sm" style="border-radius:999px;padding:0 16px" href={href('/docs/quickstart/#setup-domain')}>查看安装步骤</a>
-          <a class="btn btn-sm" style="border-radius:999px;padding:0 16px" href={href('/packs/personal-opc/')}>查看包内容</a>
-        </div>
-      </div>
-    </div>
 
       {domains.map((dom) => {
         const domPacks = PACKS.filter((p) => p.domain === dom);
@@ -203,7 +201,7 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
                       <span>v {p.version}</span>
                     </div>
                   </div>
-                  <span class="mk-act">+ 查看详情</span>
+                  <span class="mk-act">查看详情</span>
                 </a>
               ))}
             </div>
@@ -215,7 +213,7 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
         <div class="mk-shelf-hd">
           <div>
             <h2>任务示例</h2>
-            <p>在支持内置示例的客户端，可从新建项目入口导入这七个示例。示例日程默认暂停。</p>
+            <p>客户端内置的七个行业样板，新建项目时可直接导入体验；示例日程默认暂停。</p>
           </div>
         </div>
         <div class="mk-rows">
@@ -229,7 +227,7 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
                   <h3>{e.title}</h3>
                   <span class="tag">{e.tag}</span>
                 </div>
-                <p class="mk-desc">按行业本体组织原件、出处与智能体协作的任务样板。</p>
+                <p class="mk-desc">按行业本体组织原件、出处与智能体协作的参考样板。</p>
               </div>
             </article>
           ))}
@@ -237,13 +235,13 @@ a.mk-row:hover .mk-act{border-color:var(--primary);background:var(--primary);col
       </section>
     </div>
 
-    <p id="empty" class="faint" style="text-align:center;padding:48px 0" hidden>没有找到，换个词试试。</p>
+    <p id="empty" class="faint" style="text-align:center;padding:48px 0" hidden>未找到匹配项，换个关键词试试。</p>
 
     <section class="sec" style="padding-top:72px">
       <div class="grid duo even">
         <div>
-          <h2 style="font-size:clamp(26px,3.2vw,36px)">把你的本体做成包</h2>
-          <p class="muted" style="font-size:15px;margin-top:12px">导出为起步包，类型、示例、出处和智能体一起带走。升级时保留你的修改。</p>
+          <h2 style="font-size:clamp(26px,3.2vw,36px)">让跑通的方法，变成可复用资产</h2>
+          <p class="muted" style="font-size:15px;margin-top:12px;line-height:1.7">将对象类型、示例资料、出处、智能体与应用整体导出为领域包，跨项目反复使用，升级自动保留本地修改。工坊市场与创作者分成即将开放。</p>
         </div>
         <div class="fv" style="min-height:280px;padding:28px">
           <div class="panel">

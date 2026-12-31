@@ -26,7 +26,7 @@ const releases = await releaseNotes();
 <main>
   <RoomTop>
     <h1>更新日志</h1>
-    <p class="lede">查看版本变更。当前可获取的版本和安装方式见<a class="link" href={href('/download/')}>下载页</a>。</p>
+    <p class="lede">记录各平台版本变更与改进说明；当前安装包与校验值见<a class="link" href={href('/download/')}>下载页</a>。</p>
   </RoomTop>
 
   <div class="wrap">
@@ -47,7 +47,7 @@ const releases = await releaseNotes();
     ))}
   </div>
 
-  <RoomEnd title="下一版发布时，这里会多一行。">
+  <RoomEnd title="安装当前最新公测版">
     <a class="btn btn-primary btn-lg" href={href('/download/')}>{cta.label}</a>
   </RoomEnd>
 </main>

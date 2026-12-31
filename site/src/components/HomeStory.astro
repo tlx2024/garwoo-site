@@ -33,11 +33,11 @@ const chapters = [
   <div class="hero-stage">
   <section class="story-hero wrap brand-hero" aria-labelledby="headline">
     <div class="hero-text">
-      <h1 id="headline">格物 <span>构建你自己的专业领域</span></h1>
-      <p class="lede">把资料整理成本体与对象，再按目标排出能核对出处的行动。</p>
+      <h1 id="headline">专业项目 <span>以本体与智能体，做透复杂工作</span></h1>
+      <p class="lede">把本地资料整理为对象与关系，让智能体围绕目标查证、起草并交出可核对出处的成果。</p>
       <div class="actions">
-        <a class="btn btn-primary btn-lg" href="#domains">选择领域</a>
-        <a class="btn btn-lg" href="#goal">看案例</a>
+        <a class="btn btn-primary btn-lg" href="#domains">选择行业案例</a>
+        <a class="btn btn-lg" href="#goal">直接看流程</a>
       </div>
     </div>
     <figure class="hero-art" role="img" aria-label="资料经本体整理成对象关系，再落到目标、行动与结果的示意">
@@ -75,7 +75,7 @@ const chapters = [
     </nav>
 
     <section class="choice-section wrap" id="domains" aria-labelledby="domains-heading">
-      <h2 id="domains-heading">你想先做哪件事？</h2>
+      <h2 id="domains-heading">选择一个行业案例</h2>
       <fieldset class="choices">
         <legend class="sr-only">选择一个领域查看完整任务</legend>
         {homeCases.map((item) => (
@@ -181,10 +181,10 @@ const chapters = [
   <div class="site-tail">
     <section class="wrap start" id="arrival" aria-labelledby="start-heading">
       <div>
-        <h2 id="start-heading">开始自己的任务</h2>
+        <h2 id="start-heading">开始你的专业项目</h2>
         <div class="actions">
           <a class="btn btn-primary btn-lg" href={href('/download/')}>{downloadLabel}</a>
-          <a class="btn btn-lg" href={href('/docs/first-project/')}>看第一个项目</a>
+          <a class="btn btn-lg" href={href('/docs/first-project/')}>阅读第一个项目指南</a>
         </div>
         <nav class="start-links" aria-label="了解格物">
           <a href={href('/desktop/')}>桌面端</a>

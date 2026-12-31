@@ -22,5 +22,5 @@ export async function platformStatus(platform: Platform): Promise<PlatformStatus
 export async function desktopCta(): Promise<{ label: string; released: boolean; windows: PlatformStatus; macos: PlatformStatus }> {
   const [windows, macos] = await Promise.all([platformStatus('windows'), platformStatus('macos')]);
   const released = windows.state === 'released' || macos.state === 'released';
-  return { label: '下载页面', released, windows, macos };
+  return { label: '免费下载', released, windows, macos };
 }

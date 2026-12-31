@@ -296,18 +296,20 @@ a.card:hover,.card.hover:hover{border-color:var(--line-strong)}
 .req code{word-break:break-all;font-size:13px}
 
 /* 页脚 */
-.site-footer{border-top:1px solid var(--line);background:var(--bg-2);padding:56px 0 32px;font-size:14px;color:var(--muted)}
-.fgrid{display:grid;grid-template-columns:1.6fr repeat(5,1fr);gap:28px}
-.fgrid .slogan{font-size:15px;color:var(--ink-soft);margin-top:14px}
-.fgrid h4{margin:0 0 12px;font-size:13px;color:var(--ink);font-weight:600;letter-spacing:0}
-.fgrid a{display:block;padding:3px 0}
-.fgrid a.logo{display:flex}
+.site-footer{border-top:1px solid var(--line);background:var(--bg-2);padding:64px 0 36px;font-size:14px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.7fr repeat(4,1fr);gap:32px}
+.fgrid .slogan{font-size:14px;color:var(--ink-soft);margin-top:12px;line-height:1.6}
+.footer-links{display:flex;gap:16px;margin-top:12px;font-size:13px}
+.footer-links a{padding:0;color:var(--muted)}
+.fgrid h4{margin:0 0 14px;font-size:12px;color:var(--ink);font-weight:600;letter-spacing:.02em}
+.fgrid a{display:block;padding:4px 0;transition:color .15s}
+.fgrid a.logo{display:flex;padding:0}
 .fgrid a:hover{color:var(--ink)}
-.footer-wechat{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px;padding:8px 8px 6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-.footer-wechat img{width:108px;height:108px;border-radius:6px;display:block}
+.footer-wechat{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px;padding:8px 8px 6px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.footer-wechat img{width:100px;height:100px;border-radius:6px;display:block}
 .footer-wechat span{display:block;font-size:12px;color:var(--muted);line-height:1.2;text-align:center}
-.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
-@media (max-width:960px){.fgrid{grid-template-columns:repeat(3,1fr)}.fgrid > div:first-child{grid-column:1/-1}}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+@media (max-width:960px){.fgrid{grid-template-columns:repeat(2,1fr)}.fgrid > div:first-child{grid-column:1/-1}}
 @media (max-width:520px){.fgrid{grid-template-columns:1fr 1fr}}
 
 /* 吉祥物 */
